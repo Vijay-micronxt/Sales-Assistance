@@ -22,12 +22,14 @@ CREATED_MASTERS_KEY = "mxt_ai_sales_created_masters"
 
 STATE_STYLES = {DRAFT: "", IN_REVIEW: "Warning", PUBLISHED: "Success", RETIRED: "Inverse"}
 
-# (state, role allowed to edit in that state)
+# (state, roles whose form is editable in that state). Published and Retired
+# records are read-only for everyone; only the site superuser sees an
+# editable form, and the controller still refuses content changes.
 STATES = (
-	(DRAFT, ROLE_MANAGER),
-	(IN_REVIEW, ROLE_REVIEWER),
-	(PUBLISHED, ROLE_ADMIN),
-	(RETIRED, ROLE_ADMIN),
+	(DRAFT, (ROLE_MANAGER, ROLE_ADMIN)),
+	(IN_REVIEW, (ROLE_REVIEWER, ROLE_ADMIN)),
+	(PUBLISHED, ("Administrator",)),
+	(RETIRED, ("Administrator",)),
 )
 
 # (from, action, to, roles, allow_self_approval)
@@ -120,8 +122,9 @@ def make_workflow(doctype: str):
 			"override_status": 1,
 			"send_email_alert": 0,
 			"states": [
-				{"state": state, "doc_status": "0", "allow_edit": role, "update_field": None}
-				for state, role in STATES
+				{"state": state, "doc_status": "0", "allow_edit": role}
+				for state, roles in STATES
+				for role in roles
 			],
 			"transitions": transitions,
 		}

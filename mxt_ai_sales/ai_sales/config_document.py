@@ -51,6 +51,13 @@ class AISConfigDocument(Document):
 	def validate(self):
 		self.guard_changes()
 		self.validate_config()
+		if self.is_being_published():
+			# Fail before saving if anything this record points to is unpublished.
+			versioning.collect_references(self, self.publish_exempt_links)
+
+	def is_being_published(self) -> bool:
+		before = None if self.is_new() else self.get_doc_before_save()
+		return self.get(STATUS_FIELD) == PUBLISHED and (not before or before.get(STATUS_FIELD) != PUBLISHED)
 
 	def validate_config(self):
 		"""Record-specific validation; override in subclasses."""

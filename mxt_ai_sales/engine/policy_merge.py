@@ -62,6 +62,12 @@ def _seconds(value: Any) -> int:
 	return h * 3600 + m * 60 + s
 
 
+def format_time(value: Any) -> str:
+	"""Normalise 'H:MM', 'HH:MM' or 'HH:MM:SS' to 'HH:MM:SS'. Raises InvalidPolicy."""
+	seconds = _seconds(value)
+	return f"{seconds // 3600:02d}:{seconds % 3600 // 60:02d}:{seconds % 60:02d}"
+
+
 def validate_policy(policy: Mapping[str, Any]) -> None:
 	"""Check a single policy layer for internal consistency."""
 	errors: list[str] = []

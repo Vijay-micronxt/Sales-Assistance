@@ -94,14 +94,18 @@
    "reqd": 1
   },
   {
+   "description": "24-hour HH:MM, e.g. 09:30. Leave both empty in a child policy to inherit",
    "fieldname": "send_window_start",
-   "fieldtype": "Time",
-   "label": "Send Window Start"
+   "fieldtype": "Data",
+   "label": "Send Window Start",
+   "length": 5
   },
   {
+   "description": "24-hour HH:MM, e.g. 18:00",
    "fieldname": "send_window_end",
-   "fieldtype": "Time",
-   "label": "Send Window End"
+   "fieldtype": "Data",
+   "label": "Send Window End",
+   "length": 5
   },
   {
    "fieldname": "column_break_days",

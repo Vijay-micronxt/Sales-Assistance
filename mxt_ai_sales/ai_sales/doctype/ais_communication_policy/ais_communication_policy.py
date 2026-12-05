@@ -4,10 +4,10 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import frappe
 from frappe import _
-from frappe.utils import cint, get_time
+from frappe.utils import cint
 
 from mxt_ai_sales.ai_sales.config_document import AISConfigDocument
-from mxt_ai_sales.engine.policy_merge import WEEKDAYS, PolicyError, merge_chain
+from mxt_ai_sales.engine.policy_merge import WEEKDAYS, PolicyError, format_time, merge_chain
 
 DOCTYPE = "AIS Communication Policy"
 DAY_FIELDS = ("send_mon", "send_tue", "send_wed", "send_thu", "send_fri", "send_sat", "send_sun")
@@ -23,8 +23,8 @@ def policy_dict(doc) -> dict:
 	window = None
 	if doc.get("send_window_start") and doc.get("send_window_end"):
 		window = {
-			"start": get_time(doc.send_window_start).strftime("%H:%M:%S"),
-			"end": get_time(doc.send_window_end).strftime("%H:%M:%S"),
+			"start": format_time(doc.send_window_start),
+			"end": format_time(doc.send_window_end),
 		}
 	days = [day for day, field in zip(WEEKDAYS, DAY_FIELDS) if cint(doc.get(field))]
 	channels = {}
@@ -76,8 +76,16 @@ class AISCommunicationPolicy(AISConfigDocument):
 			ZoneInfo(self.timezone or "")
 		except (ZoneInfoNotFoundError, ValueError):
 			frappe.throw(_("Unknown timezone {0}").format(frappe.bold(self.timezone)))
+		self.send_window_start = (self.send_window_start or "").strip() or None
+		self.send_window_end = (self.send_window_end or "").strip() or None
 		if bool(self.send_window_start) != bool(self.send_window_end):
 			frappe.throw(_("Set both the start and the end of the send window, or neither"))
+		for field in ("send_window_start", "send_window_end"):
+			if self.get(field):
+				try:
+					self.set(field, format_time(self.get(field))[:5])
+				except PolicyError:
+					frappe.throw(_("{0} must be a 24-hour time like 09:30").format(self.meta.get_label(field)))
 		if not self.parent_policy and not any(cint(self.get(f)) for f in DAY_FIELDS):
 			frappe.throw(_("Select at least one send day"))
 		channels = [row.channel for row in self.channel_rules]

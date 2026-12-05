@@ -17,6 +17,13 @@ class AISConfigVersion(Document):
 	document itself can never be saved again or deleted.
 	"""
 
+	def insert(self, *args, **kwargs):
+		# Checked before Frappe's own link validation, so imports and API calls
+		# get a clear refusal.
+		if not self.flags.ais_versioning:
+			frappe.throw(_("Versions are created by publishing a record"), frappe.PermissionError)
+		return super().insert(*args, **kwargs)
+
 	def validate(self):
 		if not self.is_new():
 			frappe.throw(_("Configuration versions are immutable"), frappe.PermissionError)

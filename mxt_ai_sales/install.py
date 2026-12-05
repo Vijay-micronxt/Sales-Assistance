@@ -137,7 +137,10 @@ def before_uninstall():
 	for doctype in CONFIG_DOCTYPES:
 		if frappe.db.exists("Workflow", workflow_name(doctype)):
 			frappe.delete_doc("Workflow", workflow_name(doctype), ignore_permissions=True, force=True)
-		frappe.db.delete("Workflow Action", {"reference_doctype": doctype})
+		actions = frappe.get_all("Workflow Action", filters={"reference_doctype": doctype}, pluck="name")
+		if actions:
+			frappe.db.delete("Workflow Action Permitted Role", {"parent": ["in", actions]})
+			frappe.db.delete("Workflow Action", {"name": ["in", actions]})
 
 	# Shared masters: delete only those this app created and nothing else uses.
 	for doctype, name in _created_masters():
@@ -156,6 +159,7 @@ def after_uninstall():
 	"""Roles go last: the app's DocTypes reference them until they are removed."""
 	for role in ROLES:
 		frappe.db.delete("Has Role", {"role": role})
+		frappe.db.delete("Workflow Action Permitted Role", {"role": role})
 		frappe.db.delete("Custom DocPerm", {"role": role})
 		frappe.delete_doc_if_exists("Role", role)
 	# Frappe does not commit after after_uninstall hooks.

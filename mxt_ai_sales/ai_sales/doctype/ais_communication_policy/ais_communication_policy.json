@@ -1,0 +1,277 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:policy_name",
+ "creation": "2026-12-05 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "policy_name",
+  "scope",
+  "industry",
+  "column_break_1",
+  "parent_policy",
+  "approval_mode",
+  "section_window",
+  "timezone",
+  "send_window_start",
+  "send_window_end",
+  "column_break_days",
+  "send_mon",
+  "send_tue",
+  "send_wed",
+  "send_thu",
+  "send_fri",
+  "send_sat",
+  "send_sun",
+  "section_channels",
+  "channel_rules",
+  "section_content",
+  "disclosures",
+  "banned_claims",
+  "workflow_section",
+  "ais_status",
+  "column_break_status",
+  "published_version"
+ ],
+ "fields": [
+  {
+   "fieldname": "policy_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Policy Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "Global",
+   "description": "Campaign scope is used from Phase 2",
+   "fieldname": "scope",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Scope",
+   "options": "Global\nIndustry\nCampaign",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.scope=='Industry'",
+   "fieldname": "industry",
+   "fieldtype": "Link",
+   "label": "Industry",
+   "mandatory_depends_on": "eval:doc.scope=='Industry'",
+   "options": "AIS Industry Profile"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "This policy can only tighten its parent",
+   "fieldname": "parent_policy",
+   "fieldtype": "Link",
+   "label": "Parent Policy",
+   "options": "AIS Communication Policy"
+  },
+  {
+   "default": "Every Message",
+   "fieldname": "approval_mode",
+   "fieldtype": "Select",
+   "label": "Approval Mode",
+   "options": "Every Message\nFirst Touch\nAuto Within Policy",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_window",
+   "fieldtype": "Section Break",
+   "label": "Send Window"
+  },
+  {
+   "default": "Asia/Kolkata",
+   "description": "IANA name, e.g. Asia/Kolkata",
+   "fieldname": "timezone",
+   "fieldtype": "Data",
+   "label": "Timezone",
+   "reqd": 1
+  },
+  {
+   "fieldname": "send_window_start",
+   "fieldtype": "Time",
+   "label": "Send Window Start"
+  },
+  {
+   "fieldname": "send_window_end",
+   "fieldtype": "Time",
+   "label": "Send Window End"
+  },
+  {
+   "fieldname": "column_break_days",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "send_mon",
+   "fieldtype": "Check",
+   "label": "Monday"
+  },
+  {
+   "default": "1",
+   "fieldname": "send_tue",
+   "fieldtype": "Check",
+   "label": "Tuesday"
+  },
+  {
+   "default": "1",
+   "fieldname": "send_wed",
+   "fieldtype": "Check",
+   "label": "Wednesday"
+  },
+  {
+   "default": "1",
+   "fieldname": "send_thu",
+   "fieldtype": "Check",
+   "label": "Thursday"
+  },
+  {
+   "default": "1",
+   "fieldname": "send_fri",
+   "fieldtype": "Check",
+   "label": "Friday"
+  },
+  {
+   "fieldname": "send_sat",
+   "fieldtype": "Check",
+   "label": "Saturday"
+  },
+  {
+   "fieldname": "send_sun",
+   "fieldtype": "Check",
+   "label": "Sunday"
+  },
+  {
+   "fieldname": "section_channels",
+   "fieldtype": "Section Break",
+   "label": "Channels"
+  },
+  {
+   "description": "Leave empty in a child policy to inherit the parent's channels",
+   "fieldname": "channel_rules",
+   "fieldtype": "Table",
+   "label": "Channel Rules",
+   "options": "AIS Channel Rule"
+  },
+  {
+   "fieldname": "section_content",
+   "fieldtype": "Section Break",
+   "label": "Content Rules"
+  },
+  {
+   "description": "One disclosure per line; every message must include them",
+   "fieldname": "disclosures",
+   "fieldtype": "Small Text",
+   "label": "Disclosures"
+  },
+  {
+   "fieldname": "banned_claims",
+   "fieldtype": "Table",
+   "label": "Banned Claims",
+   "options": "AIS Banned Claim"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "workflow_section",
+   "fieldtype": "Section Break",
+   "label": "Publishing"
+  },
+  {
+   "allow_on_submit": 0,
+   "default": "Draft",
+   "fieldname": "ais_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Draft\nIn Review\nPublished\nRetired",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_status",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "published_version",
+   "fieldtype": "Link",
+   "label": "Latest Published Version",
+   "no_copy": 1,
+   "options": "AIS Config Version",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-05 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AI Sales",
+ "name": "AIS Communication Policy",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "permlevel": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "AIS Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "permlevel": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "AIS Campaign Manager",
+   "write": 1
+  },
+  {
+   "permlevel": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "AIS Reviewer",
+   "write": 1
+  },
+  {
+   "export": 1,
+   "permlevel": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "AIS Auditor"
+  },
+  {
+   "permlevel": 0,
+   "print": 1,
+   "read": 1,
+   "role": "AIS Sales User"
+  },
+  {
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "search_fields": "scope,industry",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

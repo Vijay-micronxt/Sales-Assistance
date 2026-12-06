@@ -1,5 +1,6 @@
 {
  "name": "healthcare_b2b",
+ "title": "Healthcare Businesses (B2B)",
  "description": "Selling operations software to healthcare businesses (clinics, labs, pharmacies, distributors). No patient data.",
  "requires": [
   "baseline"

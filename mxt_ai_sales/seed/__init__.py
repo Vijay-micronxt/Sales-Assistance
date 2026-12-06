@@ -6,7 +6,7 @@ matched on the ``match`` fields; a Draft match is updated, a match in any other
 state is left alone, and a missing record is created as a Draft. Packs never
 publish anything and never approve claims.
 
-Run with::
+Load a pack from the Starter Packs page in Desk (AIS Administrators), or with::
 
 	bench --site <site> execute mxt_ai_sales.seed.load_pack --kwargs '{"name": "<pack>"}'
 """
@@ -19,7 +19,8 @@ from pathlib import Path
 import frappe
 from frappe import _
 
-from mxt_ai_sales.constants import CONFIG_DOCTYPES, DRAFT, STATUS_FIELD
+from mxt_ai_sales.ai_sales.config_document import has_any_role
+from mxt_ai_sales.constants import CONFIG_DOCTYPES, DRAFT, ROLE_ADMIN, STATUS_FIELD
 from mxt_ai_sales.engine.snapshot import content_hash
 from mxt_ai_sales.versioning import doc_content
 
@@ -81,10 +82,59 @@ def _upsert(record: dict, result: dict) -> None:
 	result["updated"].append(label)
 
 
+def _require_loader():
+	if frappe.session.user != "Administrator" and not has_any_role({ROLE_ADMIN, "System Manager"}):
+		frappe.throw(_("Only an AIS Administrator can load starter packs"), frappe.PermissionError)
+
+
+def _record_label(record: dict) -> str:
+	data = record["data"]
+	return " / ".join(str(data.get(field) or "-") for field in record["match"])
+
+
+def _record_state(record: dict) -> str:
+	"""New, or the state of the record the pack would update."""
+	data = _sanitize(record["doctype"], record["data"])
+	existing = frappe.db.get_value(record["doctype"], _filters(record["doctype"], record["match"], data), STATUS_FIELD)
+	return existing or "New"
+
+
+@frappe.whitelist()
+def get_packs() -> list[dict]:
+	"""Packs with each record and what loading would do to it, for the Starter Packs page."""
+	_require_page_user()
+	out = []
+	for name in available_packs():
+		pack = read_pack(name)
+		out.append(
+			{
+				"name": name,
+				"title": pack.get("title") or name,
+				"description": pack.get("description"),
+				"requires": pack.get("requires", []),
+				"records": [
+					{"doctype": r["doctype"], "label": _record_label(r), "state": _record_state(r)} for r in pack["records"]
+				],
+			}
+		)
+	return out
+
+
+@frappe.whitelist(methods=["POST"])
+def load_starter_pack(name: str) -> dict:
+	"""Load a pack from Desk. All or nothing: an error rolls the whole request back."""
+	_require_page_user()
+	return load_pack(name)
+
+
+def _require_page_user():
+	if frappe.session.user != "Administrator" and not has_any_role({ROLE_ADMIN}):
+		frappe.throw(_("Only an AIS Administrator can load starter packs"), frappe.PermissionError)
+
+
 def load_pack(name: str, _loaded: set | None = None) -> dict:
 	"""Load a pack and the packs it requires. Safe to run any number of times."""
-	if frappe.session.user != "Administrator" and "System Manager" not in frappe.get_roles():
-		frappe.throw(_("Only a System Manager can load seed packs"), frappe.PermissionError)
+	_require_loader()
 	_loaded = set() if _loaded is None else _loaded
 	result = {"packs": [], "created": [], "updated": [], "unchanged": [], "skipped": []}
 	if name in _loaded:

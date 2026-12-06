@@ -94,7 +94,6 @@
    "options": "AIS Buyer Persona"
   },
   {
-   "collapsible": 1,
    "fieldname": "workflow_section",
    "fieldtype": "Section Break",
    "label": "Publishing"
@@ -126,7 +125,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-05 10:00:00.000000",
+ "modified": "2026-12-07 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "AI Sales",
  "name": "AIS Industry Profile",

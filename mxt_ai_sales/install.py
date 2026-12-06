@@ -119,7 +119,7 @@ def make_workflow(doctype: str):
 			"document_type": doctype,
 			"workflow_state_field": STATUS_FIELD,
 			"is_active": 1,
-			"override_status": 1,
+			"override_status": 0,  # show the status badge on forms and lists
 			"send_email_alert": 0,
 			"states": [
 				{"state": state, "doc_status": "0", "allow_edit": role}

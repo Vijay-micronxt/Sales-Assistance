@@ -198,9 +198,23 @@ mxt_ai_sales/
   tests/
 ```
 
+## Decisions
+
+- **Publish order for industries and their policies.** An industry policy may
+  be published before its industry. An industry can't be published until its
+  default policy is.
+- **Tightening a parent policy.** Saving a stricter parent policy is allowed and
+  shows a warning that names the child policies that now loosen it. Those child
+  policies can't be used until they are revised, because the merge refuses them.
+- **Sample products.** The "Sample:" products and claims in the seed packs are
+  placeholders. The team replaces them with real offerings, and a Reviewer
+  approves the claims before any use.
+
 ## Open items
 
 - **WhatsApp script on Lead.** MXT backoffice has an enabled server script,
-  "Lead - Created/Updated WhatsApp Notification" (After Save). Phase 1 doesn't
-  touch Lead. Before Phase 5 sends anything, decide whether this script must
-  go through the consent gate and communication policy.
+  "Lead - Created/Updated WhatsApp Notification" (After Save). Today it messages
+  the internal team only, which is fine. It is planned to message leads too.
+  That extension must not be built into this script. In Phase 5, messages to
+  leads go through the consent gate and the communication policy, like every
+  other outbound message, and the script keeps its internal alerts only.

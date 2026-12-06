@@ -83,10 +83,18 @@ def _as_keys(value) -> list[str]:
 
 def api_keys() -> tuple[list[str], str]:
 	"""(keys, where they came from). Never log or return the keys themselves."""
-	for conf_key in ("claude_api_keys_ai_sales", "claude_api_keys"):
-		keys = _as_keys(frappe.conf.get(conf_key))
+	shared = frappe.conf.get("enable_ai_assistant")
+	shared = shared if isinstance(shared, dict) else {}
+	places = (
+		("claude_api_keys_ai_sales", frappe.conf.get("claude_api_keys_ai_sales")),
+		("claude_api_keys", frappe.conf.get("claude_api_keys")),
+		# Where the ERPNext AI assistant app keeps its keys.
+		("enable_ai_assistant.claude_api_keys", shared.get("claude_api_keys")),
+	)
+	for place, value in places:
+		keys = _as_keys(value)
 		if keys:
-			return keys, _("site config: {0}").format(conf_key)
+			return keys, _("site config: {0}").format(place)
 	key = frappe.get_single(SETTINGS).get_password("api_key", raise_exception=False)
 	return ([key.strip()] if key and key.strip() else []), _("AIS AI Settings")
 

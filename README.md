@@ -286,7 +286,7 @@ be a person's name.
 
 | Setting | Where | Default |
 | --- | --- | --- |
-| API keys | site config `claude_api_keys_ai_sales`, else `claude_api_keys` (a list), else the Password field in AIS AI Settings | none |
+| API keys | site config `claude_api_keys_ai_sales`, else `claude_api_keys` (a list), else `enable_ai_assistant.claude_api_keys`, else the Password field in AIS AI Settings | none |
 | Monthly cap in US$ | site config `ai_sales_monthly_cap_usd` | 10 |
 | Price overrides | site config `ai_sales_prices`, e.g. `{"claude-opus-5-5": {"input": 4, "output": 20}}` | list prices |
 | On or off, model, searches per Lead, Leads per day | AIS AI Settings | off, Opus 5.5, 5, 50 |

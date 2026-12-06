@@ -79,7 +79,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Lead Data Quality",
-   "link_count": 5,
+   "link_count": 4,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -91,17 +91,6 @@
    "link_count": 0,
    "link_to": "ais-lead-review",
    "link_type": "Page",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "dependencies": "",
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Lead Finding",
-   "link_count": 0,
-   "link_to": "AIS Lead Finding",
-   "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
   },
@@ -363,7 +352,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-07 11:00:00.000000",
+ "modified": "2026-12-07 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "AI Sales",
  "name": "AI Sales",

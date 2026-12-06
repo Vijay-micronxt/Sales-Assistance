@@ -145,6 +145,9 @@ def before_uninstall():
 	# ToDos, comments and other rows that point at the app's records.
 	app_doctypes = frappe.get_all("DocType", filters={"module": "AI Sales"}, pluck="name")
 	frappe.db.delete("ToDo", {"reference_type": ["in", app_doctypes]})
+	# Settings values and stored passwords (the fallback API key).
+	frappe.db.delete("Singles", {"doctype": ["in", app_doctypes]})
+	frappe.db.delete("__Auth", {"doctype": ["in", app_doctypes]})
 	for table in ("Comment", "Version", "Communication Link", "File"):
 		field = {"Comment": "reference_doctype", "Version": "ref_doctype", "Communication Link": "link_doctype", "File": "attached_to_doctype"}[table]
 		frappe.db.delete(table, {field: ["in", app_doctypes]})

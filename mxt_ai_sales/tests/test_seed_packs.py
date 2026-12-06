@@ -4,8 +4,8 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from mxt_ai_sales.ai_sales.doctype.ais_communication_policy.ais_communication_policy import get_effective_policy
-from mxt_ai_sales.seed import available_packs, load_pack, read_pack
-from mxt_ai_sales.tests.utils import ensure_users, publish
+from mxt_ai_sales.seed import available_packs, get_packs, load_pack, load_starter_pack, read_pack
+from mxt_ai_sales.tests.utils import as_user, ensure_users, publish
 
 
 class TestSeedPacks(FrappeTestCase):
@@ -66,3 +66,27 @@ class TestSeedPacks(FrappeTestCase):
 			for record in read_pack(name)["records"]:
 				for claim in record["data"].get("claims", []):
 					self.assertFalse(claim.get("is_approved"), claim)
+
+	def test_starter_packs_page(self):
+		for key in ("manager", "reviewer", "sales", "auditor"):
+			with as_user(key):
+				with self.assertRaises(frappe.PermissionError):
+					get_packs()
+				with self.assertRaises(frappe.PermissionError):
+					load_starter_pack("baseline")
+
+		with as_user("admin"):
+			packs = {p["name"]: p for p in get_packs()}
+			self.assertEqual(set(packs), set(available_packs()))
+			self.assertTrue(all(p["title"] for p in packs.values()))
+			states = {r["label"]: r["state"] for r in packs["tiles_sanitaryware"]["records"]}
+			self.assertIn("Tiles and Sanitaryware Outreach", states)
+
+			first = load_starter_pack("tiles_sanitaryware")
+			self.assertEqual(first["packs"], ["baseline", "tiles_sanitaryware"])
+			again = load_starter_pack("tiles_sanitaryware")
+			self.assertEqual((again["created"], again["updated"]), ([], []))
+
+			after = {r["label"]: r["state"] for r in next(p for p in get_packs() if p["name"] == "tiles_sanitaryware")["records"]}
+			self.assertNotIn("New", after.values())
+		self.assertFalse(frappe.db.exists("AIS Product Claim", {"is_approved": 1}))

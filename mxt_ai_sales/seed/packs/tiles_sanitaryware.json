@@ -1,5 +1,6 @@
 {
  "name": "tiles_sanitaryware",
+ "title": "Tile and Sanitaryware Dealers",
  "description": "First target segment: tile and sanitaryware dealers, distributors and project suppliers.",
  "requires": [
   "baseline"

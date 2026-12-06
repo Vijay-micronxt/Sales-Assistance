@@ -74,6 +74,14 @@ Installing does not load any sample data.
 
 ## Seed packs (optional, explicit)
 
+In Desk, an AIS Administrator opens **AI Sales → Starter Packs**. The page
+lists each pack with its records and their current state (New, Draft,
+Published and so on). **Load** asks for confirmation, loads the pack and the
+packs it needs, then lists what was created, updated or left alone. If any
+record fails, nothing from that load is kept.
+
+From the server, the same packs load with:
+
 ```bash
 bench --site <site> execute mxt_ai_sales.seed.load_pack --kwargs '{"name": "tiles_sanitaryware"}'
 ```
@@ -84,7 +92,7 @@ bench --site <site> execute mxt_ai_sales.seed.load_pack --kwargs '{"name": "heal
 
 | Pack | What it contains |
 | --- | --- |
-| `baseline` | Global outreach policy, two lead sources and three **sample** products. Loaded automatically by the two packs below. |
+| `baseline` | Global outreach and follow-up policies, two lead sources and three **sample** products. Loaded automatically by the two packs below. |
 | `tiles_sanitaryware` | First target segment: dealers, distributors and project suppliers. |
 | `healthcare_b2b` | Selling operations software to clinics, labs, pharmacies and distributors as businesses. No patient-data attributes; the agent guidance and policy disclosures forbid patient data. |
 

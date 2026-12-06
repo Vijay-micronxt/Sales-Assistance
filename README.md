@@ -3,11 +3,15 @@
 A Frappe app that holds the configuration for MicroNXT's AI-assisted sales
 acquisition. It's built for ERPNext v15 and works for any industry.
 
-Phase 1 is configuration only: industries, pain points, products, scoring,
-communication policy and lead sources. Every piece is versioned and goes
-through review before anything can use it. Later phases will add the agents
-and outreach that read this configuration. Phase 1 has no agents, model calls,
-campaigns or outreach.
+- **Phase 1, configuration:** industries, pain points, products, scoring,
+  communication policy and lead sources. Every piece is versioned and goes
+  through review before anything can use it.
+- **Phase 2, daily sales work:** a Lead data-quality audit (duplicates, gaps,
+  stale and test records), campaigns that pin published configuration,
+  prospects kept inside their campaign's team, and a short daily follow-up
+  list for each salesperson with the reason for each item.
+
+There are still no agents, model calls or outreach. Later phases add them.
 
 ## Principles
 
@@ -115,6 +119,95 @@ Publish in dependency order:
 4. Categories and scoring models
 5. Solution mappings
 
+## Daily sales work (Phase 2)
+
+Before any of this runs, publish a default **AIS Follow-up Policy**. The
+baseline seed pack has one in Draft. Set its **Default Owner** to the person who
+should pick up unowned work, then submit and approve it. Until a default policy
+is published, the daily jobs skip quietly and the buttons explain what's missing.
+
+The policy holds every threshold: days before a new Lead counts as uncontacted,
+days before a Lead is stale, quotation follow-up days, the item cap per person,
+how long a dismissal lasts, name similarity for duplicates, accounts that are
+not people (for example `Administrator`), internal email domains, and the
+priority of each follow-up reason.
+
+### Lead data quality
+
+The audit runs daily, or on demand with **Run Audit** in the AIS Lead Finding
+list (Campaign Managers and Administrators). It never changes a Lead on its own.
+
+- **Findings:** unassigned owner, missing contact, missing company, missing
+  source, possible test or spam, internal contact, and stale.
+- **Owner suggestion:** the Lead's creator if a real person, else its last
+  editor if a real person, else the policy's default owner.
+- **Apply** writes the suggestion to the Lead with your own Lead permissions and
+  leaves a comment on it. Only `lead_owner`, `company_name` and `disabled` can
+  be changed this way. **Dismiss** and **Acknowledge** stay put on later runs.
+  Findings whose problem is fixed resolve themselves.
+- **Duplicate groups** match on email, phone or similar company and person
+  names. Internal email addresses are ignored. Review a group, pick the Lead to
+  keep, then choose **Merge into Lead to Keep**. This uses ERPNext's standard
+  merge: the other Leads are deleted and their links, ToDos, comments and
+  emails move to the kept one. **It can't be undone.** You need write and delete
+  permission on every Lead in the group. **Not Duplicates** keeps the group from
+  coming back.
+
+### Campaigns and prospects
+
+- A campaign names an industry, an optional business category, a communication
+  policy and a scoring model, plus its team.
+- The policy must be the industry's default policy or one that tightens it.
+- **Activate** pins the published version of each of these, including the
+  industry's ancestors and the policy chain. It refuses if any is unpublished.
+  After activation those four fields are locked. To change them, start a new
+  campaign. Status changes only through **Activate**, **Pause** and **Close**.
+  A closed campaign is read-only.
+- Prospects belong to one campaign. Sales Users see only the campaigns they are
+  on and those campaigns' prospects. Managers, Administrators and Auditors see
+  all of them.
+- A prospect is scored with the campaign's pinned scoring model. Republishing
+  the model later does not change existing campaigns. Attributes must be
+  defined on the campaign's pinned industry.
+- The **next action** and its date live on the prospect and in one ERPNext
+  ToDo for the assignee. No field is added to Lead.
+- **Create Lead** makes the ERPNext Lead. **Create Opportunity** works only
+  after a person sets the stage to Qualified. It needs a default Company and
+  marks the prospect Converted.
+
+### Daily follow-ups
+
+Once a day a list is built for every salesperson, at most the policy's cap,
+most urgent first. A record appears once per person, under its most urgent
+reason. Each item says why it is there:
+
+| Reason | When |
+| --- | --- |
+| Next action due | A prospect's next-action date is today or past |
+| Overdue task | An open ERPNext ToDo on a Lead, Opportunity or Quotation is past its date |
+| Opportunity past close date | An open Opportunity's expected closing date has passed |
+| Quotation awaiting follow-up | A submitted, open Quotation has had no email for the set days |
+| Qualified, create Opportunity | A qualified prospect has no Opportunity yet |
+| New lead not contacted | A new Lead has no logged activity after the set days |
+| Lead has no owner | Owner is empty or not a person; goes to the default owner |
+| Stale lead | No activity (emails, comments, notes, ToDos, Opportunities) for the set days |
+
+Open **My Follow-ups** in the AI Sales workspace, or the AIS Follow-up Item
+list. Mark items **Done**, **Dismiss** them (they stay away for the policy's
+dismissal days) or **Snooze** them to a date. **Refresh My List** rebuilds today's
+list. Rebuilding the same day doesn't duplicate items or undo what you marked.
+Each person sees only their own items.
+
+### Scheduler
+
+Two daily jobs: `mxt_ai_sales.hygiene.scheduled_audit` and
+`mxt_ai_sales.followups.scheduled_generate`. They need the bench scheduler
+enabled on the site (`bench --site <site> enable-scheduler`).
+
+ERPNext roles still apply to Leads, Opportunities and Quotations. Salespeople
+need **Sales User** and managers who merge Leads need **Sales Manager**, as
+usual.
+
 ## Roles
 
 | Role | Configuration records | Config Version | Lead Source credential |
@@ -124,6 +217,15 @@ Publish in dependency order:
 | AIS Reviewer | Approve or reject; approve claims; no content edits | Read | Hidden |
 | AIS Auditor | Read every state, export | Read, export | Hidden |
 | AIS Sales User | Read **Published** records only; no Lead Source access | Read | No access |
+
+Phase 2 records:
+
+| Role | Campaigns | Prospects | Findings and duplicates | Follow-up items |
+| --- | --- | --- | --- | --- |
+| AIS Administrator | All; create, activate, pause, close | All | Run audit, apply, merge, dismiss | All |
+| AIS Campaign Manager | All; create, activate, pause, close | All | Run audit, apply, merge, dismiss | All |
+| AIS Sales User | Read the ones they are on | Their campaigns' only | No access | Their own |
+| AIS Auditor | Read all | Read all | Read | Read all |
 
 ## Rules and policies
 
@@ -149,7 +251,7 @@ Both engines are plain Python in `mxt_ai_sales/engine/` and don't import
 The pure engine tests and the code scan need no site:
 
 ```bash
-python3 -m unittest mxt_ai_sales.tests.test_rules mxt_ai_sales.tests.test_policy_merge mxt_ai_sales.tests.test_snapshot mxt_ai_sales.tests.test_no_industry_literals
+python3 -m unittest mxt_ai_sales.tests.test_rules mxt_ai_sales.tests.test_policy_merge mxt_ai_sales.tests.test_snapshot mxt_ai_sales.tests.test_no_industry_literals mxt_ai_sales.tests.test_engine_phase2
 ```
 
 The full suite needs a test site with `allow_tests`. Never point it at
@@ -172,6 +274,13 @@ bench --site <test-site> run-tests --app mxt_ai_sales
 | Sales User cannot edit or publish | `test_permissions` |
 | No industry names in app code | `test_no_industry_literals` |
 | Seeds are idempotent and never publish or approve | `test_seed_packs` |
+| Duplicate, phone and name matching; owner suggestion; follow-up ranking | `test_engine_phase2` |
+| Audit findings, apply and dismiss permissions, duplicate merge | `test_lead_hygiene` |
+| Campaign pins, locked fields, policy check, prospect isolation and scoring | `test_campaigns` |
+| Follow-up reasons, cap, idempotency, snooze, dismiss, own items only | `test_followups` |
+
+The site tests create a Company, Lead Source, Sales Stage and Warehouse Type
+if a bare test site lacks them. All of it is rolled back.
 
 ## Uninstall
 
@@ -184,6 +293,8 @@ Uninstalling removes:
 - the app's DocTypes and their data, including all versions
 - the workflows
 - the five AIS roles and their assignments
+- ToDos, comments, versions and files attached to the app's records
+- the daily report and scheduled jobs
 - the workspace
 - any workflow states and actions the app created, if nothing else uses them
 
@@ -192,8 +303,11 @@ Uninstalling removes:
 ```
 mxt_ai_sales/
   hooks.py, install.py, permissions.py, constants.py, versioning.py
-  engine/            rules.py, policy_merge.py, snapshot.py (pure Python)
-  ai_sales/          config_document.py (shared controller), doctype/, workspace/
+  hygiene.py         Lead audit, apply, merge
+  campaigns.py       membership and pinned configuration
+  followups.py       daily follow-up lists
+  engine/            rules, policy_merge, snapshot, duplicates, lead_checks, followup (pure Python)
+  ai_sales/          config_document.py (shared controller), doctype/, report/, workspace/
   seed/              loader and packs/*.json
   tests/
 ```
@@ -210,7 +324,19 @@ mxt_ai_sales/
   placeholders. The team replaces them with real offerings, and a Reviewer
   approves the claims before any use.
 
+- **Duplicate Leads are merged, not linked.** Confirmed duplicates use ERPNext's
+  standard merge.
+- **Next action lives on the prospect and in a ToDo.** No custom field on Lead.
+- **Owner suggestion order:** creator, then last editor, then the policy's
+  default owner. Administrator and other accounts listed as not people never
+  count as owners.
+
 ## Open items
+
+- **Shared Administrator login.** On MXT backoffice, the Leads owned by
+  Administrator were also created and last edited by Administrator. Every one
+  of them gets the default owner as its suggestion. Individual logins for each
+  salesperson would let ownership and the audit trail work as intended.
 
 - **WhatsApp script on Lead.** MXT backoffice has an enabled server script,
   "Lead - Created/Updated WhatsApp Notification" (After Save). Today it messages

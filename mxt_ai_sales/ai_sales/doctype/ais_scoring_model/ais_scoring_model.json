@@ -1,0 +1,189 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:model_name",
+ "creation": "2026-12-05 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "model_name",
+  "industry",
+  "column_break_1",
+  "qualify_threshold",
+  "nurture_threshold",
+  "max_score",
+  "section_description",
+  "description",
+  "section_rules",
+  "scoring_rules",
+  "qualification_criteria",
+  "workflow_section",
+  "ais_status",
+  "column_break_status",
+  "published_version"
+ ],
+ "fields": [
+  {
+   "fieldname": "model_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Model Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "description": "Leave empty for a model that applies to any industry",
+   "fieldname": "industry",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Industry",
+   "options": "AIS Industry Profile"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "qualify_threshold",
+   "fieldtype": "Float",
+   "label": "Qualify Threshold",
+   "reqd": 1
+  },
+  {
+   "fieldname": "nurture_threshold",
+   "fieldtype": "Float",
+   "label": "Nurture Threshold",
+   "reqd": 1
+  },
+  {
+   "description": "Sum of positive rule weights",
+   "fieldname": "max_score",
+   "fieldtype": "Float",
+   "label": "Max Score",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_description",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "section_rules",
+   "fieldtype": "Section Break",
+   "label": "Rules"
+  },
+  {
+   "fieldname": "scoring_rules",
+   "fieldtype": "Table",
+   "label": "Scoring Rules",
+   "options": "AIS Scoring Rule"
+  },
+  {
+   "fieldname": "qualification_criteria",
+   "fieldtype": "Table",
+   "label": "Qualification Criteria",
+   "options": "AIS Qualification Criterion"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "workflow_section",
+   "fieldtype": "Section Break",
+   "label": "Publishing"
+  },
+  {
+   "allow_on_submit": 0,
+   "default": "Draft",
+   "fieldname": "ais_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Draft\nIn Review\nPublished\nRetired",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_status",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "published_version",
+   "fieldtype": "Link",
+   "label": "Latest Published Version",
+   "no_copy": 1,
+   "options": "AIS Config Version",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-05 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AI Sales",
+ "name": "AIS Scoring Model",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "permlevel": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "AIS Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "permlevel": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "AIS Campaign Manager",
+   "write": 1
+  },
+  {
+   "permlevel": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "AIS Reviewer",
+   "write": 1
+  },
+  {
+   "export": 1,
+   "permlevel": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "AIS Auditor"
+  },
+  {
+   "permlevel": 0,
+   "print": 1,
+   "read": 1,
+   "role": "AIS Sales User"
+  },
+  {
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

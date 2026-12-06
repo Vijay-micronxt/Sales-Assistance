@@ -1,0 +1,565 @@
+{
+ "name": "tiles_sanitaryware",
+ "description": "First target segment: tile and sanitaryware dealers, distributors and project suppliers.",
+ "requires": [
+  "baseline"
+ ],
+ "records": [
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Stock visibility across godowns",
+    "statement": "Stock is spread over showrooms and godowns and nobody knows what is where without calling around.",
+    "detection_signals": [
+     {
+      "signal": "Several godown addresses listed",
+      "source_hint": "Public Directory"
+     },
+     {
+      "signal": "Mentions same-day delivery",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Staff phone the godown before quoting",
+      "source_hint": "Conversation"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Shade and batch mismatch",
+    "statement": "Tiles from different batches do not match in shade, causing returns and unhappy customers.",
+    "detection_signals": [
+     {
+      "signal": "Complaints about colour variation in reviews",
+      "source_hint": "Social Profile"
+     },
+     {
+      "signal": "Manual batch registers",
+      "source_hint": "Conversation"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Breakage and damage tracking",
+    "statement": "Breakage in handling and transit is written off without tracking who or where.",
+    "detection_signals": [
+     {
+      "signal": "High write-offs mentioned",
+      "source_hint": "Conversation"
+     },
+     {
+      "signal": "Own delivery fleet",
+      "source_hint": "Website"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Slow project quotations",
+    "statement": "Builders and architects wait days for project quotations with many SKUs.",
+    "detection_signals": [
+     {
+      "signal": "Lists builder or architect clients",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Large project sales share",
+      "source_hint": "Conversation"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Outstanding dealer credit",
+    "statement": "Sub-dealers and contractors run up credit that is followed up late.",
+    "detection_signals": [
+     {
+      "signal": "Sells through sub-dealers",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Collections handled by the owner",
+      "source_hint": "Conversation"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Industry Profile",
+   "match": [
+    "industry_name"
+   ],
+   "data": {
+    "industry_name": "Tiles and Sanitaryware",
+    "description": "Dealers, distributors and project suppliers of ceramic and vitrified tiles, sanitaryware and bath fittings.",
+    "agent_guidance": "Talk to owners about stock across godowns, shade and batch control, project quotations and dealer credit. Most businesses are family-run; the owner decides. Busy season follows construction activity; avoid festival weeks.",
+    "attributes": [
+     {
+      "attribute_key": "showroom_count",
+      "label": "Showrooms",
+      "data_type": "Int",
+      "required": 0
+     },
+     {
+      "attribute_key": "godown_count",
+      "label": "Godowns",
+      "data_type": "Int",
+      "required": 0
+     },
+     {
+      "attribute_key": "sku_count",
+      "label": "Active SKUs",
+      "data_type": "Int",
+      "required": 0
+     },
+     {
+      "attribute_key": "brands_carried",
+      "label": "Brands carried",
+      "data_type": "Data",
+      "required": 0
+     },
+     {
+      "attribute_key": "uses_erp",
+      "label": "Uses an ERP",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "current_software",
+      "label": "Current billing software",
+      "data_type": "Data",
+      "required": 0
+     },
+     {
+      "attribute_key": "annual_turnover_cr",
+      "label": "Annual turnover",
+      "data_type": "Float",
+      "required": 0,
+      "unit": "INR crore"
+     },
+     {
+      "attribute_key": "project_sales_share_pct",
+      "label": "Project sales share",
+      "data_type": "Float",
+      "required": 0,
+      "unit": "%"
+     },
+     {
+      "attribute_key": "city_tier",
+      "label": "City tier",
+      "data_type": "Select",
+      "required": 0,
+      "options": "Tier 1\nTier 2\nTier 3"
+     },
+     {
+      "attribute_key": "has_website",
+      "label": "Has a website",
+      "data_type": "Check",
+      "required": 0
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "Stock visibility across godowns",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Shade and batch mismatch",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Breakage and damage tracking",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Slow project quotations",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Outstanding dealer credit",
+      "relevance": "Medium"
+     }
+    ],
+    "buyer_personas": [
+     {
+      "persona_title": "Owner or proprietor",
+      "authority": "Decision Maker",
+      "goals": "Grow sales, control credit and stock",
+      "objections": "Staff will not adopt new software"
+     },
+     {
+      "persona_title": "Showroom manager",
+      "authority": "Influencer",
+      "goals": "Quick quotes and accurate stock",
+      "objections": "Extra data entry"
+     },
+     {
+      "persona_title": "Accounts head",
+      "authority": "Influencer",
+      "goals": "Clean GST filing and collections",
+      "objections": "Migration from current software"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Communication Policy",
+   "match": [
+    "policy_name"
+   ],
+   "data": {
+    "policy_name": "Tiles and Sanitaryware Outreach",
+    "scope": "Industry",
+    "industry": "Tiles and Sanitaryware",
+    "parent_policy": "Baseline Outreach Policy",
+    "timezone": "Asia/Kolkata",
+    "send_window_start": "10:30",
+    "send_window_end": "18:30",
+    "approval_mode": "Every Message",
+    "send_mon": 1,
+    "send_tue": 1,
+    "send_wed": 1,
+    "send_thu": 1,
+    "send_fri": 1,
+    "send_sat": 1,
+    "send_sun": 0,
+    "disclosures": "Mention how we found the business.",
+    "channel_rules": [
+     {
+      "channel": "Email",
+      "daily_cap": 30,
+      "cooldown_hours": 96,
+      "consent_basis": "Legitimate Interest"
+     },
+     {
+      "channel": "WhatsApp",
+      "daily_cap": 15,
+      "cooldown_hours": 168,
+      "consent_basis": "Explicit Opt-in"
+     },
+     {
+      "channel": "Phone",
+      "daily_cap": 20,
+      "cooldown_hours": 96,
+      "consent_basis": "Legitimate Interest"
+     }
+    ],
+    "banned_claims": [
+     {
+      "phrase": "zero breakage",
+      "reason": "Cannot be promised"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Industry Profile",
+   "match": [
+    "industry_name"
+   ],
+   "data": {
+    "industry_name": "Tiles and Sanitaryware",
+    "default_policy": "Tiles and Sanitaryware Outreach"
+   }
+  },
+  {
+   "doctype": "AIS Business Category",
+   "match": [
+    "category_name",
+    "industry"
+   ],
+   "data": {
+    "category_name": "Retail Showroom Dealer",
+    "industry": "Tiles and Sanitaryware",
+    "guidance": "Walk-in and contractor sales from one or more showrooms; owner on the floor.",
+    "size_bands": [
+     {
+      "band_label": "Small",
+      "min_employees": 5,
+      "max_employees": 20,
+      "min_annual_revenue": 20000000,
+      "max_annual_revenue": 100000000
+     },
+     {
+      "band_label": "Mid",
+      "min_employees": 21,
+      "max_employees": 80,
+      "min_annual_revenue": 100000001,
+      "max_annual_revenue": 500000000
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "Stock visibility across godowns",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Shade and batch mismatch",
+      "relevance": "High"
+     }
+    ],
+    "attributes": [
+     {
+      "attribute_key": "showroom_count",
+      "expected_value": "1"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Business Category",
+   "match": [
+    "category_name",
+    "industry"
+   ],
+   "data": {
+    "category_name": "Distributor and Stockist",
+    "industry": "Tiles and Sanitaryware",
+    "guidance": "Supplies sub-dealers in a region; large godowns, credit-heavy.",
+    "pain_points": [
+     {
+      "pain_point": "Stock visibility across godowns",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Outstanding dealer credit",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Breakage and damage tracking",
+      "relevance": "Medium"
+     }
+    ],
+    "attributes": [
+     {
+      "attribute_key": "godown_count",
+      "expected_value": "2"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Business Category",
+   "match": [
+    "category_name",
+    "industry"
+   ],
+   "data": {
+    "category_name": "Project Supplier",
+    "industry": "Tiles and Sanitaryware",
+    "guidance": "Supplies builders, hotels and institutions; long quotations and staggered deliveries.",
+    "pain_points": [
+     {
+      "pain_point": "Slow project quotations",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Shade and batch mismatch",
+      "relevance": "Medium"
+     }
+    ],
+    "attributes": [
+     {
+      "attribute_key": "project_sales_share_pct",
+      "expected_value": "40"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Scoring Model",
+   "match": [
+    "model_name"
+   ],
+   "data": {
+    "model_name": "Tiles and Sanitaryware Fit",
+    "industry": "Tiles and Sanitaryware",
+    "qualify_threshold": 60,
+    "nurture_threshold": 35,
+    "description": "Favours multi-location businesses without an ERP, in Tier 1 and 2 cities.",
+    "scoring_rules": [
+     {
+      "attribute_key": "showroom_count",
+      "operator": "gte",
+      "value": "2",
+      "weight": 15
+     },
+     {
+      "attribute_key": "godown_count",
+      "operator": "gte",
+      "value": "2",
+      "weight": 15
+     },
+     {
+      "attribute_key": "sku_count",
+      "operator": "gte",
+      "value": "1000",
+      "weight": 15
+     },
+     {
+      "attribute_key": "uses_erp",
+      "operator": "eq",
+      "value": "0",
+      "weight": 20
+     },
+     {
+      "attribute_key": "annual_turnover_cr",
+      "operator": "between",
+      "value": "5, 200",
+      "weight": 20
+     },
+     {
+      "attribute_key": "city_tier",
+      "operator": "in",
+      "value": "Tier 1, Tier 2",
+      "weight": 10
+     },
+     {
+      "attribute_key": "has_website",
+      "operator": "eq",
+      "value": "1",
+      "weight": 5
+     }
+    ],
+    "qualification_criteria": [
+     {
+      "question": "Is the owner part of the software decision?",
+      "mandatory": 1,
+      "disqualifier": 0
+     },
+     {
+      "question": "Is the business GST registered?",
+      "mandatory": 1,
+      "disqualifier": 1
+     },
+     {
+      "question": "Do they hold stock in more than one location?",
+      "mandatory": 0,
+      "disqualifier": 0
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Tiles and Sanitaryware",
+    "business_category": null,
+    "pain_point": "Stock visibility across godowns",
+    "priority": 90,
+    "pitch_angle": "Know what is in every godown before you quote.",
+    "products": [
+     {
+      "product": "Sample: ERPNext Implementation",
+      "role": "Primary"
+     },
+     {
+      "product": "Sample: Business Analytics Dashboard",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Tiles and Sanitaryware",
+    "business_category": "Retail Showroom Dealer (Tiles and Sanitaryware)",
+    "pain_point": "Shade and batch mismatch",
+    "priority": 80,
+    "pitch_angle": "Sell by batch and shade so the floor matches the sample.",
+    "products": [
+     {
+      "product": "Sample: ERPNext Implementation",
+      "role": "Primary"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Tiles and Sanitaryware",
+    "business_category": "Project Supplier (Tiles and Sanitaryware)",
+    "pain_point": "Slow project quotations",
+    "priority": 85,
+    "pitch_angle": "Send a project quotation the same day, from site.",
+    "products": [
+     {
+      "product": "Sample: Field Sales App",
+      "role": "Primary"
+     },
+     {
+      "product": "Sample: ERPNext Implementation",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Tiles and Sanitaryware",
+    "business_category": "Distributor and Stockist (Tiles and Sanitaryware)",
+    "pain_point": "Outstanding dealer credit",
+    "priority": 75,
+    "pitch_angle": "See every overdue sub-dealer each morning.",
+    "products": [
+     {
+      "product": "Sample: Business Analytics Dashboard",
+      "role": "Primary"
+     },
+     {
+      "product": "Sample: ERPNext Implementation",
+      "role": "Supporting"
+     }
+    ]
+   }
+  }
+ ]
+}

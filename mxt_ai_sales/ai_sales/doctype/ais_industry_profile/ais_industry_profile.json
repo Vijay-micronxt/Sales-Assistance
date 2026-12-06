@@ -1,0 +1,194 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:industry_name",
+ "creation": "2026-12-05 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "industry_name",
+  "parent_industry",
+  "column_break_1",
+  "default_policy",
+  "section_description",
+  "description",
+  "agent_guidance",
+  "section_attributes",
+  "attributes",
+  "section_pain",
+  "pain_points",
+  "buyer_personas",
+  "workflow_section",
+  "ais_status",
+  "column_break_status",
+  "published_version"
+ ],
+ "fields": [
+  {
+   "fieldname": "industry_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Industry Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "parent_industry",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Parent Industry",
+   "options": "AIS Industry Profile"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_policy",
+   "fieldtype": "Link",
+   "label": "Default Communication Policy",
+   "options": "AIS Communication Policy"
+  },
+  {
+   "fieldname": "section_description",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "description": "Guidance future agents must follow for this industry",
+   "fieldname": "agent_guidance",
+   "fieldtype": "Long Text",
+   "label": "Agent Guidance"
+  },
+  {
+   "fieldname": "section_attributes",
+   "fieldtype": "Section Break",
+   "label": "Attributes"
+  },
+  {
+   "fieldname": "attributes",
+   "fieldtype": "Table",
+   "label": "Attribute Definitions",
+   "options": "AIS Attribute Definition"
+  },
+  {
+   "fieldname": "section_pain",
+   "fieldtype": "Section Break",
+   "label": "Pain Points and Personas"
+  },
+  {
+   "fieldname": "pain_points",
+   "fieldtype": "Table",
+   "label": "Pain Points",
+   "options": "AIS Pain Point Link"
+  },
+  {
+   "fieldname": "buyer_personas",
+   "fieldtype": "Table",
+   "label": "Buyer Personas",
+   "options": "AIS Buyer Persona"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "workflow_section",
+   "fieldtype": "Section Break",
+   "label": "Publishing"
+  },
+  {
+   "allow_on_submit": 0,
+   "default": "Draft",
+   "fieldname": "ais_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Draft\nIn Review\nPublished\nRetired",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_status",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "published_version",
+   "fieldtype": "Link",
+   "label": "Latest Published Version",
+   "no_copy": 1,
+   "options": "AIS Config Version",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-05 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AI Sales",
+ "name": "AIS Industry Profile",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "permlevel": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "AIS Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "permlevel": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "AIS Campaign Manager",
+   "write": 1
+  },
+  {
+   "permlevel": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "AIS Reviewer",
+   "write": 1
+  },
+  {
+   "export": 1,
+   "permlevel": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "AIS Auditor"
+  },
+  {
+   "permlevel": 0,
+   "print": 1,
+   "read": 1,
+   "role": "AIS Sales User"
+  },
+  {
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "search_fields": "parent_industry",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

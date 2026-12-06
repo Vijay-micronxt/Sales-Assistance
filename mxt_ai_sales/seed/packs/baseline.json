@@ -1,0 +1,291 @@
+{
+ "name": "baseline",
+ "description": "Global outreach and follow-up policies, lead sources and sample MicroNXT products. Every claim is unapproved.",
+ "requires": [],
+ "records": [
+  {
+   "doctype": "AIS Communication Policy",
+   "match": [
+    "policy_name"
+   ],
+   "data": {
+    "policy_name": "Baseline Outreach Policy",
+    "scope": "Global",
+    "timezone": "Asia/Kolkata",
+    "send_window_start": "10:00",
+    "send_window_end": "18:30",
+    "approval_mode": "Every Message",
+    "send_mon": 1,
+    "send_tue": 1,
+    "send_wed": 1,
+    "send_thu": 1,
+    "send_fri": 1,
+    "send_sat": 1,
+    "send_sun": 0,
+    "disclosures": "Identify MicroNXT Solutions as the sender.\nOffer a clear way to opt out of further messages.",
+    "channel_rules": [
+     {
+      "channel": "Email",
+      "daily_cap": 40,
+      "cooldown_hours": 72,
+      "consent_basis": "Legitimate Interest"
+     },
+     {
+      "channel": "WhatsApp",
+      "daily_cap": 20,
+      "cooldown_hours": 168,
+      "consent_basis": "Explicit Opt-in"
+     },
+     {
+      "channel": "Phone",
+      "daily_cap": 30,
+      "cooldown_hours": 72,
+      "consent_basis": "Legitimate Interest"
+     }
+    ],
+    "banned_claims": [
+     {
+      "phrase": "guaranteed ROI",
+      "reason": "Outcomes depend on the customer"
+     },
+     {
+      "phrase": "100% accurate",
+      "reason": "Absolute claims cannot be supported"
+     },
+     {
+      "phrase": "no risk",
+      "reason": "Misleading"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Lead Source",
+   "match": [
+    "source_name"
+   ],
+   "data": {
+    "source_name": "Sales Team Manual Entry",
+    "access_method": "Manual Entry",
+    "refresh_period_days": 180,
+    "permitted_use": "Contacts the sales team met in person, at trade shows or through referrals, entered with the contact's knowledge.",
+    "storable_fields": [
+     {
+      "fieldname": "company_name",
+      "purpose": "Identify the business"
+     },
+     {
+      "fieldname": "contact_name",
+      "purpose": "Address the contact"
+     },
+     {
+      "fieldname": "designation",
+      "purpose": "Route to the right person"
+     },
+     {
+      "fieldname": "email",
+      "purpose": "Business correspondence"
+     },
+     {
+      "fieldname": "phone",
+      "purpose": "Business calls"
+     },
+     {
+      "fieldname": "city",
+      "purpose": "Territory"
+     },
+     {
+      "fieldname": "website",
+      "purpose": "Research"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Lead Source",
+   "match": [
+    "source_name"
+   ],
+   "data": {
+    "source_name": "Sample: Trade Directory CSV",
+    "access_method": "CSV Import",
+    "refresh_period_days": 90,
+    "permitted_use": "Business listings from directories whose terms allow commercial prospecting. Check the directory's terms before every import. Business contact details only.",
+    "storable_fields": [
+     {
+      "fieldname": "company_name",
+      "purpose": "Identify the business"
+     },
+     {
+      "fieldname": "city",
+      "purpose": "Territory"
+     },
+     {
+      "fieldname": "website",
+      "purpose": "Research"
+     },
+     {
+      "fieldname": "business_phone",
+      "purpose": "Business calls"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Product",
+   "match": [
+    "product_name"
+   ],
+   "data": {
+    "product_name": "Sample: ERPNext Implementation",
+    "product_type": "Service",
+    "description": "Sample record. ERPNext rollout covering stock, buying, selling and accounting.",
+    "capabilities": [
+     {
+      "capability": "Multi-warehouse stock with batches"
+     },
+     {
+      "capability": "Sales and purchase cycle"
+     },
+     {
+      "capability": "GST accounting and e-invoicing"
+     },
+     {
+      "capability": "Credit limits and receivables follow-up"
+     }
+    ],
+    "claims": [
+     {
+      "claim": "Sample claim: single-entity businesses typically go live in 8 to 12 weeks"
+     },
+     {
+      "claim": "Sample claim: one system for stock, billing and accounts"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Product",
+   "match": [
+    "product_name"
+   ],
+   "data": {
+    "product_name": "Sample: Field Sales App",
+    "product_type": "Software",
+    "description": "Sample record. Mobile app for field sales on top of ERPNext.",
+    "capabilities": [
+     {
+      "capability": "Quotations from a phone"
+     },
+     {
+      "capability": "Visit and follow-up log"
+     },
+     {
+      "capability": "Live stock lookup"
+     }
+    ],
+    "claims": [
+     {
+      "claim": "Sample claim: send a quotation during the customer visit"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Product",
+   "match": [
+    "product_name"
+   ],
+   "data": {
+    "product_name": "Sample: Business Analytics Dashboard",
+    "product_type": "Software",
+    "description": "Sample record. Owner dashboards built on ERPNext data.",
+    "capabilities": [
+     {
+      "capability": "Daily sales and collections view"
+     },
+     {
+      "capability": "Ageing and overdue alerts"
+     },
+     {
+      "capability": "Branch comparison"
+     }
+    ],
+    "claims": [
+     {
+      "claim": "Sample claim: see outstanding receivables by customer every morning"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Follow-up Policy",
+   "match": [
+    "policy_name"
+   ],
+   "data": {
+    "policy_name": "Baseline Follow-up Policy",
+    "is_default": 1,
+    "first_contact_within_days": 2,
+    "stale_after_days": 30,
+    "quotation_followup_days": 7,
+    "opportunity_grace_days": 0,
+    "max_items_per_user": 15,
+    "dismiss_suppress_days": 14,
+    "duplicate_name_similarity": 85,
+    "not_people": "Administrator\nGuest",
+    "internal_email_domains": "micronxt.com",
+    "reason_rules": [
+     {
+      "reason": "next_action_due",
+      "label": "Next action due",
+      "priority": 100,
+      "enabled": 1
+     },
+     {
+      "reason": "overdue_todo",
+      "label": "Overdue task",
+      "priority": 90,
+      "enabled": 1
+     },
+     {
+      "reason": "opportunity_overdue",
+      "label": "Opportunity past close date",
+      "priority": 80,
+      "enabled": 1
+     },
+     {
+      "reason": "quotation_no_followup",
+      "label": "Quotation awaiting follow-up",
+      "priority": 75,
+      "enabled": 1
+     },
+     {
+      "reason": "qualified_no_opportunity",
+      "label": "Qualified, create Opportunity",
+      "priority": 70,
+      "enabled": 1
+     },
+     {
+      "reason": "new_lead_uncontacted",
+      "label": "New lead not contacted",
+      "priority": 60,
+      "enabled": 1
+     },
+     {
+      "reason": "lead_unassigned",
+      "label": "Lead has no owner",
+      "priority": 50,
+      "enabled": 1
+     },
+     {
+      "reason": "stale_lead",
+      "label": "Stale lead",
+      "priority": 40,
+      "enabled": 1
+     }
+    ]
+   }
+  }
+ ]
+}

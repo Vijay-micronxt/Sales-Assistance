@@ -1,0 +1,60 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-05 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "band_label",
+  "min_employees",
+  "max_employees",
+  "min_annual_revenue",
+  "max_annual_revenue"
+ ],
+ "fields": [
+  {
+   "fieldname": "band_label",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Band Label",
+   "reqd": 1
+  },
+  {
+   "fieldname": "min_employees",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Min Employees"
+  },
+  {
+   "fieldname": "max_employees",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Max Employees"
+  },
+  {
+   "fieldname": "min_annual_revenue",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Min Annual Revenue"
+  },
+  {
+   "fieldname": "max_annual_revenue",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Max Annual Revenue"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-05 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AI Sales",
+ "name": "AIS Size Band",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

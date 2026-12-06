@@ -1,0 +1,53 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-05 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "persona_title",
+  "authority",
+  "goals",
+  "objections"
+ ],
+ "fields": [
+  {
+   "fieldname": "persona_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Persona Title",
+   "reqd": 1
+  },
+  {
+   "fieldname": "authority",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Authority",
+   "options": "Decision Maker\nInfluencer\nUser\nGatekeeper"
+  },
+  {
+   "fieldname": "goals",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Goals"
+  },
+  {
+   "fieldname": "objections",
+   "fieldtype": "Small Text",
+   "label": "Objections"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-05 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AI Sales",
+ "name": "AIS Buyer Persona",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

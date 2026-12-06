@@ -1,0 +1,279 @@
+"""AI Lead Research on a site, with the Claude call replaced by a fake."""
+
+from unittest.mock import patch
+
+import frappe
+from frappe.tests.utils import FrappeTestCase
+
+from mxt_ai_sales import research
+from mxt_ai_sales.tests.phase2_fixtures import lead as make_lead
+from mxt_ai_sales.tests.phase2_fixtures import setup_users
+from mxt_ai_sales.tests.utils import as_user, user
+
+KEY1 = "sk-ant-test-first-key-0001"
+KEY2 = "sk-ant-test-second-key-0002"
+SOURCE = "https://www.res-example-co.in/contact"
+PRIVATE = f"res-person-{frappe.generate_hash(length=6)}@private.example"
+
+
+def lead(**fields):
+	# Owned by someone, so these Leads do not fill the follow-up lists of other tests.
+	fields.setdefault("lead_owner", user("reviewer"))
+	return make_lead(**fields)
+
+
+class Obj:
+	def __init__(self, **kw):
+		self.__dict__.update(kw)
+		self._kw = kw
+
+	def to_dict(self):
+		def plain(v):
+			if isinstance(v, Obj):
+				return v.to_dict()
+			return [plain(i) for i in v] if isinstance(v, list) else v
+
+		return {k: plain(v) for k, v in self._kw.items()}
+
+
+class APIError(Exception):
+	def __init__(self, message, status_code):
+		super().__init__(message)
+		self.status_code = status_code
+
+
+def response(blocks, stop="end_turn", searches=0, model="claude-opus-5-5"):
+	usage = Obj(
+		input_tokens=20_000,
+		output_tokens=2_000,
+		cache_creation_input_tokens=0,
+		cache_read_input_tokens=0,
+		server_tool_use=Obj(web_search_requests=searches),
+	)
+	return Obj(content=blocks, stop_reason=stop, usage=usage, model=model)
+
+
+def search_block():
+	return Obj(
+		type="web_search_tool_result",
+		tool_use_id="srv_1",
+		content=[Obj(type="web_search_result", url=SOURCE, title="Contact us")],
+	)
+
+
+def findings(**overrides):
+	data = {
+		"match": "found",
+		"matched_company": "Res Example Co Pvt Ltd",
+		"summary": "Makes things.",
+		"fields": [
+			{"field": "website", "value": "res-example-co.in", "confidence": "High", "source_url": SOURCE, "evidence": "site"},
+			{"field": "email_id", "value": "info@res-example-co.in", "confidence": "High", "source_url": SOURCE, "evidence": "mail"},
+			{"field": "email_id", "value": "ravi.k@res-example-co.in", "confidence": "High", "source_url": SOURCE, "evidence": "x"},
+			{"field": "city", "value": "Pune", "confidence": "Medium", "source_url": SOURCE, "evidence": "Pune office"},
+			{"field": "state", "value": "Goa", "confidence": "High", "source_url": "https://invented.example/x", "evidence": "?"},
+			{"field": "industry", "value": "No Such Industry Type", "confidence": "Low", "source_url": SOURCE, "evidence": "?"},
+		],
+		"candidates": [],
+		"fit": {"industry": "Not a published industry", "category": None, "verdict": "Possible", "reasons": "Sizeable."},
+	}
+	data.update(overrides)
+	return data
+
+
+def tool_block(data):
+	return Obj(type="tool_use", id="tu_1", name=research.TOOL_NAME, input=data)
+
+
+class TestResearch(FrappeTestCase):
+	@classmethod
+	def setUpClass(cls):
+		super().setUpClass()
+		setup_users()
+		settings = frappe.get_single(research.SETTINGS)
+		settings.enabled = 1
+		settings.model = "claude-opus-5-5"
+		settings.daily_lead_limit = 1000
+		settings.save(ignore_permissions=True)
+
+	def setUp(self):
+		frappe.local.conf["claude_api_keys_ai_sales"] = [KEY1, KEY2]
+		frappe.local.conf["ai_sales_monthly_cap_usd"] = 100000
+
+	def tearDown(self):
+		for key in ("claude_api_keys_ai_sales", "ai_sales_monthly_cap_usd"):
+			frappe.local.conf.pop(key, None)
+		frappe.set_user("Administrator")
+
+	def queue(self, *leads):
+		with as_user("manager"):
+			return research.request_research([l.name for l in leads])
+
+	def test_research_review_and_apply(self):
+		row = lead(lead_name="Res Person", company_name="Res Example Co", phone="9999911111", email_id=PRIVATE)
+		calls = []
+
+		def fake(key, **kwargs):
+			calls.append((key, kwargs))
+			if len(calls) == 1:
+				return response([search_block()], stop="pause_turn", searches=2)
+			return response([tool_block(findings())])
+
+		queued = self.queue(row)["queued"]
+		with patch.object(research, "_create_message", side_effect=fake):
+			research.process_queue()
+		doc = frappe.get_doc(research.RESEARCH, queued[0])
+
+		self.assertEqual(doc.status, "Ready for Review")
+		# The prompt carries the company, not the Lead's phone, email or the keys.
+		sent = calls[0][1]["messages"][0]["content"] + calls[0][1]["system"]
+		self.assertIn("Res Example Co", sent)
+		for secret in ("9999911111", PRIVATE, KEY1, KEY2):
+			self.assertNotIn(secret, sent)
+		# pause_turn continues the same conversation, without a new user message.
+		self.assertEqual([m["role"] for m in calls[1][1]["messages"]], ["user", "assistant"])
+
+		proposed = {p.field: p.proposed_value for p in doc.proposals}
+		self.assertEqual(proposed.get("website"), "https://res-example-co.in")
+		self.assertEqual(proposed.get("email_id"), "info@res-example-co.in")
+		self.assertNotIn("state", proposed)  # its source was never seen
+		self.assertIn("personal", doc.dropped)
+		self.assertIsNone(doc.fit_industry)  # not a published industry
+		self.assertEqual(doc.web_searches, 2)
+		self.assertGreater(doc.cost_usd, 0)
+
+		with as_user("sales"):
+			with self.assertRaises(frappe.PermissionError):
+				research.apply_research(doc.name, [p.name for p in doc.proposals])
+		# ERPNext Lead emails are unique: one already in use is skipped, not an error.
+		if not frappe.db.exists("Lead", {"email_id": "info@res-example-co.in"}):
+			lead(lead_name="Res Holder", email_id="info@res-example-co.in")
+		with as_user("manager"):
+			result = research.apply_research(doc.name, [p.name for p in doc.proposals])
+		skipped = " ".join(result["skipped"])
+		self.assertIn("No Such Industry Type", skipped)
+		self.assertIn("already uses", skipped)
+		updated = frappe.get_doc("Lead", row.name)
+		self.assertEqual(updated.website, "https://res-example-co.in")
+		self.assertEqual(updated.city, "Pune")
+		self.assertEqual(updated.phone, "9999911111")
+		self.assertTrue(frappe.db.exists("Comment", {"reference_name": row.name, "content": ["like", f"%{doc.name}%"]}))
+		self.assertEqual(frappe.db.get_value(research.RESEARCH, doc.name, "status"), "Applied")
+		with as_user("manager"), self.assertRaises(frappe.ValidationError):
+			research.apply_research(doc.name, [])
+
+	def test_ambiguous_and_not_found_propose_nothing(self):
+		a = lead(lead_name="Res Ambiguous", company_name="Res Common Name")
+		b = lead(lead_name="Res Nowhere", company_name="Res Nowhere Co")
+		answers = [
+			findings(match="ambiguous", candidates=[{"name": "Res One", "city": "Pune", "website": None, "note": "n"}]),
+			findings(match="not_found", fields=[]),
+		]
+		self.queue(a, b)
+		with patch.object(research, "_create_message", side_effect=lambda key, **kw: response([search_block(), tool_block(answers.pop(0))])):
+			research.process_queue()
+		ra = frappe.get_last_doc(research.RESEARCH, {"lead": a.name})
+		rb = frappe.get_last_doc(research.RESEARCH, {"lead": b.name})
+		self.assertEqual((ra.status, len(ra.proposals)), ("Ready for Review", 0))
+		self.assertIn("Res One", ra.candidates)
+		self.assertEqual(rb.status, "No Match")
+
+	def test_key_failover_and_errors_hide_keys(self):
+		row = lead(lead_name="Res Keys", company_name="Res Keys Co")
+		used = []
+
+		def fake(key, **kwargs):
+			used.append(key)
+			if key == KEY1:
+				raise APIError(f"invalid x-api-key {KEY1}", 401)
+			raise APIError(f"server error for {KEY2} and sk-ant-other-secret", 500)
+
+		self.queue(row)
+		with patch.object(research, "_create_message", side_effect=fake):
+			research.process_queue()
+		doc = frappe.get_last_doc(research.RESEARCH, {"lead": row.name})
+		self.assertEqual(used, [KEY1, KEY2])
+		self.assertEqual(doc.status, "Failed")
+		for secret in (KEY1, KEY2, "sk-ant-other-secret"):
+			self.assertNotIn(secret, doc.error)
+		self.assertNotIn(KEY1, frappe.as_json(research.get_status()))
+
+	def test_refusal_and_missing_findings_fail(self):
+		row = lead(lead_name="Res Refuse", company_name="Res Refuse Co")
+		self.queue(row)
+		with patch.object(research, "_create_message", side_effect=lambda key, **kw: response([], stop="refusal")):
+			research.process_queue()
+		self.assertEqual(frappe.get_last_doc(research.RESEARCH, {"lead": row.name}).status, "Failed")
+
+		other = lead(lead_name="Res Silent", company_name="Res Silent Co")
+		self.queue(other)
+		with patch.object(research, "_create_message", side_effect=lambda key, **kw: response([Obj(type="text", text="hm")])):
+			research.process_queue()
+		doc = frappe.get_last_doc(research.RESEARCH, {"lead": other.name})
+		self.assertEqual(doc.status, "Failed")
+		self.assertGreater(doc.cost_usd, 0)  # spend is recorded even when the run fails
+
+	def test_cap_and_limits(self):
+		row = lead(lead_name="Res Cap", company_name="Res Cap Co")
+		spent = research.spent_this_month()
+		frappe.local.conf["ai_sales_monthly_cap_usd"] = spent + 0.05
+		with as_user("manager"), self.assertRaises(frappe.ValidationError):
+			research.request_research([row.name])
+
+		# Queued while there was budget, then the cap is lowered: the job holds the rest.
+		frappe.local.conf["ai_sales_monthly_cap_usd"] = spent + 100
+		name = self.queue(row)["queued"][0]
+		frappe.local.conf["ai_sales_monthly_cap_usd"] = spent + 0.05
+		with patch.object(research, "_create_message", side_effect=AssertionError("must not call")):
+			research.process_queue()
+		self.assertEqual(frappe.db.get_value(research.RESEARCH, name, "status"), "On Hold")
+
+		# Requesting again re-queues the held record instead of adding another.
+		frappe.local.conf["ai_sales_monthly_cap_usd"] = spent + 100
+		self.assertEqual(self.queue(row)["queued"], [name])
+		# A Lead with open research is skipped.
+		self.assertEqual(self.queue(row)["skipped"], [row.name])
+		with as_user("manager"):
+			research.reject_research(name)
+
+		settings = frappe.get_single(research.SETTINGS)
+		settings.daily_lead_limit = 1
+		settings.save(ignore_permissions=True)
+		try:
+			extra = lead(lead_name="Res Limit", company_name="Res Limit Co")
+			with as_user("manager"), self.assertRaises(frappe.ValidationError):
+				research.request_research([extra.name])
+		finally:
+			settings.daily_lead_limit = 1000
+			settings.save(ignore_permissions=True)
+
+	def test_permissions_and_switches(self):
+		row = lead(lead_name="Res Perm", company_name="Res Perm Co")
+		for key in ("sales", "auditor", "reviewer"):
+			with as_user(key), self.assertRaises(frappe.PermissionError):
+				research.request_research([row.name])
+		with as_user("auditor"):
+			self.assertTrue(frappe.has_permission(research.RESEARCH, "read"))
+			self.assertFalse(frappe.has_permission(research.RESEARCH, "write"))
+		with as_user("sales"):
+			self.assertFalse(frappe.has_permission(research.RESEARCH, "read"))
+
+		frappe.local.conf.pop("claude_api_keys_ai_sales")
+		frappe.local.conf["claude_api_keys"] = "sk-ant-shared-a, sk-ant-shared-b"
+		try:
+			keys, source = research.api_keys()
+			self.assertEqual(keys, ["sk-ant-shared-a", "sk-ant-shared-b"])
+			self.assertIn("claude_api_keys", source)
+		finally:
+			frappe.local.conf.pop("claude_api_keys")
+		if not research.api_keys()[0]:
+			with as_user("manager"), self.assertRaises(frappe.ValidationError):
+				research.request_research([row.name])
+
+		frappe.db.set_single_value(research.SETTINGS, "enabled", 0)
+		frappe.local.conf["claude_api_keys_ai_sales"] = [KEY1]
+		try:
+			with as_user("manager"), self.assertRaises(frappe.ValidationError):
+				research.request_research([row.name])
+		finally:
+			frappe.db.set_single_value(research.SETTINGS, "enabled", 1)

@@ -1,0 +1,97 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-07 13:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "model",
+  "max_searches_per_lead",
+  "daily_lead_limit",
+  "column_break_1",
+  "usage_html",
+  "section_key",
+  "api_key"
+ ],
+ "fields": [
+  {
+   "default": "0",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enable AI research"
+  },
+  {
+   "default": "claude-opus-5-5",
+   "description": "Opus 5.5 is the most accurate. Sonnet 5.5 costs about half.",
+   "fieldname": "model",
+   "fieldtype": "Select",
+   "label": "AI model",
+   "options": "claude-opus-5-5\nclaude-sonnet-5-5"
+  },
+  {
+   "default": "5",
+   "fieldname": "max_searches_per_lead",
+   "fieldtype": "Int",
+   "label": "Web searches per Lead (max)"
+  },
+  {
+   "default": "50",
+   "fieldname": "daily_lead_limit",
+   "fieldtype": "Int",
+   "label": "Leads per day (max)"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "usage_html",
+   "fieldtype": "HTML",
+   "label": "Usage"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_key",
+   "fieldtype": "Section Break",
+   "label": "API key"
+  },
+  {
+   "description": "Only used when site config has neither claude_api_keys_ai_sales nor claude_api_keys. The monthly cap is ai_sales_monthly_cap_usd in site config (default 10).",
+   "fieldname": "api_key",
+   "fieldtype": "Password",
+   "label": "Claude API key (fallback)"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-07 13:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AI Sales",
+ "name": "AIS AI Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "permlevel": 0,
+   "read": 1,
+   "role": "AIS Administrator",
+   "write": 1
+  },
+  {
+   "permlevel": 0,
+   "read": 1,
+   "role": "AIS Campaign Manager"
+  },
+  {
+   "permlevel": 0,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

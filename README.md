@@ -38,7 +38,8 @@ There are still no agents, model calls or outreach. Later phases add them.
 
 - Frappe v15 and ERPNext v15. It was developed and tested on Frappe 15.130.0
   and ERPNext 15.128.0. MXT backoffice runs 15.103.2 and 15.102.0.
-- No extra Python packages.
+- The `anthropic` Python package, for AI Lead Research only. It is listed in
+  `pyproject.toml`; on an existing bench run `bench pip install anthropic`.
 
 ## Install (staging first)
 
@@ -242,14 +243,75 @@ Each person sees only their own items.
 ### Scheduler
 
 Two daily jobs: `mxt_ai_sales.hygiene.scheduled_audit` and
-`mxt_ai_sales.followups.scheduled_generate`. They need the bench scheduler
+`mxt_ai_sales.followups.scheduled_generate`, and an hourly
+`mxt_ai_sales.research.scheduled_resume` that restarts the AI research queue
+after a restart. AI research runs on the `long` queue, so a worker for it must
+be running. They need the bench scheduler
 enabled on the site (`bench --site <site> enable-scheduler`).
 
 ERPNext roles still apply to Leads, Opportunities and Quotations. Salespeople
 need **Sales User** and managers who merge Leads need **Sales Manager**, as
 usual.
 
-## Roles
+## AI Lead Research (Phase 3)
+
+Claude looks up a Lead's company on the web and proposes changes to the Lead.
+Nothing is written until a manager accepts it.
+
+1. A manager selects Leads in **Lead Review** (Actions, *Research selected
+   with AI*) or the Lead list (Actions, *Research with AI*). A dialog shows the
+   estimated cost and the budget left, then queues them.
+2. A background job researches them one at a time, with a short pause
+   between Leads. Each result is an **AIS Lead Research** record: what the
+   company does, a fit verdict against the published industries, and the
+   proposed changes, each with its source page and a quote.
+3. The manager opens the record, checks the sources, ticks the changes to
+   keep and clicks *Apply ticked*. The Lead is saved with the manager's own
+   permissions and gets a comment listing the changes and sources.
+
+What the AI may propose: organization name (only when empty), website,
+general company phone, general company email (info@, sales@ and the like,
+never a person's address), city, state, country, industry and number of
+employees. Every value must come from a page in the search results; values
+the AI could not have seen are dropped and listed under *Not proposed*. When
+several companies could match, nothing is proposed and the candidates are
+listed instead.
+
+What is sent to Anthropic: the Lead's name, organization name, city, state,
+country and website, and the names of the published industries and
+categories. Never the Lead's phone, email, notes or owner. The Lead name may
+be a person's name.
+
+### Setup
+
+| Setting | Where | Default |
+| --- | --- | --- |
+| API keys | site config `claude_api_keys_ai_sales`, else `claude_api_keys` (a list), else the Password field in AIS AI Settings | none |
+| Monthly cap in US$ | site config `ai_sales_monthly_cap_usd` | 10 |
+| Price overrides | site config `ai_sales_prices`, e.g. `{"claude-opus-5-5": {"input": 4, "output": 20}}` | list prices |
+| On or off, model, searches per Lead, Leads per day | AIS AI Settings | off, Opus 5.5, 5, 50 |
+
+When several keys are listed, the next one is tried if a key is refused or
+rate limited. Keys are never stored on records, logged, shown in the browser
+or sent in a prompt; error text is scrubbed of them.
+
+Models: Claude Opus 5.5 (most accurate) or Claude Sonnet 5.5 (about half the
+cost). Other providers' keys in site config are not used.
+
+### How the cap is tracked
+
+Every Claude response reports the tokens and web searches it used. Each run's
+cost is worked out from those and the price table and stored on its research
+record, including failed runs. Spend this month is the sum of those records.
+Before each Lead the job checks that spend plus a held-back amount per Lead
+(US$0.30 for Opus, US$0.15 for Sonnet) stays under the cap; if not, the rest
+of the queue goes **On Hold** until next month or a higher cap. Queuing them
+again resumes them. The figure is the app's own estimate from list prices;
+Anthropic's invoice is the final word.
+
+Only AIS Administrators and Campaign Managers can run, apply or reject
+research. Auditors can read the records.
+
 
 | Role | Configuration records | Config Version | Lead Source credential |
 | --- | --- | --- | --- |
@@ -292,7 +354,7 @@ Both engines are plain Python in `mxt_ai_sales/engine/` and don't import
 The pure engine tests and the code scan need no site:
 
 ```bash
-python3 -m unittest mxt_ai_sales.tests.test_rules mxt_ai_sales.tests.test_policy_merge mxt_ai_sales.tests.test_snapshot mxt_ai_sales.tests.test_no_industry_literals mxt_ai_sales.tests.test_engine_phase2
+python3 -m unittest mxt_ai_sales.tests.test_rules mxt_ai_sales.tests.test_policy_merge mxt_ai_sales.tests.test_snapshot mxt_ai_sales.tests.test_no_industry_literals mxt_ai_sales.tests.test_engine_phase2 mxt_ai_sales.tests.test_research_engine
 ```
 
 The full suite needs a test site with `allow_tests`. Never point it at
@@ -319,6 +381,8 @@ bench --site <test-site> run-tests --app mxt_ai_sales
 | Audit findings, apply and dismiss permissions, duplicate merge | `test_lead_hygiene` |
 | Campaign pins, locked fields, policy check, prospect isolation and scoring | `test_campaigns` |
 | Follow-up reasons, cap, idempotency, snooze, dismiss, own items only | `test_followups` |
+| AI proposals need a seen source; personal emails refused; cost | `test_research_engine` |
+| AI research with Claude faked: apply, key failover, no keys in errors or prompts, cap, limits, roles | `test_research` |
 
 The site tests create a Company, Lead Source, Sales Stage and Warehouse Type
 if a bare test site lacks them. All of it is rolled back.

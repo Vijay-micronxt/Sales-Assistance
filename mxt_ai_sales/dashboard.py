@@ -90,6 +90,7 @@ def _team_actions() -> list[dict]:
 			_("Review and merge, or mark as not duplicates"),
 			["List", "AIS Duplicate Group", {"status": "Open"}],
 		),
+		_ai_action(),
 		_action(
 			"planned",
 			_("Campaigns not started"),
@@ -99,6 +100,19 @@ def _team_actions() -> list[dict]:
 			"blue",
 		),
 	]
+
+
+def _ai_action() -> dict:
+	from mxt_ai_sales.research import RESEARCH, cap_usd, spent_this_month
+
+	return _action(
+		"ai_research",
+		_("AI research to review"),
+		frappe.db.count(RESEARCH, {"status": "Ready for Review"}),
+		_("US${0} of US${1} AI budget used this month").format(f"{spent_this_month():.2f}", f"{cap_usd():g}"),
+		["List", RESEARCH, {"status": "Ready for Review"}],
+		"blue",
+	)
 
 
 def _setup_checklist() -> list[dict]:

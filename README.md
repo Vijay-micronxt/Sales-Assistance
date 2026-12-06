@@ -140,6 +140,39 @@ how long a dismissal lasts, name similarity for duplicates, accounts that are
 not people (for example `Administrator`), internal email domains, and the
 priority of each follow-up reason.
 
+### Sales Dashboard
+
+**AI Sales → Sales Dashboard** is the place to start each day. Every number
+opens the list behind it.
+
+- **Your actions today:** follow-ups on today's list, overdue ToDos, prospect
+  actions due, and qualified prospects with no Opportunity. Below them is the
+  top of today's follow-up list, with **Done** and **Tomorrow** on each row.
+- **Team and data** (Campaign Managers, Administrators and Auditors): Leads with
+  no owner, Leads to clean up, possible duplicates, campaigns not started, and
+  each salesperson's follow-ups for today.
+- **Campaigns:** prospects in each stage, for the campaigns you can see.
+- **Finish setting up** (Campaign Managers and Administrators): a checklist that
+  shows until the follow-up policy, an industry and scoring model, salespeople
+  and an active campaign are in place.
+
+### Lead Review
+
+**AI Sales → Lead Review** shows the audit's findings as **one row per Lead**,
+with all its problems on that row and the Lead with the most problems first.
+Click a problem total to filter by it, or filter by owner or search.
+
+- **Apply suggestion** writes the suggested owner and company. It never
+  disables a Lead.
+- **Assign** sets an owner you choose. Several Leads can be assigned at once from
+  **Actions**.
+- **Disable Lead** appears only on Leads that look like test or spam, and asks
+  first.
+- **×** on a problem ignores that one; **Ignore** ignores all problems on the Lead.
+  Later audits leave ignored problems alone.
+
+The AIS Lead Finding list still holds the same findings, one row per problem.
+
 ### Lead data quality
 
 The audit runs daily, or on demand with **Run Audit** in the AIS Lead Finding

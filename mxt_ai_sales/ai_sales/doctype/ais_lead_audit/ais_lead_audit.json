@@ -1,0 +1,127 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:AIS-AUD-{#####}",
+ "creation": "2026-12-05 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "status",
+  "started_on",
+  "finished_on",
+  "run_by",
+  "column_break_1",
+  "policy_version",
+  "leads_checked",
+  "open_findings",
+  "open_duplicate_groups",
+  "error"
+ ],
+ "fields": [
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Running\nCompleted\nFailed",
+   "read_only": 1
+  },
+  {
+   "fieldname": "started_on",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Started On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "finished_on",
+   "fieldtype": "Datetime",
+   "label": "Finished On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "run_by",
+   "fieldtype": "Link",
+   "label": "Run By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "policy_version",
+   "fieldtype": "Link",
+   "label": "Policy Version",
+   "options": "AIS Config Version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "leads_checked",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Leads Checked",
+   "read_only": 1
+  },
+  {
+   "fieldname": "open_findings",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Open Findings",
+   "read_only": 1
+  },
+  {
+   "fieldname": "open_duplicate_groups",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Open Duplicate Groups",
+   "read_only": 1
+  },
+  {
+   "fieldname": "error",
+   "fieldtype": "Small Text",
+   "label": "Error",
+   "read_only": 1
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-05 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AI Sales",
+ "name": "AIS Lead Audit",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "delete": 1,
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "role": "AIS Administrator"
+  },
+  {
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "role": "AIS Campaign Manager"
+  },
+  {
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "role": "AIS Auditor"
+  },
+  {
+   "permlevel": 0,
+   "read": 1,
+   "role": "System Manager"
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

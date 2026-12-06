@@ -1,6 +1,6 @@
 {
  "name": "baseline",
- "description": "Global outreach policy, lead sources and sample MicroNXT products. Every claim is unapproved.",
+ "description": "Global outreach and follow-up policies, lead sources and sample MicroNXT products. Every claim is unapproved.",
  "requires": [],
  "records": [
   {
@@ -214,6 +214,75 @@
     "claims": [
      {
       "claim": "Sample claim: see outstanding receivables by customer every morning"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Follow-up Policy",
+   "match": [
+    "policy_name"
+   ],
+   "data": {
+    "policy_name": "Baseline Follow-up Policy",
+    "is_default": 1,
+    "first_contact_within_days": 2,
+    "stale_after_days": 30,
+    "quotation_followup_days": 7,
+    "opportunity_grace_days": 0,
+    "max_items_per_user": 15,
+    "dismiss_suppress_days": 14,
+    "duplicate_name_similarity": 85,
+    "not_people": "Administrator\nGuest",
+    "internal_email_domains": "micronxt.com",
+    "reason_rules": [
+     {
+      "reason": "next_action_due",
+      "label": "Next action due",
+      "priority": 100,
+      "enabled": 1
+     },
+     {
+      "reason": "overdue_todo",
+      "label": "Overdue task",
+      "priority": 90,
+      "enabled": 1
+     },
+     {
+      "reason": "opportunity_overdue",
+      "label": "Opportunity past close date",
+      "priority": 80,
+      "enabled": 1
+     },
+     {
+      "reason": "quotation_no_followup",
+      "label": "Quotation awaiting follow-up",
+      "priority": 75,
+      "enabled": 1
+     },
+     {
+      "reason": "qualified_no_opportunity",
+      "label": "Qualified, create Opportunity",
+      "priority": 70,
+      "enabled": 1
+     },
+     {
+      "reason": "new_lead_uncontacted",
+      "label": "New lead not contacted",
+      "priority": 60,
+      "enabled": 1
+     },
+     {
+      "reason": "lead_unassigned",
+      "label": "Lead has no owner",
+      "priority": 50,
+      "enabled": 1
+     },
+     {
+      "reason": "stale_lead",
+      "label": "Stale lead",
+      "priority": 40,
+      "enabled": 1
      }
     ]
    }

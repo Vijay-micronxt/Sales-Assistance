@@ -30,7 +30,16 @@ CONFIG_DOCTYPES = (
 	"AIS Scoring Model",
 	"AIS Communication Policy",
 	"AIS Lead Source",
+	"AIS Follow-up Policy",
 )
+
+# Roles that manage campaigns, data-quality findings and everyone's lists.
+MANAGER_ROLES = frozenset({ROLE_ADMIN, ROLE_MANAGER})
+# Roles that see every campaign, prospect and follow-up item.
+ALL_CAMPAIGNS_ROLES = frozenset({ROLE_ADMIN, ROLE_MANAGER, ROLE_AUDITOR, "System Manager"})
+
+OPEN_LEAD_STATUSES = ("Lead", "Open", "Replied", "Interested")
+CLOSED_PROSPECT_STAGES = ("Disqualified", "Converted")
 
 VERSION_DOCTYPE = "AIS Config Version"
 VERSION_PUBLISHED, VERSION_SUPERSEDED, VERSION_RETIRED = "Published", "Superseded", "Retired"

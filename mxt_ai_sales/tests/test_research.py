@@ -266,6 +266,14 @@ class TestResearch(FrappeTestCase):
 			self.assertIn("claude_api_keys", source)
 		finally:
 			frappe.local.conf.pop("claude_api_keys")
+		# The ERPNext AI assistant app nests its keys.
+		frappe.local.conf["enable_ai_assistant"] = {"ai_provider_chat": "x", "claude_api_keys": ["sk-ant-nested-a"]}
+		try:
+			keys, source = research.api_keys()
+			self.assertEqual(keys, ["sk-ant-nested-a"])
+			self.assertIn("enable_ai_assistant", source)
+		finally:
+			frappe.local.conf.pop("enable_ai_assistant")
 		if not research.api_keys()[0]:
 			with as_user("manager"), self.assertRaises(frappe.ValidationError):
 				research.request_research([row.name])

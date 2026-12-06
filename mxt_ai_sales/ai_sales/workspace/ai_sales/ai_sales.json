@@ -79,7 +79,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Lead Data Quality",
-   "link_count": 4,
+   "link_count": 6,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -112,6 +112,28 @@
    "label": "Lead Audit",
    "link_count": 0,
    "link_to": "AIS Lead Audit",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lead Research",
+   "link_count": 0,
+   "link_to": "AIS Lead Research",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "AI Settings",
+   "link_count": 0,
+   "link_to": "AIS AI Settings",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -352,7 +374,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-07 12:00:00.000000",
+ "modified": "2026-12-07 13:00:00.000000",
  "modified_by": "Administrator",
  "module": "AI Sales",
  "name": "AI Sales",

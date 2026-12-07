@@ -114,6 +114,11 @@ How packs behave:
 
 ## Using it in Desk
 
+New to the app? Open **AI Sales Guide** (first shortcut in the AI Sales
+workspace). It explains every part in plain language, who does what, and how to
+start, and shows which setup steps this site has done. Every AI Sales role can
+open it.
+
 Open **AI Sales** in Desk. The workflow for each record is:
 
 1. **Draft.** An AIS Campaign Manager or Administrator edits the record, then
@@ -544,6 +549,7 @@ mxt_ai_sales/
   followups.py       daily follow-up lists
   research.py        AI Lead Research (Claude calls, budget, apply)
   discovery.py       Lead Discovery (searches, matching, create Leads, page data)
+  guide.py           data for the AI Sales Guide page
   engine/            rules, policy_merge, snapshot, duplicates, lead_checks, followup, research, discovery (pure Python)
   ai_sales/          config_document.py (shared controller), doctype/, report/, workspace/
   seed/              loader and packs/*.json

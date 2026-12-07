@@ -1,0 +1,255 @@
+{
+ "name": "micronxt_offerings",
+ "title": "MicroNXT Offerings",
+ "description": "MicroNXT and StoreNXT products and services, from delivered projects. Claims load unapproved; a Reviewer approves each one.",
+ "requires": [
+  "baseline"
+ ],
+ "records": [
+  {
+   "doctype": "AIS Product",
+   "match": [
+    "product_name"
+   ],
+   "data": {
+    "product_name": "MicroNXT ERPNext Implementation",
+    "product_type": "Service",
+    "description": "ERPNext set up and run for a trading or retail business: stock, buying, selling, GST accounts and approvals, moved over from Tally or spreadsheets.",
+    "capabilities": [
+     {
+      "capability": "Migration from Tally and spreadsheets",
+      "description": "Opening stock, customers, suppliers, accounts and purchase history imported and checked with the client."
+     },
+     {
+      "capability": "Multi-branch, multi-warehouse stock",
+      "description": "Stock by branch and warehouse, with visibility limited by role where needed."
+     },
+     {
+      "capability": "Brand-wise pricing rules and MRP handling",
+      "description": "Price lists, brand pricing rules and discounts that stay right when MRP changes."
+     },
+     {
+      "capability": "Approval workflows",
+      "description": "Sales orders, invoices, payments and credit limits approved to the client's own rules."
+     },
+     {
+      "capability": "GST invoicing and print formats",
+      "description": "Quotation, sales order, invoice and POS print formats in the client's layout."
+     },
+     {
+      "capability": "Bank reconciliation and receivables",
+      "description": "Bank reconciliation statement, overdue days and customer balance in one place."
+     }
+    ],
+    "claims": [
+     {
+      "claim": "We move opening stock, accounts and purchase history from Tally into ERPNext and check them with you."
+     },
+     {
+      "claim": "Sales orders, invoices and payments follow approval rules you set."
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Product",
+   "match": [
+    "product_name"
+   ],
+   "data": {
+    "product_name": "StoreNXT POS",
+    "product_type": "Software",
+    "description": "Counter billing on ERPNext for stores, with payments by card machine or payment link, so every bill updates stock and accounts as it happens.",
+    "capabilities": [
+     {
+      "capability": "Fast counter billing",
+      "description": "Item search, barcode or RFID scan, discounts and returns at the counter."
+     },
+     {
+      "capability": "Payments at the counter",
+      "description": "Card machine and pay-by-link integration with the client's payment provider."
+     },
+     {
+      "capability": "POS invoice print formats",
+      "description": "Receipts in the store's format with GST details."
+     },
+     {
+      "capability": "Works with ERPNext stock and accounts",
+      "description": "No separate billing system to reconcile at month end."
+     },
+     {
+      "capability": "Staff training",
+      "description": "Counter staff trained on the store's own items and offers."
+     }
+    ],
+    "claims": [
+     {
+      "claim": "Every bill updates stock and accounts in ERPNext as you sell."
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Product",
+   "match": [
+    "product_name"
+   ],
+   "data": {
+    "product_name": "StoreNXT RFID Store Suite",
+    "product_type": "Bundle",
+    "description": "RFID tagging for stores on ERPNext: tag every piece, count a store with a handheld reader, and bill with RFID at the counter. Includes Zebra fixed and handheld reader integration.",
+    "capabilities": [
+     {
+      "capability": "Tag lifecycle",
+      "description": "Tag at goods receipt, track through transfers, retire at sale or return."
+     },
+     {
+      "capability": "Handheld stock audits",
+      "description": "Count a section or the whole store with a handheld reader and see what is missing or misplaced."
+     },
+     {
+      "capability": "Exception and audit reports",
+      "description": "Missing, extra and mismatched items listed for follow-up."
+     },
+     {
+      "capability": "RFID-aware billing",
+      "description": "Scan items at the counter with RFID as well as barcode."
+     },
+     {
+      "capability": "Zebra reader integration",
+      "description": "Fixed readers such as the Zebra FX9600 and handheld readers connected to ERPNext."
+     }
+    ],
+    "claims": [
+     {
+      "claim": "Count a store's stock with a handheld RFID reader instead of piece by piece."
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Product",
+   "match": [
+    "product_name"
+   ],
+   "data": {
+    "product_name": "MicroNXT Owner Dashboards and Reports",
+    "product_type": "Software",
+    "description": "Role-based dashboards and reports on ERPNext data for owners, purchase and accounts teams.",
+    "capabilities": [
+     {
+      "capability": "Owner dashboard",
+      "description": "Sales, purchase, stock value and collections with previous-year comparison."
+     },
+     {
+      "capability": "Brand-wise stock report",
+      "description": "Stock by brand with product image, SKU, quantity and value."
+     },
+     {
+      "capability": "Sales vs purchase and day activity reports",
+      "description": "What moved today and how buying compares with selling."
+     },
+     {
+      "capability": "Number cards per role",
+      "description": "The figures each manager watches, on their own dashboard."
+     }
+    ],
+    "claims": [
+     {
+      "claim": "See sales, stock value and collections for every branch on one screen."
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Product",
+   "match": [
+    "product_name"
+   ],
+   "data": {
+    "product_name": "MicroNXT Customer Loyalty and WhatsApp",
+    "product_type": "Software",
+    "description": "Customer records, loyalty points and WhatsApp messages from the store's own sales data.",
+    "capabilities": [
+     {
+      "capability": "Customer capture at billing",
+      "description": "Phone number and name recorded with each bill."
+     },
+     {
+      "capability": "Loyalty points",
+      "description": "Points earned and redeemed at the counter."
+     },
+     {
+      "capability": "WhatsApp messages",
+      "description": "Bills, offers and reminders on WhatsApp to customers who have agreed to receive them."
+     }
+    ],
+    "claims": [
+     {
+      "claim": "Send offers on WhatsApp to customers who have opted in, from your own sales data."
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Product",
+   "match": [
+    "product_name"
+   ],
+   "data": {
+    "product_name": "StoreNXT Mobile Sales and Partner App",
+    "product_type": "Software",
+    "description": "Mobile app for field sales staff and trade partners on ERPNext: orders, stock lookup, payments and credit.",
+    "capabilities": [
+     {
+      "capability": "Orders from the phone",
+      "description": "Sales orders and quotations raised on a visit."
+     },
+     {
+      "capability": "Live stock lookup",
+      "description": "Available stock without reserved quantities."
+     },
+     {
+      "capability": "Payments and credit",
+      "description": "Payment entry and credit payment workflow from the app."
+     },
+     {
+      "capability": "Visit tracking",
+      "description": "Customer visits and location recorded against opportunities."
+     }
+    ],
+    "claims": [
+     {
+      "claim": "Take an order and check stock during the customer visit."
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Product",
+   "match": [
+    "product_name"
+   ],
+   "data": {
+    "product_name": "MicroNXT AI Assistant for ERPNext",
+    "product_type": "Software",
+    "description": "An AI assistant that answers questions from the business's ERPNext data in plain language.",
+    "capabilities": [
+     {
+      "capability": "Questions in plain language",
+      "description": "Ask about sales, stock or dues and get an answer from ERPNext data."
+     },
+     {
+      "capability": "Role-aware answers",
+      "description": "People see only what their ERPNext permissions allow."
+     }
+    ],
+    "claims": [
+     {
+      "claim": "Ask about sales, stock or dues in plain language and get an answer from your ERPNext data."
+     }
+    ]
+   }
+  }
+ ]
+}

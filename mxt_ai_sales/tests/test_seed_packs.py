@@ -15,10 +15,10 @@ class TestSeedPacks(FrappeTestCase):
 		ensure_users()
 
 	def test_packs_present(self):
-		self.assertEqual(set(available_packs()), {"baseline", "tiles_sanitaryware", "healthcare_b2b", "retail_stores"})
+		self.assertEqual(set(available_packs()), {"baseline", "tiles_sanitaryware", "healthcare_b2b", "micronxt_offerings", "apparel_retail"})
 
 	def test_load_twice_changes_nothing(self):
-		for name in ("tiles_sanitaryware", "healthcare_b2b", "retail_stores"):
+		for name in ("tiles_sanitaryware", "healthcare_b2b", "micronxt_offerings", "apparel_retail"):
 			first = load_pack(name)
 			self.assertIn(name, first["packs"])
 			second = load_pack(name)
@@ -38,8 +38,8 @@ class TestSeedPacks(FrappeTestCase):
 	def test_seeded_policies_tighten_baseline(self):
 		load_pack("tiles_sanitaryware")
 		load_pack("healthcare_b2b")
-		load_pack("retail_stores")
-		for name in ("Tiles and Sanitaryware Outreach", "Healthcare Business Outreach", "Retail Store Outreach"):
+		load_pack("apparel_retail")
+		for name in ("Tiles and Sanitaryware Outreach", "Healthcare Business Outreach", "Apparel Retail Outreach"):
 			eff = get_effective_policy(name)
 			self.assertIn("Identify MicroNXT Solutions as the sender.", eff["disclosures"])
 		self.assertNotIn("WhatsApp", get_effective_policy("Healthcare Business Outreach")["channels"])
@@ -61,6 +61,49 @@ class TestSeedPacks(FrappeTestCase):
 			for row in record["data"].get("attributes", []):
 				key = row["attribute_key"]
 				self.assertFalse(any(b in key for b in blocked), key)
+
+	def test_apparel_pack_uses_real_offerings(self):
+		# Production packs map pains to MicroNXT's own products, not "Sample:" placeholders.
+		offered = {r["data"]["product_name"] for r in read_pack("micronxt_offerings")["records"]}
+		self.assertTrue(offered)
+		self.assertFalse(any(name.startswith("Sample") for name in offered))
+		mapped = {
+			row["product"]
+			for record in read_pack("apparel_retail")["records"]
+			if record["doctype"] == "AIS Solution Mapping"
+			for row in record["data"]["products"]
+		}
+		self.assertTrue(mapped)
+		self.assertLessEqual(mapped, offered)
+		result = load_pack("apparel_retail")
+		self.assertIn("micronxt_offerings", result["packs"])
+
+	def test_apparel_pack_publishes_in_order(self):
+		# The order the README gives: pain points, policy, industry, categories, then the rest.
+		load_pack("apparel_retail")
+		pack = read_pack("apparel_retail")
+		frappe.db.savepoint("apparel_publish")
+		try:
+			baseline = frappe.get_doc("AIS Communication Policy", "Baseline Outreach Policy")
+			if baseline.ais_status == "Draft":
+				publish(baseline)  # already published on a live site
+			order = ["AIS Pain Point", "AIS Communication Policy", "AIS Industry Profile", "AIS Business Category",
+				"AIS Scoring Model", "AIS Product", "AIS Solution Mapping"]
+			offerings = [r for r in read_pack("micronxt_offerings")["records"]]
+			for doctype in order:
+				records = [r for r in pack["records"] + offerings if r["doctype"] == doctype]
+				for record in records:
+					filters = {f: record["data"].get(f) for f in record["match"] if record["data"].get(f)}
+					if doctype == "AIS Solution Mapping":
+						filters = {"industry": record["data"]["industry"], "pain_point": record["data"]["pain_point"],
+							"business_category": record["data"]["business_category"] or ["is", "not set"]}
+					name = frappe.db.get_value(doctype, filters, "name")
+					doc = frappe.get_doc(doctype, name)
+					if doc.ais_status == "Draft":
+						publish(doc)
+					self.assertEqual(frappe.db.get_value(doctype, name, "ais_status"), "Published", name)
+		finally:
+			frappe.db.rollback(save_point="apparel_publish")
 
 	def test_packs_never_approve_claims(self):
 		for name in available_packs():

@@ -394,7 +394,7 @@ Both engines are plain Python in `mxt_ai_sales/engine/` and don't import
 The pure engine tests and the code scan need no site:
 
 ```bash
-python3 -m unittest mxt_ai_sales.tests.test_rules mxt_ai_sales.tests.test_policy_merge mxt_ai_sales.tests.test_snapshot mxt_ai_sales.tests.test_no_industry_literals mxt_ai_sales.tests.test_engine_phase2 mxt_ai_sales.tests.test_research_engine
+python3 -m unittest mxt_ai_sales.tests.test_rules mxt_ai_sales.tests.test_policy_merge mxt_ai_sales.tests.test_snapshot mxt_ai_sales.tests.test_no_industry_literals mxt_ai_sales.tests.test_engine_phase2 mxt_ai_sales.tests.test_research_engine mxt_ai_sales.tests.test_discovery_engine
 ```
 
 The full suite needs a test site with `allow_tests`. Never point it at
@@ -422,6 +422,7 @@ bench --site <test-site> run-tests --app mxt_ai_sales
 | Campaign pins, locked fields, policy check, prospect isolation and scoring | `test_campaigns` |
 | Follow-up reasons, cap, idempotency, snooze, dismiss, own items only | `test_followups` |
 | AI proposals need a seen source; personal emails refused; cost | `test_research_engine` |
+| Discovered businesses need a seen source; no people; dedupe against Leads and Customers; judge decisions | `test_discovery_engine` |
 | AI research with Claude faked: judge decisions, one retry only, apply, key failover, no keys in errors or prompts, cap, limits, roles | `test_research` |
 
 The site tests create a Company, Lead Source, Sales Stage and Warehouse Type

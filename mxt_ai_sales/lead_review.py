@@ -8,6 +8,7 @@ import frappe
 from frappe import _
 
 from mxt_ai_sales.hygiene import FINDING, apply_finding, dismiss_finding, require_manager
+from mxt_ai_sales.research import can_research_now, latest_research
 
 # Most serious first; the order chips appear in on each row.
 PROBLEM_ORDER = (
@@ -99,11 +100,18 @@ def get_lead_review(problem: str | None = None, owner: str | None = None, search
 			}
 		)
 	rows.sort(key=lambda r: (-len(r["problems"]), r["title"].lower()))
+	shown = rows[:MAX_ROWS]
+	names = [r["lead"] for r in shown]
+	research = latest_research(names)
+	eligible = can_research_now(names)
+	for r in shown:
+		r["ai"] = research.get(r["lead"])
+		r["can_research"] = r["lead"] in eligible
 	last_audit = frappe.get_all(
 		"AIS Lead Audit", fields=["name", "status", "finished_on", "leads_checked"], order_by="creation desc", limit=1
 	)
 	return {
-		"rows": rows[:MAX_ROWS],
+		"rows": shown,
 		"total_leads": len(rows),
 		"totals": {k: v for k, v in totals.items() if v},
 		"last_audit": last_audit[0] if last_audit else None,

@@ -279,8 +279,11 @@ Nothing is written until a manager accepts it.
      proposed; if it is unsure, every fact is marked low confidence. Each result is an **AIS Lead Research** record: what the
    company does, a fit verdict against the published industries, and the
    proposed changes, each with its source page and a quote.
-3. The manager opens the record, checks the sources, ticks the changes to
-   keep and clicks *Apply ticked*. The Lead is saved with the manager's own
+3. The results appear on the Lead itself, in an **AI Sales** panel at the
+   top of the Lead form, next to the audit's data checks; Lead Review shows
+   each Lead's AI status in its own column. The manager checks the sources,
+   clicks *Review and apply*, ticks the changes to keep and clicks *Apply
+   ticked*. The same is available on the AIS Lead Research record. The Lead is saved with the manager's own
    permissions and gets a comment listing the changes and sources.
 
 What the AI may propose: organization name (only when empty), website,

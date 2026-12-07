@@ -823,3 +823,93 @@ def reject_research(name: str) -> str:
 	doc.reviewed_on = now_datetime()
 	doc.save(ignore_permissions=True)
 	return doc.status
+
+
+# ---------------------------------------------------------------- on the Lead
+def latest_research(leads: list[str]) -> dict[str, dict]:
+	"""The newest research per Lead, read with the viewer's permissions."""
+	if not leads or not frappe.has_permission(RESEARCH, "read"):
+		return {}
+	rows = frappe.get_list(
+		RESEARCH,
+		filters={"lead": ["in", leads]},
+		fields=["name", "lead", "status", "fit_verdict", "fit_industry", "same_company", "creation"],
+		order_by="creation desc",
+		limit_page_length=0,
+	)
+	out: dict[str, dict] = {}
+	for r in rows:
+		out.setdefault(r.lead, r)
+	counts = frappe.get_all(
+		"AIS Research Proposal",
+		filters={"parenttype": RESEARCH, "parent": ["in", [r.name for r in out.values()] or [""]]},
+		fields=["parent", "count(name) as n"],
+		group_by="parent",
+	)
+	by_parent = {c.parent: c.n for c in counts}
+	for r in out.values():
+		r["proposals"] = by_parent.get(r.name, 0)
+	return out
+
+
+def can_research_now(leads: list[str]) -> set[str]:
+	"""Leads a manager could queue now (not open, not recent, not flagged as spam)."""
+	if frappe.session.user != "Administrator" and not has_any_role(MANAGER_ROLES):
+		return set()
+	return set(_split(leads)[0])
+
+
+@frappe.whitelist()
+def get_lead_ai(lead: str) -> dict:
+	"""What the AI Sales panel on the Lead form shows: audit suggestions and AI research."""
+	frappe.has_permission("Lead", "read", lead, throw=True)
+	from mxt_ai_sales.hygiene import FINDING
+
+	findings = []
+	if frappe.has_permission(FINDING, "read"):
+		findings = frappe.get_list(
+			FINDING,
+			filters={"lead": lead, "status": "Open"},
+			fields=["name", "finding_type", "detail", "suggested_field", "suggested_value"],
+			limit_page_length=0,
+		)
+	research = None
+	latest = latest_research([lead]).get(lead)
+	if latest:
+		doc = frappe.get_doc(RESEARCH, latest.name)
+		research = {
+			"name": doc.name,
+			"status": doc.status,
+			"creation": doc.creation,
+			"summary": doc.summary,
+			"matched_company": doc.matched_company,
+			"same_company": doc.same_company,
+			"judge_notes": doc.judge_notes,
+			"fit_verdict": doc.fit_verdict,
+			"fit_industry": doc.fit_industry,
+			"fit_category": doc.fit_category,
+			"fit_reasons": doc.fit_reasons,
+			"candidates": doc.candidates,
+			"error": doc.error,
+			"proposals": [
+				{
+					"name": p.name,
+					"label": p.label,
+					"current_value": p.current_value,
+					"proposed_value": p.proposed_value,
+					"confidence": p.confidence,
+					"source_url": p.source_url,
+					"evidence": p.evidence,
+					"applied": p.applied,
+				}
+				for p in doc.proposals
+			],
+		}
+	can_act = frappe.session.user == "Administrator" or has_any_role(MANAGER_ROLES)
+	return {
+		"visible": bool(findings or research or can_act or frappe.has_permission(RESEARCH, "read")),
+		"findings": findings,
+		"research": research,
+		"can_act": can_act,
+		"can_research": lead in can_research_now([lead]) and settings().enabled,
+	}

@@ -26,6 +26,7 @@ has_permission = {
 	"AIS Follow-up Item": "mxt_ai_sales.permissions.follow_up_has_permission",
 }
 
+doctype_js = {"Lead": "public/js/lead_form.js"}
 doctype_list_js = {"Lead": "public/js/lead_list.js"}
 
 scheduler_events = {

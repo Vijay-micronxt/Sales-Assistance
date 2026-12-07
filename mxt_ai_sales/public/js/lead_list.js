@@ -15,7 +15,7 @@
 })();
 
 // Estimate the cost, confirm, then queue AI research for the given Leads.
-function ais_research_leads(leads) {
+function ais_research_leads(leads, done) {
 	if (!leads.length) {
 		frappe.msgprint(__("Select one or more Leads first."));
 		return;
@@ -40,11 +40,12 @@ function ais_research_leads(leads) {
 			() =>
 				frappe
 					.call({ method: "mxt_ai_sales.research.request_research", args: { leads }, freeze: true })
-					.then(({ message: r }) =>
+					.then(({ message: r }) => {
 						frappe.msgprint(
-							__("{0} Leads queued. Results appear in AIS Lead Research as each one finishes.", [r.queued.length])
-						)
-					)
+							__("{0} Leads queued. Results appear on each Lead as it finishes.", [r.queued.length])
+						);
+						if (done) done(r);
+					})
 		);
 	});
 }

@@ -250,6 +250,42 @@ class TestResearch(FrappeTestCase):
 		self.assertIn("could not check", doc.judge_notes)
 		self.assertTrue(doc.proposals)
 
+	def test_results_on_lead_and_review(self):
+		from mxt_ai_sales import lead_review
+
+		row = lead(lead_name="Res Panel", company_name="Res Panel Co", phone="9999933333")
+		frappe.get_doc(
+			{"doctype": "AIS Lead Finding", "lead": row.name, "finding_type": "Missing Contact", "status": "Open", "detail": "d"}
+		).insert(ignore_permissions=True)
+		with as_user("manager"):
+			before = lead_review.get_lead_review(search="Res Panel")["rows"][0]
+		self.assertIsNone(before["ai"])
+		self.assertTrue(before["can_research"])
+
+		name = self.queue(row)["queued"][0]
+		with patch.object(research, "_create_message", side_effect=routed(lambda key, **kw: response([search_block(), tool_block(findings())]))):
+			research.process_queue()
+
+		with as_user("manager"):
+			panel = research.get_lead_ai(row.name)
+			after = lead_review.get_lead_review(search="Res Panel")["rows"][0]
+		self.assertTrue(panel["visible"] and panel["can_act"])
+		self.assertEqual(panel["research"]["name"], name)
+		self.assertEqual(panel["research"]["same_company"], "Yes")
+		self.assertTrue(panel["research"]["proposals"])
+		self.assertEqual([f.finding_type for f in panel["findings"]], ["Missing Contact"])
+		self.assertFalse(panel["can_research"])  # waiting for review
+		self.assertEqual((after["ai"]["status"], after["can_research"]), ("Ready for Review", False))
+		self.assertGreater(after["ai"]["proposals"], 0)
+
+		# Someone who cannot read the Lead gets nothing.
+		with as_user("auditor"), self.assertRaises(frappe.PermissionError):
+			research.get_lead_ai(row.name)
+		# A salesperson sees neither research nor audit details, and no actions.
+		with as_user("sales"):
+			panel = research.get_lead_ai(row.name)
+		self.assertEqual((panel["visible"], panel["research"], panel["findings"]), (False, None, []))
+
 	def setUp(self):
 		frappe.local.conf["claude_api_keys_ai_sales"] = [KEY1, KEY2]
 		frappe.local.conf["ai_sales_monthly_cap_usd"] = 100000

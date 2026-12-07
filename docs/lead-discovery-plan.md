@@ -32,7 +32,7 @@ Same rules as the rest of the app:
    the reason, so the manager can see what was filtered.
 5. The manager ticks the businesses to keep and clicks **Create Leads**. Each Lead
    gets company name, city, state, country, website, Lead Source "AI Discovery",
-   an owner, and a comment listing the sources.
+   the approving manager as owner, and a comment listing the sources.
 
 Expected cost: about US$0.10–0.20 per run of 10–20 businesses.
 
@@ -45,9 +45,9 @@ Each step is its own commit, with tests, on `claude/friendly-ride-ieo1ph`.
 | 1 | Retail starter pack | Seed pack for the businesses StoreNXT sells to: industry, categories, pain points, scoring model, policy. Data only, loaded as Drafts for you to review and publish. | Done |
 | 2 | Shared AI budget | Monthly spend adds research and discovery. Settings: businesses per search (default 20, 5–50), web searches per search (default 5), discovery searches per day (default 5). | Done |
 | 3 | Discovery engine (pure Python) | `record_businesses` tool schema, row validation, dedupe fingerprints (reusing `engine/duplicates.py`), judge tool and verdict merge, cost estimate. Unit tests without a site. | Done |
-| 4 | DocTypes | **AIS Discovery Search** (AIS-DSC-#####: target, places, keywords, status, models, tokens, searches, costs, error, prompt version) and **AIS Discovered Business** (business fields, sources, judge verdict, duplicate of Lead/Customer, status New / Approved / Rejected / Duplicate / Lead Created, Lead link, fingerprint). Admin and Manager act; Auditor reads. Uninstall cleanup. | |
+| 4 | DocTypes | **AIS Discovery Search** (AIS-DSC-#####: target, places, keywords, status, models, tokens, searches, costs, error, prompt version) and **AIS Discovered Business** (business fields, sources, judge verdict, duplicate of Lead/Customer, status New / Lead Created / Rejected / Duplicate, Lead link, fingerprint). Admin and Manager act; Auditor reads. Uninstall cleanup. | Done |
 | 5 | Pipeline | Background job: discover, check, dedupe, judge; budget hold-back before calling; failure and refusal handling; key rotation. Tests with a mocked Claude. | |
-| 6 | Approve and create Leads | Whitelisted approve, reject and create-leads calls. Lead Source "AI Discovery" created by the app and removed on uninstall if unused. Owner is the approver or a chosen salesperson. | |
+| 6 | Approve and create Leads | Whitelisted approve, reject and create-leads calls. Lead Source "AI Discovery" created by the app and removed on uninstall if unused. Owner is the approving manager (decided). | |
 | 7 | Screens | Lead Discovery page (new search with estimate, results with verdicts, bulk approve), workspace link, dashboard card. | |
 | 8 | Finish | README section, full test run, install/uninstall check, push. Then a pilot: one search, e.g. retail stores in Bhubaneswar (about US$0.15–0.20). | |
 
@@ -65,4 +65,4 @@ Each step is its own commit, with tests, on `claude/friendly-ride-ieo1ph`.
 
 - Review the retail starter pack: industry name, categories, pain points and weights
   describe what StoreNXT sells. Edit them in Desk before publishing.
-- Who owns discovered Leads by default: the approving manager, or a named salesperson.
+- Decided: Leads created from discovery are owned by the manager who approves them.

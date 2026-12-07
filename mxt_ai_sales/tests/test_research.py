@@ -272,6 +272,17 @@ class TestResearch(FrappeTestCase):
 			self.assertEqual(source, "site")
 		finally:
 			frappe.local.conf.pop("claude_api_keys")
+		# The settings page lists every provider with keys, without the keys.
+		frappe.local.conf["enable_ai_assistant"] = {"deepseek_api_keys": ["sk-deepseek-secret"]}
+		try:
+			providers = {p["code"]: p for p in research._providers()}
+			self.assertTrue(providers["deepseek"]["has_keys"])
+			self.assertFalse(providers["deepseek"]["used_for_research"])
+			self.assertFalse(providers["gemini"]["has_keys"])
+			self.assertTrue(providers["claude"]["used_for_research"])
+			self.assertNotIn("sk-deepseek-secret", frappe.as_json(research._providers()))
+		finally:
+			frappe.local.conf.pop("enable_ai_assistant")
 		# The ERPNext AI assistant app nests its keys.
 		frappe.local.conf["enable_ai_assistant"] = {"ai_provider_chat": "x", "claude_api_keys": ["sk-ant-nested-a"]}
 		try:

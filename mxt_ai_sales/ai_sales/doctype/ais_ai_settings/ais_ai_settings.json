@@ -23,9 +23,10 @@
   },
   {
    "default": "Claude Opus 5.5 (most accurate)",
+   "description": "AI research always uses Claude, because it searches the web and shows the page each fact came from. This setting is separate from the AI Assistant's provider.",
    "fieldname": "model",
    "fieldtype": "Select",
-   "label": "AI model",
+   "label": "Claude model",
    "options": "Claude Opus 5.5 (most accurate)\nClaude Sonnet 5.5 (about half the cost)"
   },
   {
@@ -66,7 +67,7 @@
  "index_web_pages_for_search": 0,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-08 10:00:00.000000",
+ "modified": "2026-12-08 11:00:00.000000",
  "modified_by": "Administrator",
  "module": "AI Sales",
  "name": "AIS AI Settings",

@@ -150,6 +150,28 @@ def _estimate_per_lead(model: str) -> float:
 	return ESTIMATE_PER_LEAD.get(model, max(ESTIMATE_PER_LEAD.values()))
 
 
+# AI providers whose keys may be in site config, and whether research can use them.
+PROVIDERS = (
+	("claude", "Claude (Anthropic)", True, ""),
+	("gemini", "Gemini (Google)", False, "Used by the AI Assistant only."),
+	("deepseek", "DeepSeek", False, "Used by the AI Assistant only. It cannot search the web."),
+)
+
+
+def _providers() -> list[dict]:
+	"""Which providers have keys on this site. Never the keys."""
+	shared = frappe.conf.get("enable_ai_assistant")
+	shared = shared if isinstance(shared, dict) else {}
+	out = []
+	for code, label, used, note in PROVIDERS:
+		conf_key = f"{code}_api_keys"
+		has_keys = bool(_as_keys(frappe.conf.get(conf_key)) or _as_keys(shared.get(conf_key)))
+		if code == "claude":
+			has_keys = bool(api_keys()[0])
+		out.append({"code": code, "label": label, "used_for_research": used, "has_keys": has_keys, "note": _(note) if note else ""})
+	return out
+
+
 @frappe.whitelist()
 def get_status() -> dict:
 	"""Key count, model and spend for the settings page. Never the keys."""
@@ -179,6 +201,7 @@ def get_status() -> dict:
 		"on_hold": frappe.db.count(RESEARCH, {"status": "On Hold"}),
 		"to_review": frappe.db.count(RESEARCH, {"status": "Ready for Review"}),
 		"sdk_installed": installed,
+		"providers": _providers(),
 	}
 
 

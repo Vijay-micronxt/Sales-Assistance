@@ -274,10 +274,10 @@ function ais_research_leads(leads, done) {
 			return;
 		}
 		if (!e.count) {
-			frappe.msgprint(__("Nothing to research: these Leads were researched recently, are waiting for review, or are flagged as test or spam."));
+			frappe.msgprint(__("Nothing to research: these Leads have no company name or website, were researched recently, are waiting for review, or are flagged as test or spam."));
 			return;
 		}
-		const skipped = e.skipped ? `<br>${__("{0} skipped, at no cost: already researched in the last 90 days, waiting for review, or flagged as test or spam.", [e.skipped])}` : "";
+		const skipped = e.skipped ? `<br>${__("{0} skipped, at no cost: no company name or website, already researched in the last 90 days, waiting for review, or flagged as test or spam.", [e.skipped])}` : "";
 		frappe.confirm(
 			__("Research {0} Leads?", [e.count]) +
 				`<br>${frappe.utils.escape_html(e.model_label)}.` +

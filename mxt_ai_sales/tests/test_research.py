@@ -181,6 +181,19 @@ class TestResearch(FrappeTestCase):
 		).insert(ignore_permissions=True)
 		self.assertEqual(self.queue(spam), {"queued": [], "skipped": [spam.name]})
 
+		# Nothing to search for: no company name and no website.
+		nameless = lead(lead_name="Res Only A Person")
+		self.assertEqual(self.queue(nameless), {"queued": [], "skipped": [nameless.name]})
+		with as_user("manager"):
+			panel = research.get_lead_ai(nameless.name)
+		self.assertTrue(panel["needs_company"])
+		self.assertFalse(panel["can_research"])
+		site_only = lead(lead_name="Res Site Only", website="https://res-site-only.example")
+		queued = self.queue(site_only)["queued"]
+		self.assertEqual(len(queued), 1)
+		with as_user("manager"):
+			research.reject_research(queued[0])
+
 	def test_judge_decides(self):
 		rows = [lead(lead_name=f"Res Judge {i}", company_name=f"Res Judge Co {i}", phone="9999922222") for i in range(3)]
 		verdicts = [

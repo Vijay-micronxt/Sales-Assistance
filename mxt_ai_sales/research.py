@@ -278,10 +278,16 @@ def _split(leads: list[str]) -> tuple[list[str], list[str]]:
 	"""(Leads to research, Leads skipped). Nothing is spent on a Lead that:
 	- already has research open;
 	- was researched in the last RECENT_DAYS days;
-	- the audit flagged as a possible test or spam record."""
+	- the audit flagged as a possible test or spam record;
+	- has neither a company name nor a website, so there is nothing to search for."""
 	leads = [l for l in dict.fromkeys(leads) if frappe.db.exists("Lead", l)]
 	only = {"lead": ["in", leads or [""]]}
-	skip = set(frappe.get_all(RESEARCH, filters={**only, "status": ["in", BUSY]}, pluck="lead"))
+	skip = {
+		l.name
+		for l in frappe.get_all("Lead", filters={"name": ["in", leads or [""]]}, fields=["name", "company_name", "website"])
+		if not (l.company_name or "").strip() and not (l.website or "").strip()
+	}
+	skip |= set(frappe.get_all(RESEARCH, filters={**only, "status": ["in", BUSY]}, pluck="lead"))
 	skip |= set(
 		frappe.get_all(
 			RESEARCH,
@@ -942,7 +948,13 @@ def get_lead_ai(lead: str) -> dict:
 		"research": research,
 		"can_act": can_act,
 		"can_research": lead in can_research_now([lead]) and settings().enabled,
+		"needs_company": can_act and not _has_company(lead),
 	}
+
+
+def _has_company(lead: str) -> bool:
+	values = frappe.db.get_value("Lead", lead, ["company_name", "website"], as_dict=True) or {}
+	return bool((values.get("company_name") or "").strip() or (values.get("website") or "").strip())
 
 
 def can_retry(doc, conf=None) -> bool:

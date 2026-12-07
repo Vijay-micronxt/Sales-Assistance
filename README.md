@@ -332,9 +332,9 @@ Keeping it cheap:
   doing everything. Each record shows the research and judge cost separately, so
   the pilot gives the real figures.
 - Searches per Lead default to 3.
-- Nothing is spent on a Lead that already has research open, was researched
-  in the last 90 days, or is flagged by the audit as a possible test or spam
-  record.
+- Nothing is spent on a Lead that has neither an organization name nor a
+  website, already has research open, was researched in the last 90 days, or
+  is flagged by the audit as a possible test or spam record.
 - If the judge often rejects the research, set the research model to Sonnet.
 
 ### How the cap is tracked

@@ -267,7 +267,10 @@ Nothing is written until a manager accepts it.
      each with its page and a quote. This is where most tokens go, so it
      uses the low-cost model.
    - **Retry, at most once** (Sonnet by default): only when the research
-     found no company or several possible ones. The retry is never retried,
+     found no company or several possible ones. By default a manager
+     decides: the Lead shows a *Try again with Sonnet* button with its cost,
+     and nothing runs until it is clicked (*When to retry: Ask me first*).
+     It can also be set to retry automatically. A retry is never retried,
      and a Lead researched in the last 90 days is not researched again.
    - **Checks in code** (free): facts whose page was not in the search
      results, personal emails, bad phone numbers and invalid values are
@@ -322,16 +325,16 @@ config are not used: research needs web search with sources.
 
 Keeping it cheap:
 
-- With the default split a Lead usually costs about US$0.16: about US$0.06
-  for the research (mostly web searches at about US$0.01 each), US$0.06 for
-  the Opus judge, and the Sonnet retry for about one Lead in four. US$10
-  covers roughly 60 to 80 Leads a month, against about 33 with Opus doing
-  everything. Each record shows the research and judge cost separately, so
+- With the default split a Lead usually costs about US$0.12: about US$0.06
+  for the research (mostly web searches at about US$0.01 each) and US$0.06
+  for the Opus judge. A retry a manager asks for adds about US$0.21 for that
+  Lead. US$10 covers roughly 80 Leads a month, against about 33 with Opus
+  doing everything. Each record shows the research and judge cost separately, so
   the pilot gives the real figures.
 - Searches per Lead default to 3.
-- Nothing is spent on a Lead that already has research open, was researched
-  in the last 90 days, or is flagged by the audit as a possible test or spam
-  record.
+- Nothing is spent on a Lead that has neither an organization name nor a
+  website, already has research open, was researched in the last 90 days, or
+  is flagged by the audit as a possible test or spam record.
 - If the judge often rejects the research, set the research model to Sonnet.
 
 ### How the cap is tracked
@@ -340,7 +343,7 @@ Every Claude response reports the tokens and web searches it used. Each run's
 cost is worked out from those and the price table and stored on its research
 record, including failed runs. Spend this month is the sum of those records.
 Before each Lead the job checks that spend plus a held-back amount per Lead
-(the most one Lead can cost: research, the one retry and the judge; US$0.27 with the defaults) stays under the cap; if not, the rest
+(the most one Lead can cost: research and judge, plus the retry when it is automatic; US$0.12 with the defaults) stays under the cap; if not, the rest
 of the queue goes **On Hold** until next month or a higher cap. Queuing them
 again resumes them. The figure is the app's own estimate from list prices;
 Anthropic's invoice is the final word.

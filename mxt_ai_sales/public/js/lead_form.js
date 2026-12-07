@@ -128,6 +128,16 @@ function ais_lead_panel(frm, d) {
 				.appendTo($buttons);
 		}
 	}
+	if (r && r.retry) {
+		$(`<button class="btn btn-xs btn-default" style="margin: 6px 4px 0 0">${esc(r.retry.label)}</button>`)
+			.on("click", () => ais_retry(r.name, r.retry, () => frm.reload_doc()))
+			.appendTo($ai);
+	}
+	if (d.needs_company) {
+		$ai.append(`<div class="small text-muted" style="margin-top: 4px">${__(
+			"Add the organization name or website to research this Lead with AI."
+		)}</div>`);
+	}
 	if (d.can_research) {
 		$(`<button class="btn btn-xs btn-default" style="margin-top: 6px">${r ? __("Research again with AI") : __("Research with AI")}</button>`)
 			.on("click", () => ais_research_leads([frm.doc.name], () => frm.reload_doc()))
@@ -192,10 +202,10 @@ function ais_research_leads(leads, done) {
 			return;
 		}
 		if (!e.count) {
-			frappe.msgprint(__("Nothing to research: these Leads were researched recently, are waiting for review, or are flagged as test or spam."));
+			frappe.msgprint(__("Nothing to research: these Leads have no company name or website, were researched recently, are waiting for review, or are flagged as test or spam."));
 			return;
 		}
-		const skipped = e.skipped ? `<br>${__("{0} skipped, at no cost: already researched in the last 90 days, waiting for review, or flagged as test or spam.", [e.skipped])}` : "";
+		const skipped = e.skipped ? `<br>${__("{0} skipped, at no cost: no company name or website, already researched in the last 90 days, waiting for review, or flagged as test or spam.", [e.skipped])}` : "";
 		frappe.confirm(
 			__("Research {0} Leads?", [e.count]) +
 				`<br>${frappe.utils.escape_html(e.model_label)}.` +
@@ -214,4 +224,18 @@ function ais_research_leads(leads, done) {
 					})
 		);
 	});
+}
+
+// A manager decides whether a stuck Lead is tried once more with the stronger model.
+function ais_retry(name, offer, done) {
+	frappe.confirm(
+		__("{0}? This costs about US${1}. A Lead is retried only once.", [frappe.utils.escape_html(offer.label), offer.cost]),
+		() =>
+			frappe
+				.call({ method: "mxt_ai_sales.research.retry_research", args: { name }, freeze: true })
+				.then(() => {
+					frappe.show_alert({ message: __("Queued. The result appears here when it finishes."), indicator: "blue" });
+					if (done) done();
+				})
+	);
 }

@@ -28,6 +28,7 @@
   "prompt_version",
   "judge_model",
   "retried",
+  "retry_requested",
   "started_on",
   "finished_on",
   "reviewed_by",
@@ -191,6 +192,13 @@
    "read_only": 1
   },
   {
+   "fieldname": "retry_requested",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Retry requested",
+   "read_only": 1
+  },
+  {
    "fieldname": "started_on",
    "fieldtype": "Datetime",
    "label": "Started On",
@@ -269,7 +277,7 @@
  "in_create": 1,
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-08 13:00:00.000000",
+ "modified": "2026-12-08 14:00:00.000000",
  "modified_by": "Administrator",
  "module": "AI Sales",
  "name": "AIS Lead Research",

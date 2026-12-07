@@ -9,6 +9,7 @@
   "model",
   "judge_model",
   "retry_model",
+  "retry_when",
   "max_searches_per_lead",
   "daily_lead_limit",
   "column_break_1",
@@ -41,11 +42,19 @@
   },
   {
    "default": "Claude Sonnet 5.5 (balanced)",
-   "description": "Used once, only when the research model finds no company or several possible ones. Never repeated.",
+   "description": "A stronger model for Leads the research model could not pin down. A Lead is retried at most once.",
    "fieldname": "retry_model",
    "fieldtype": "Select",
    "label": "Retry model",
    "options": "Claude Sonnet 5.5 (balanced)\nClaude Opus 5.5 (most accurate)\nNo retry"
+  },
+  {
+   "default": "Ask me first",
+   "description": "Ask me first: the Lead shows a Try again button with its cost, and nothing runs until a manager clicks it.",
+   "fieldname": "retry_when",
+   "fieldtype": "Select",
+   "label": "When to retry",
+   "options": "Ask me first\nRetry automatically"
   },
   {
    "default": "3",
@@ -85,7 +94,7 @@
  "index_web_pages_for_search": 0,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-08 13:00:00.000000",
+ "modified": "2026-12-08 14:00:00.000000",
  "modified_by": "Administrator",
  "module": "AI Sales",
  "name": "AIS AI Settings",

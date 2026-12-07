@@ -616,7 +616,7 @@ def _converse(model: str, system: str, prompt: str, tools: list[dict], tool_name
 			return {"input": dict(tool.input), "seen": seen, "usage": usage, "cost": round(cost, 4), "model": served_model}
 		stop = getattr(response, "stop_reason", None)
 		if stop == "refusal":
-			raise failed(_("The AI declined to research this Lead."))
+			raise failed(_("The AI declined this request."))
 		if stop == "pause_turn":
 			messages.append({"role": "assistant", "content": blocks})
 			continue

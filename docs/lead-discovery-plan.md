@@ -42,8 +42,8 @@ Each step is its own commit, with tests, on `claude/friendly-ride-ieo1ph`.
 
 | # | Step | What it delivers | Status |
 |---|------|------------------|--------|
-| 1 | Retail starter pack | Seed pack for the businesses StoreNXT sells to: industry, categories, pain points, scoring model, policy. Data only, loaded as Drafts for you to review and publish. | Started |
-| 2 | Shared AI budget | Monthly spend adds research and discovery. Settings: businesses per run (default 20, max 50), discovery runs per day (default 5). | |
+| 1 | Retail starter pack | Seed pack for the businesses StoreNXT sells to: industry, categories, pain points, scoring model, policy. Data only, loaded as Drafts for you to review and publish. | Done |
+| 2 | Shared AI budget | Monthly spend adds research and discovery. Settings: businesses per search (default 20, 5–50), web searches per search (default 5), discovery searches per day (default 5). | Done |
 | 3 | Discovery engine (pure Python) | `record_businesses` tool schema, row validation, dedupe fingerprints (reusing `engine/duplicates.py`), judge tool and verdict merge, cost estimate. Unit tests without a site. | |
 | 4 | DocTypes | **AIS Discovery Search** (AIS-DSC-#####: target, places, keywords, status, models, tokens, searches, costs, error, prompt version) and **AIS Discovered Business** (business fields, sources, judge verdict, duplicate of Lead/Customer, status New / Approved / Rejected / Duplicate / Lead Created, Lead link, fingerprint). Admin and Manager act; Auditor reads. Uninstall cleanup. | |
 | 5 | Pipeline | Background job: discover, check, dedupe, judge; budget hold-back before calling; failure and refusal handling; key rotation. Tests with a mocked Claude. | |

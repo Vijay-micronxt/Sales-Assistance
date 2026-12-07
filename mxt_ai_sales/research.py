@@ -124,6 +124,9 @@ def model_id(value: str | None) -> str:
 
 
 NO_RETRY = "No retry"
+# Every DocType whose records spend from the one monthly AI budget (cost_usd).
+DISCOVERY = "AIS Discovery Search"
+COST_DOCTYPES = (RESEARCH, DISCOVERY)
 RETRY_AUTO = "Retry automatically"
 RETRY_ASK = "Ask me first"
 
@@ -145,6 +148,9 @@ def settings() -> frappe._dict:
 		retry_auto=doc.retry_when == RETRY_AUTO,
 		max_searches=max(1, min(int(doc.max_searches_per_lead or 5), 10)),
 		daily_limit=max(1, int(doc.daily_lead_limit or 50)),
+		businesses_per_run=max(5, min(int(doc.businesses_per_run or 20), 50)),
+		discovery_runs_per_day=max(1, int(doc.discovery_runs_per_day or 5)),
+		discovery_searches=max(1, min(int(doc.discovery_searches or 5), 10)),
 	)
 
 
@@ -161,9 +167,14 @@ def prices() -> dict:
 
 
 def spent_this_month() -> float:
+	"""AI spend this month across research and discovery: one budget for both."""
 	start = get_first_day(today())
-	total = frappe.db.sql(f"select coalesce(sum(cost_usd), 0) from `tab{RESEARCH}` where creation >= %s", start)
-	return round(flt(total[0][0]), 4)
+	total = 0.0
+	for doctype in COST_DOCTYPES:
+		if frappe.db.table_exists(doctype):
+			row = frappe.db.sql(f"select coalesce(sum(cost_usd), 0) from `tab{doctype}` where creation >= %s", start)
+			total += flt(row[0][0])
+	return round(total, 4)
 
 
 def _researched_today() -> int:

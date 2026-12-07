@@ -101,7 +101,8 @@ bench --site <site> execute mxt_ai_sales.seed.load_pack --kwargs '{"name": "heal
 | `baseline` | Global outreach and follow-up policies, two lead sources and three **sample** products. Loaded automatically by the packs below. |
 | `tiles_sanitaryware` | First target segment: dealers, distributors and project suppliers. |
 | `healthcare_b2b` | Selling operations software to clinics, labs, pharmacies and distributors as businesses. No patient-data attributes; the agent guidance and policy disclosures forbid patient data. |
-| `retail_stores` | Owner-run stores with one or several outlets, the businesses StoreNXT sells to: industry, three categories, pain points, scoring model, outreach policy and a **sample** StoreNXT product. Check it against what StoreNXT offers before publishing. Used as the first target for Lead Discovery ([plan](docs/lead-discovery-plan.md)). |
+| `micronxt_offerings` | MicroNXT and StoreNXT's real products and services, written from delivered projects: ERPNext implementation, StoreNXT POS, RFID store suite, owner dashboards, loyalty and WhatsApp, mobile sales and partner app, AI assistant. Claims load unapproved. |
+| `apparel_retail` | Clothing, saree and textile stores and their wholesalers: industry, eight pain points, three categories (single showroom, multi-branch, wholesaler), scoring model, outreach policy and solution mappings to the real offerings. The first target for Lead Discovery ([plan](docs/lead-discovery-plan.md)). |
 
 How packs behave:
 
@@ -452,7 +453,7 @@ Leads. Auditors can read everything. Salespeople don't see discovery.
 
 ### Before the first search
 
-1. Load the `retail_stores` starter pack (or your own), check it against what
+1. Load the `apparel_retail` starter pack (or your own), check it against what
    you sell, and publish the industry and its categories. Only published
    industries can be searched.
 2. Turn on AI in AIS AI Settings (the same switch as AI research).

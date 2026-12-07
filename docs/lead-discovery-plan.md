@@ -80,7 +80,7 @@ All eight steps are built, tested and pushed. The pilot search is run on MXT bac
 
 What was added:
 
-- Seed pack `retail_stores` (Draft records only).
+- Seed packs `micronxt_offerings` and `apparel_retail` (Draft records only), written from MicroNXT's delivered retail projects. They replaced the first, generic `retail_stores` pack.
 - Settings: businesses per search, web searches per search, searches per day; one monthly budget for research and discovery.
 - `engine/discovery.py`: tools, checks, matching, judge decisions, cost estimate.
 - DocTypes AIS Discovery Search and AIS Discovered Business.
@@ -90,10 +90,10 @@ What was added:
 ## Pilot
 
 1. Merge the branch and run `bench --site <site> migrate`.
-2. Load the **Retail Stores (StoreNXT)** starter pack, edit it to match StoreNXT,
-   then publish the industry **Independent Retail Stores** and its categories.
+2. Load the **Apparel and Textile Retail (StoreNXT)** starter pack (it loads **MicroNXT Offerings** too),
+   review it, then publish the pain points, the policy, the industry **Apparel and Textile Retail** and its categories.
 3. Check that AI is on in AIS AI Settings.
-4. Open **Lead Discovery**, choose **New search**: Independent Retail Stores,
+4. Open **Lead Discovery**, choose **New search**: Apparel and Textile Retail,
    India, Odisha, city Bhubaneswar, 20 businesses. Expected cost about US$0.15–0.20.
 5. When it is ready, check a few sources, create Leads from the ones you want,
    and reject the rest. Then tell me the search number (AIS-DSC-…) so I can review

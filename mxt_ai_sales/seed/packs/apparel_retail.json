@@ -1,0 +1,834 @@
+{
+ "name": "apparel_retail",
+ "title": "Apparel and Textile Retail (StoreNXT)",
+ "description": "Clothing, saree and textile stores and their wholesalers, built from MicroNXT's retail projects. Review, then publish.",
+ "requires": [
+  "baseline",
+  "micronxt_offerings"
+ ],
+ "records": [
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Billing queues in festival season",
+    "statement": "In festival and wedding season the counter cannot keep up, and customers walk out or wait too long to pay.",
+    "detection_signals": [
+     {
+      "signal": "Large showroom in a busy market or main road",
+      "source_hint": "Public Directory"
+     },
+     {
+      "signal": "Reviews mention crowds or long billing waits",
+      "source_hint": "Public Directory"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Size, colour and design stock not tracked",
+    "statement": "Stock is kept by item, not by size, colour and design, so staff cannot say what is in stock or what to reorder.",
+    "detection_signals": [
+     {
+      "signal": "Wide range of sizes, colours and designs on display",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Mentions current billing software only",
+      "source_hint": "Conversation"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Slow and inaccurate stock audits",
+    "statement": "Counting thousands of garments takes days and the store closes for it; missing pieces are found late, if at all.",
+    "detection_signals": [
+     {
+      "signal": "Thousands of pieces across floors or sections",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Mentions annual stock-taking closures",
+      "source_hint": "Conversation"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "No combined view across branches",
+    "statement": "Each branch keeps its own stock and sales, so the owner moves stock and decides buying on phone calls.",
+    "detection_signals": [
+     {
+      "signal": "Two or more branch addresses",
+      "source_hint": "Public Directory"
+     },
+     {
+      "signal": "Recently opened a new branch",
+      "source_hint": "Social Profile"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Slow-moving designs and season-end markdowns",
+    "statement": "Last season's designs pile up and are cleared at heavy discounts because nobody sees early what is not selling.",
+    "detection_signals": [
+     {
+      "signal": "Frequent clearance or season-end sales",
+      "source_hint": "Social Profile"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Repeat customers not followed up",
+    "statement": "There is no customer list or loyalty, so regular customers get no offers or reminders.",
+    "detection_signals": [
+     {
+      "signal": "No loyalty programme mentioned",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Active on Instagram or WhatsApp with offers",
+      "source_hint": "Social Profile"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Accounts kept separately in Tally",
+    "statement": "Billing and stock are in one system and accounts in Tally, so entries are made twice and GST filing is late.",
+    "detection_signals": [
+     {
+      "signal": "Mentions Tally or an accountant doing entries",
+      "source_hint": "Conversation"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Trade orders and credit tracked by hand",
+    "statement": "Orders from retailers come by phone and WhatsApp, and credit and dues are tracked in a notebook or spreadsheet.",
+    "detection_signals": [
+     {
+      "signal": "Supplies other retailers or ships to other towns",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Listed as wholesaler or distributor",
+      "source_hint": "Public Directory"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Industry Profile",
+   "match": [
+    "industry_name"
+   ],
+   "data": {
+    "industry_name": "Apparel and Textile Retail",
+    "description": "Clothing, saree, textile and fashion stores selling to walk-in customers, from single showrooms to multi-branch retailers, and the wholesalers that supply them. Large ranges by size, colour and design, with heavy festival and wedding seasons.",
+    "agent_guidance": "Talk to the owner about the billing counter in season, stock by size, colour and design across branches, stock audits and missing pieces, slow-moving designs, and repeat customers. Most stores are family-run and the owner or a family member decides; the accountant influences the move away from Tally. Do not ask for demos in festival or wedding peaks; suggest a short visit before opening or after closing. Never promise sales growth or a shrinkage figure.",
+    "attributes": [
+     {
+      "attribute_key": "product_focus",
+      "label": "Product focus",
+      "data_type": "Select",
+      "required": 0,
+      "options": "Sarees and ethnic wear\nMenswear\nWomenswear\nKidswear\nFamily store\nFabrics and textiles"
+     },
+     {
+      "attribute_key": "branch_count",
+      "label": "Branches",
+      "data_type": "Int",
+      "required": 0
+     },
+     {
+      "attribute_key": "showroom_area_sqft",
+      "label": "Showroom area",
+      "data_type": "Int",
+      "required": 0,
+      "unit": "sq ft"
+     },
+     {
+      "attribute_key": "sku_count",
+      "label": "Items stocked (SKUs)",
+      "data_type": "Int",
+      "required": 0
+     },
+     {
+      "attribute_key": "billing_counters",
+      "label": "Billing counters",
+      "data_type": "Int",
+      "required": 0
+     },
+     {
+      "attribute_key": "current_software",
+      "label": "Current billing software",
+      "data_type": "Data",
+      "required": 0
+     },
+     {
+      "attribute_key": "uses_tally",
+      "label": "Accounts in Tally",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "uses_erp",
+      "label": "Uses an ERP",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "has_rfid",
+      "label": "Uses RFID tags",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "has_loyalty",
+      "label": "Has a loyalty programme",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "sells_online",
+      "label": "Sells online too",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "annual_turnover_cr",
+      "label": "Annual turnover",
+      "data_type": "Float",
+      "required": 0,
+      "unit": "INR crore"
+     },
+     {
+      "attribute_key": "city_tier",
+      "label": "City tier",
+      "data_type": "Select",
+      "required": 0,
+      "options": "Tier 1\nTier 2\nTier 3"
+     },
+     {
+      "attribute_key": "has_website",
+      "label": "Has a website",
+      "data_type": "Check",
+      "required": 0
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "Billing queues in festival season",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Size, colour and design stock not tracked",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Slow and inaccurate stock audits",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "No combined view across branches",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Slow-moving designs and season-end markdowns",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Repeat customers not followed up",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Accounts kept separately in Tally",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Trade orders and credit tracked by hand",
+      "relevance": "Medium"
+     }
+    ],
+    "buyer_personas": [
+     {
+      "persona_title": "Owner or managing partner",
+      "authority": "Decision Maker",
+      "goals": "Higher sales in season, less dead stock, control over every branch",
+      "objections": "Current billing software works; staff will resist change"
+     },
+     {
+      "persona_title": "Store or floor manager",
+      "authority": "Influencer",
+      "goals": "Short queues and accurate stock by size and design",
+      "objections": "Training staff during busy months"
+     },
+     {
+      "persona_title": "Accountant",
+      "authority": "Influencer",
+      "goals": "Clean GST filing without double entry",
+      "objections": "Moving years of Tally data"
+     },
+     {
+      "persona_title": "Purchase head",
+      "authority": "Influencer",
+      "goals": "Buy what sells, by design and size",
+      "objections": "Reports they do not trust"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Communication Policy",
+   "match": [
+    "policy_name"
+   ],
+   "data": {
+    "policy_name": "Apparel Retail Outreach",
+    "scope": "Industry",
+    "industry": "Apparel and Textile Retail",
+    "parent_policy": "Baseline Outreach Policy",
+    "timezone": "Asia/Kolkata",
+    "send_window_start": "10:30",
+    "send_window_end": "16:00",
+    "approval_mode": "Every Message",
+    "send_mon": 1,
+    "send_tue": 1,
+    "send_wed": 1,
+    "send_thu": 1,
+    "send_fri": 1,
+    "send_sat": 0,
+    "send_sun": 0,
+    "disclosures": "Mention how we found the store.",
+    "channel_rules": [
+     {
+      "channel": "Email",
+      "daily_cap": 30,
+      "cooldown_hours": 96,
+      "consent_basis": "Legitimate Interest"
+     },
+     {
+      "channel": "Phone",
+      "daily_cap": 20,
+      "cooldown_hours": 96,
+      "consent_basis": "Legitimate Interest"
+     },
+     {
+      "channel": "WhatsApp",
+      "daily_cap": 15,
+      "cooldown_hours": 168,
+      "consent_basis": "Explicit Opt-in"
+     }
+    ],
+    "banned_claims": [
+     {
+      "phrase": "guaranteed sales increase",
+      "reason": "Cannot be promised"
+     },
+     {
+      "phrase": "zero shrinkage",
+      "reason": "Cannot be promised"
+     },
+     {
+      "phrase": "100% stock accuracy",
+      "reason": "Cannot be promised"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Industry Profile",
+   "match": [
+    "industry_name"
+   ],
+   "data": {
+    "industry_name": "Apparel and Textile Retail",
+    "default_policy": "Apparel Retail Outreach"
+   }
+  },
+  {
+   "doctype": "AIS Business Category",
+   "match": [
+    "category_name",
+    "industry"
+   ],
+   "data": {
+    "category_name": "Single Showroom Fashion Store",
+    "industry": "Apparel and Textile Retail",
+    "guidance": "One showroom, owner or family on the floor, 5 to 30 staff. Usually billing software plus Tally. Buys on price and simplicity; billing speed and stock by size matter most.",
+    "size_bands": [
+     {
+      "band_label": "Small",
+      "min_employees": 5,
+      "max_employees": 30,
+      "min_annual_revenue": 10000000,
+      "max_annual_revenue": 100000000
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "Billing queues in festival season",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Size, colour and design stock not tracked",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Repeat customers not followed up",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Accounts kept separately in Tally",
+      "relevance": "Medium"
+     }
+    ],
+    "attributes": [
+     {
+      "attribute_key": "branch_count",
+      "expected_value": "1"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Business Category",
+   "match": [
+    "category_name",
+    "industry"
+   ],
+   "data": {
+    "category_name": "Multi-Branch Textile Showroom",
+    "industry": "Apparel and Textile Retail",
+    "guidance": "Two or more showrooms, often several floors, 30 to 300 staff. Stock moves between branches; stock audits and a combined view are the main pain. Best fit for RFID.",
+    "size_bands": [
+     {
+      "band_label": "Mid",
+      "min_employees": 30,
+      "max_employees": 120,
+      "min_annual_revenue": 100000001,
+      "max_annual_revenue": 1000000000
+     },
+     {
+      "band_label": "Large",
+      "min_employees": 121,
+      "max_employees": 300,
+      "min_annual_revenue": 1000000001,
+      "max_annual_revenue": 5000000000
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "No combined view across branches",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Slow and inaccurate stock audits",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Billing queues in festival season",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Slow-moving designs and season-end markdowns",
+      "relevance": "Medium"
+     }
+    ],
+    "attributes": [
+     {
+      "attribute_key": "branch_count",
+      "expected_value": "3"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Business Category",
+   "match": [
+    "category_name",
+    "industry"
+   ],
+   "data": {
+    "category_name": "Apparel Wholesaler and Distributor",
+    "industry": "Apparel and Textile Retail",
+    "guidance": "Supplies retailers in a region from a godown; sells on credit with brand-wise pricing. Orders arrive by phone and WhatsApp.",
+    "size_bands": [
+     {
+      "band_label": "Small",
+      "min_employees": 5,
+      "max_employees": 40,
+      "min_annual_revenue": 20000000,
+      "max_annual_revenue": 200000000
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "Trade orders and credit tracked by hand",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Accounts kept separately in Tally",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Size, colour and design stock not tracked",
+      "relevance": "Medium"
+     }
+    ],
+    "attributes": [
+     {
+      "attribute_key": "branch_count",
+      "expected_value": "1"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Scoring Model",
+   "match": [
+    "model_name"
+   ],
+   "data": {
+    "model_name": "Apparel Retail Fit",
+    "industry": "Apparel and Textile Retail",
+    "qualify_threshold": 60,
+    "nurture_threshold": 35,
+    "description": "Favours multi-branch stores with large ranges and busy counters, still on billing software and Tally, in Tier 1 and 2 cities.",
+    "scoring_rules": [
+     {
+      "attribute_key": "branch_count",
+      "operator": "gte",
+      "value": "2",
+      "weight": 20
+     },
+     {
+      "attribute_key": "sku_count",
+      "operator": "gte",
+      "value": "2000",
+      "weight": 10
+     },
+     {
+      "attribute_key": "billing_counters",
+      "operator": "gte",
+      "value": "2",
+      "weight": 10
+     },
+     {
+      "attribute_key": "uses_erp",
+      "operator": "eq",
+      "value": "0",
+      "weight": 15
+     },
+     {
+      "attribute_key": "uses_tally",
+      "operator": "eq",
+      "value": "1",
+      "weight": 10
+     },
+     {
+      "attribute_key": "annual_turnover_cr",
+      "operator": "between",
+      "value": "2, 200",
+      "weight": 15
+     },
+     {
+      "attribute_key": "city_tier",
+      "operator": "in",
+      "value": "Tier 1, Tier 2",
+      "weight": 10
+     },
+     {
+      "attribute_key": "has_rfid",
+      "operator": "eq",
+      "value": "0",
+      "weight": 5
+     },
+     {
+      "attribute_key": "has_website",
+      "operator": "eq",
+      "value": "1",
+      "weight": 5
+     }
+    ],
+    "qualification_criteria": [
+     {
+      "question": "Is the owner or a family member part of the software decision?",
+      "mandatory": 1,
+      "disqualifier": 0
+     },
+     {
+      "question": "Is the business GST registered?",
+      "mandatory": 1,
+      "disqualifier": 1
+     },
+     {
+      "question": "Is a change of billing or stock system planned in the next six months?",
+      "mandatory": 0,
+      "disqualifier": 0
+     },
+     {
+      "question": "Can the rollout avoid the festival and wedding peak?",
+      "mandatory": 0,
+      "disqualifier": 0
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Apparel and Textile Retail",
+    "business_category": null,
+    "pain_point": "Billing queues in festival season",
+    "priority": 90,
+    "pitch_angle": "Keep the counter moving on your busiest festival evening.",
+    "products": [
+     {
+      "product": "StoreNXT POS",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Customer Loyalty and WhatsApp",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Apparel and Textile Retail",
+    "business_category": null,
+    "pain_point": "Size, colour and design stock not tracked",
+    "priority": 85,
+    "pitch_angle": "Know what is in stock by size, colour and design before the customer asks.",
+    "products": [
+     {
+      "product": "MicroNXT ERPNext Implementation",
+      "role": "Primary"
+     },
+     {
+      "product": "StoreNXT POS",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Apparel and Textile Retail",
+    "business_category": null,
+    "pain_point": "Slow and inaccurate stock audits",
+    "priority": 80,
+    "pitch_angle": "Count the store with a handheld reader instead of closing for days.",
+    "products": [
+     {
+      "product": "StoreNXT RFID Store Suite",
+      "role": "Primary"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Apparel and Textile Retail",
+    "business_category": "Multi-Branch Textile Showroom (Apparel and Textile Retail)",
+    "pain_point": "Slow and inaccurate stock audits",
+    "priority": 95,
+    "pitch_angle": "Audit every branch without closing it, and see what went missing.",
+    "products": [
+     {
+      "product": "StoreNXT RFID Store Suite",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Owner Dashboards and Reports",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Apparel and Textile Retail",
+    "business_category": "Multi-Branch Textile Showroom (Apparel and Textile Retail)",
+    "pain_point": "No combined view across branches",
+    "priority": 90,
+    "pitch_angle": "Every branch's sales and stock on one screen each morning.",
+    "products": [
+     {
+      "product": "MicroNXT Owner Dashboards and Reports",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT ERPNext Implementation",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Apparel and Textile Retail",
+    "business_category": null,
+    "pain_point": "Slow-moving designs and season-end markdowns",
+    "priority": 70,
+    "pitch_angle": "Spot slow designs early, while they can still sell at full price.",
+    "products": [
+     {
+      "product": "MicroNXT Owner Dashboards and Reports",
+      "role": "Primary"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Apparel and Textile Retail",
+    "business_category": null,
+    "pain_point": "Repeat customers not followed up",
+    "priority": 70,
+    "pitch_angle": "Bring regular customers back with offers on WhatsApp.",
+    "products": [
+     {
+      "product": "MicroNXT Customer Loyalty and WhatsApp",
+      "role": "Primary"
+     },
+     {
+      "product": "StoreNXT POS",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Apparel and Textile Retail",
+    "business_category": null,
+    "pain_point": "Accounts kept separately in Tally",
+    "priority": 75,
+    "pitch_angle": "One entry for billing, stock and GST accounts, moved over from Tally.",
+    "products": [
+     {
+      "product": "MicroNXT ERPNext Implementation",
+      "role": "Primary"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Apparel and Textile Retail",
+    "business_category": "Apparel Wholesaler and Distributor (Apparel and Textile Retail)",
+    "pain_point": "Trade orders and credit tracked by hand",
+    "priority": 90,
+    "pitch_angle": "Take retailer orders and check credit from the phone, without the notebook.",
+    "products": [
+     {
+      "product": "StoreNXT Mobile Sales and Partner App",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT ERPNext Implementation",
+      "role": "Supporting"
+     }
+    ]
+   }
+  }
+ ]
+}

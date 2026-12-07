@@ -56,7 +56,10 @@ def after_migrate():
 
 
 def setup():
+	from mxt_ai_sales.patches.v0_3.settings_defaults import execute as store_settings_defaults
+
 	make_roles()
+	store_settings_defaults()
 	make_workflow_masters()
 	for doctype in CONFIG_DOCTYPES:
 		make_workflow(doctype)

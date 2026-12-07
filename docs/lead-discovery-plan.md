@@ -49,7 +49,7 @@ Each step is its own commit, with tests, on `claude/friendly-ride-ieo1ph`.
 | 5 | Pipeline | Background job: discover, check, dedupe, judge; budget hold-back before calling; failure and refusal handling; key rotation. Tests with a mocked Claude. | Done |
 | 6 | Approve and create Leads | Whitelisted approve, reject and create-leads calls. Lead Source "AI Discovery" created by the app and removed on uninstall if unused. Owner is the approving manager (decided). | Done |
 | 7 | Screens | Lead Discovery page (new search with estimate, results with verdicts, bulk approve), workspace link, dashboard card. | Done |
-| 8 | Finish | README section, full test run, install/uninstall check, push. Then a pilot: one search, e.g. retail stores in Bhubaneswar (about US$0.15–0.20). | |
+| 8 | Finish | README section, full test run, install/uninstall check, push. Then a pilot: one search, e.g. retail stores in Bhubaneswar (about US$0.15–0.20). | Done (pilot is yours) |
 
 ## Safety and privacy
 
@@ -66,3 +66,35 @@ Each step is its own commit, with tests, on `claude/friendly-ride-ieo1ph`.
 - Review the retail starter pack: industry name, categories, pain points and weights
   describe what StoreNXT sells. Edit them in Desk before publishing.
 - Decided: Leads created from discovery are owned by the manager who approves them.
+
+## Result
+
+All eight steps are built, tested and pushed. The pilot search is run on MXT backoffice by you.
+
+| Check | Result |
+| --- | --- |
+| Pure tests (no site) | 72 passing, including 11 for the discovery engine |
+| Site tests | 158 passing, including 12 for discovery, with Claude faked |
+| Install, migrate twice, tests, uninstall, reinstall on a fresh site | Clean; nothing left after uninstall, including the AI Discovery Lead Source |
+| Page in a browser | Not checked here: Desk assets can't be built in this container (a Frappe package download is blocked). Check it after merging. |
+
+What was added:
+
+- Seed pack `retail_stores` (Draft records only).
+- Settings: businesses per search, web searches per search, searches per day; one monthly budget for research and discovery.
+- `engine/discovery.py`: tools, checks, matching, judge decisions, cost estimate.
+- DocTypes AIS Discovery Search and AIS Discovered Business.
+- `discovery.py`: start, background job, hourly resume, create Leads, reject, page data.
+- Lead Discovery page, workspace links and shortcut, dashboard card.
+
+## Pilot
+
+1. Merge the branch and run `bench --site <site> migrate`.
+2. Load the **Retail Stores (StoreNXT)** starter pack, edit it to match StoreNXT,
+   then publish the industry **Independent Retail Stores** and its categories.
+3. Check that AI is on in AIS AI Settings.
+4. Open **Lead Discovery**, choose **New search**: Independent Retail Stores,
+   India, Odisha, city Bhubaneswar, 20 businesses. Expected cost about US$0.15–0.20.
+5. When it is ready, check a few sources, create Leads from the ones you want,
+   and reject the rest. Then tell me the search number (AIS-DSC-…) so I can review
+   the results with you.

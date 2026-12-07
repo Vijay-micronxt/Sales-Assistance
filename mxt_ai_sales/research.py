@@ -124,6 +124,8 @@ def model_id(value: str | None) -> str:
 
 
 NO_RETRY = "No retry"
+RETRY_AUTO = "Retry automatically"
+RETRY_ASK = "Ask me first"
 
 
 def settings() -> frappe._dict:
@@ -139,6 +141,8 @@ def settings() -> frappe._dict:
 		judge=model_id(doc.judge_model) if doc.judge_model else DEFAULT_JUDGE,
 		# The retry only helps with a stronger model than the first one.
 		retry=retry if retry != model else None,
+		# By default a manager decides, per Lead, whether a stuck Lead is retried.
+		retry_auto=doc.retry_when == RETRY_AUTO,
 		max_searches=max(1, min(int(doc.max_searches_per_lead or 5), 10)),
 		daily_limit=max(1, int(doc.daily_lead_limit or 50)),
 	)
@@ -173,12 +177,15 @@ def _research_estimate(model: str) -> float:
 def _hold_back(conf) -> float:
 	"""The most one Lead can cost: research, the one retry and the judge."""
 	retry = _research_estimate(conf.retry) if conf.retry else 0
+	# A manager's retry runs as its own job, so it is held back then, not now.
+	if not conf.retry_auto:
+		retry = 0
 	return round(_research_estimate(conf.model) + retry + JUDGE_ESTIMATE.get(conf.judge, 0.06), 4)
 
 
 def _expected(conf) -> float:
 	"""The usual cost of one Lead, for the estimate shown before queuing."""
-	retry = RETRY_SHARE * _research_estimate(conf.retry) if conf.retry else 0
+	retry = RETRY_SHARE * _research_estimate(conf.retry) if conf.retry and conf.retry_auto else 0
 	return round(_research_estimate(conf.model) + retry + JUDGE_ESTIMATE.get(conf.judge, 0.06), 2)
 
 
@@ -188,8 +195,10 @@ def _short(model: str) -> str:
 
 def plan_label(conf) -> str:
 	text = _("{0} researches, {1} checks").format(_short(conf.model), _short(conf.judge))
-	if conf.retry:
+	if conf.retry and conf.retry_auto:
 		text += _(", {0} retries once when stuck").format(_short(conf.retry))
+	elif conf.retry:
+		text += _(", {0} can retry a stuck Lead if you ask").format(_short(conf.retry))
 	return text
 
 
@@ -235,7 +244,12 @@ def get_status() -> dict:
 		"models": [
 			{"step": _("Research"), "model": MODELS[conf.model]},
 			{"step": _("Judge"), "model": MODELS[conf.judge]},
-			{"step": _("Retry, once"), "model": MODELS[conf.retry] if conf.retry else _("Off")},
+			{
+				"step": _("Retry, once"),
+				"model": (MODELS[conf.retry] + " · " + (_("automatic") if conf.retry_auto else _("when you ask")))
+				if conf.retry
+				else _("Off"),
+			},
 		],
 		"key_count": len(keys),
 		"connection": _(KEY_SOURCES[source]) if keys else None,
@@ -648,7 +662,18 @@ def run_one(name: str):
 	_commit()
 	keys, _source = api_keys()
 	conf = settings()
-	spend = {"usage": {}, "research": 0.0, "judge": 0.0}
+	# A retry adds to what the record already cost; the monthly total reads cost_usd.
+	spend = {
+		"usage": {
+			"input_tokens": doc.input_tokens or 0,
+			"output_tokens": doc.output_tokens or 0,
+			"web_search_requests": doc.web_searches or 0,
+		},
+		"research": doc.research_cost_usd or 0.0,
+		"judge": doc.judge_cost_usd or 0.0,
+	}
+	manual_retry = bool(doc.retry_requested)
+	doc.retry_requested = 0
 
 	def count(result, step):
 		add_usage(spend["usage"], result.get("usage") or {})
@@ -660,11 +685,14 @@ def run_one(name: str):
 			raise ResearchError(_("AI research is not connected to Claude."))
 		lead = frappe.get_doc("Lead", doc.lead)
 		context, targets = _lead_context(lead), _targets()
-		result = research_call(conf.model, conf.max_searches, context, targets, keys)
+		if manual_retry:
+			# A manager asked for the one retry with the stronger model.
+			doc.retried = 1
+		result = research_call(conf.retry if manual_retry else conf.model, conf.max_searches, context, targets, keys)
 		count(result, "research")
-		# One retry with a stronger model, only when the first found no single company.
-		# The retry itself is never retried.
-		if result["findings"].get("match") != "found" and conf.retry:
+		# Automatic retry, if switched on: once, only when no single company was found.
+		# A retry is never retried.
+		if result["findings"].get("match") != "found" and conf.retry and conf.retry_auto and not doc.retried:
 			doc.retried = 1
 			retry = research_call(conf.retry, conf.max_searches, context, targets, keys)
 			count(retry, "research")
@@ -891,6 +919,8 @@ def get_lead_ai(lead: str) -> dict:
 			"fit_reasons": doc.fit_reasons,
 			"candidates": doc.candidates,
 			"error": doc.error,
+			"retried": doc.retried,
+			"retry": retry_offer(doc),
 			"proposals": [
 				{
 					"name": p.name,
@@ -913,3 +943,51 @@ def get_lead_ai(lead: str) -> dict:
 		"can_act": can_act,
 		"can_research": lead in can_research_now([lead]) and settings().enabled,
 	}
+
+
+def can_retry(doc, conf=None) -> bool:
+	"""A stuck Lead (no company, several, or not the same) can be retried once, by a manager."""
+	conf = conf or settings()
+	return bool(
+		conf.retry
+		and not doc.retried
+		and doc.status in ("No Match", "Ready for Review")
+		and not doc.get("proposals")
+	)
+
+
+@frappe.whitelist(methods=["POST"])
+def retry_research(name: str) -> str:
+	"""Research a stuck Lead once more with the stronger retry model."""
+	require_manager()
+	doc = frappe.get_doc(RESEARCH, name)
+	conf = settings()
+	if not conf.enabled:
+		frappe.throw(_("AI research is turned off. Enable it in AIS AI Settings."))
+	if not can_retry(doc, conf):
+		frappe.throw(_("This research cannot be retried. A Lead is retried at most once, and only when nothing was found."))
+	if cap_usd() - spent_this_month() < _research_estimate(conf.retry) + JUDGE_ESTIMATE.get(conf.judge, 0.06):
+		frappe.throw(_("This month's AI budget of US${0} is used up.").format(cap_usd()))
+	doc.db_set({"status": "Queued", "retry_requested": 1, "error": None, "requested_by": frappe.session.user})
+	enqueue()
+	return doc.name
+
+
+def retry_offer(doc) -> dict | None:
+	"""What the Retry button says, or None when there is nothing to offer."""
+	if frappe.session.user != "Administrator" and not has_any_role(MANAGER_ROLES):
+		return None
+	conf = settings()
+	if not conf.enabled or not can_retry(doc, conf):
+		return None
+	return {
+		"label": _("Try again with {0}").format(_short(conf.retry)),
+		"cost": round(_research_estimate(conf.retry) + JUDGE_ESTIMATE.get(conf.judge, 0.06), 2),
+	}
+
+
+@frappe.whitelist()
+def get_retry_offer(name: str) -> dict | None:
+	doc = frappe.get_doc(RESEARCH, name)
+	doc.check_permission("read")
+	return retry_offer(doc)

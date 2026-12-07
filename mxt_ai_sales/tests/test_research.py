@@ -113,9 +113,15 @@ def routed(research_fake, judge=None):
 	return call
 
 
-def set_models(research_model="Claude Haiku 5.5 (lowest cost)", judge="Claude Opus 5.5 (most accurate)", retry="No retry"):
+def set_models(
+	research_model="Claude Haiku 5.5 (lowest cost)",
+	judge="Claude Opus 5.5 (most accurate)",
+	retry="No retry",
+	when="Ask me first",
+):
 	settings = frappe.get_single(research.SETTINGS)
 	settings.model, settings.judge_model, settings.retry_model = research_model, judge, retry
+	settings.retry_when = when
 	settings.save(ignore_permissions=True)
 
 
@@ -207,7 +213,7 @@ class TestResearch(FrappeTestCase):
 		self.assertEqual({p.confidence for p in unsure.proposals}, {"Low"})
 
 	def test_retry_runs_once(self):
-		set_models(retry="Claude Sonnet 5.5 (balanced)")
+		set_models(retry="Claude Sonnet 5.5 (balanced)", when="Retry automatically")
 		try:
 			stuck = lead(lead_name="Res Stuck", company_name="Res Stuck Co")
 			models = []
@@ -236,6 +242,50 @@ class TestResearch(FrappeTestCase):
 			self.assertEqual((doc.retried, doc.status, doc.same_company), (1, "Ready for Review", "Yes"))
 			self.assertTrue(doc.proposals)
 			self.assertEqual(len(api.judged), 1)
+		finally:
+			set_models()
+
+	def test_manager_decides_retry(self):
+		set_models(retry="Claude Sonnet 5.5 (balanced)")
+		try:
+			row = lead(lead_name="Res Ask", company_name="Res Ask Co")
+			models = []
+			answers = iter([findings(match="not_found", fields=[]), findings()])
+
+			def fake(key, **kw):
+				models.append(kw["model"])
+				return response([search_block(), tool_block(next(answers))], model=kw["model"])
+
+			name = self.queue(row)["queued"][0]
+			with patch.object(research, "_create_message", side_effect=routed(fake)):
+				research.process_queue()
+			# Nothing is retried on its own; the manager is offered the retry with its cost.
+			self.assertEqual(models, ["claude-haiku-5-5"])
+			doc = frappe.get_doc(research.RESEARCH, name)
+			self.assertEqual((doc.status, doc.retried), ("No Match", 0))
+			first_cost = doc.cost_usd
+			with as_user("manager"):
+				offer = research.get_lead_ai(row.name)["research"]["retry"]
+			self.assertIn("Sonnet", offer["label"])
+			self.assertGreater(offer["cost"], 0)
+			with as_user("sales"), self.assertRaises(frappe.PermissionError):
+				research.retry_research(name)
+
+			with as_user("manager"):
+				research.retry_research(name)
+			with patch.object(research, "_create_message", side_effect=routed(fake)):
+				research.process_queue()
+			self.assertEqual(models, ["claude-haiku-5-5", "claude-sonnet-5-5"])
+			doc = frappe.get_doc(research.RESEARCH, name)
+			self.assertEqual((doc.status, doc.retried, doc.retry_requested), ("Ready for Review", 1, 0))
+			self.assertTrue(doc.proposals)
+			# The retry's cost adds to the first run's, so the monthly total stays right.
+			self.assertGreater(doc.research_cost_usd, first_cost)
+			# Only once.
+			with as_user("manager"):
+				self.assertIsNone(research.get_lead_ai(row.name)["research"]["retry"])
+				with self.assertRaises(frappe.ValidationError):
+					research.retry_research(name)
 		finally:
 			set_models()
 

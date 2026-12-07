@@ -128,6 +128,11 @@ function ais_lead_panel(frm, d) {
 				.appendTo($buttons);
 		}
 	}
+	if (r && r.retry) {
+		$(`<button class="btn btn-xs btn-default" style="margin: 6px 4px 0 0">${esc(r.retry.label)}</button>`)
+			.on("click", () => ais_retry(r.name, r.retry, () => frm.reload_doc()))
+			.appendTo($ai);
+	}
 	if (d.can_research) {
 		$(`<button class="btn btn-xs btn-default" style="margin-top: 6px">${r ? __("Research again with AI") : __("Research with AI")}</button>`)
 			.on("click", () => ais_research_leads([frm.doc.name], () => frm.reload_doc()))
@@ -214,4 +219,18 @@ function ais_research_leads(leads, done) {
 					})
 		);
 	});
+}
+
+// A manager decides whether a stuck Lead is tried once more with the stronger model.
+function ais_retry(name, offer, done) {
+	frappe.confirm(
+		__("{0}? This costs about US${1}. A Lead is retried only once.", [frappe.utils.escape_html(offer.label), offer.cost]),
+		() =>
+			frappe
+				.call({ method: "mxt_ai_sales.research.retry_research", args: { name }, freeze: true })
+				.then(() => {
+					frappe.show_alert({ message: __("Queued. The result appears here when it finishes."), indicator: "blue" });
+					if (done) done();
+				})
+	);
 }

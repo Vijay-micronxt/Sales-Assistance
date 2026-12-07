@@ -28,6 +28,16 @@ frappe.ui.form.on("AIS Lead Research", {
 			}
 			close(__("Reject"));
 		}
+		frappe.call({ method: "mxt_ai_sales.research.get_retry_offer", args: { name: frm.doc.name }, quiet: true }).then(({ message: offer }) => {
+			if (!offer) return;
+			frm.add_custom_button(offer.label, () =>
+				frappe.confirm(__("{0}? This costs about US${1}. A Lead is retried only once.", [frappe.utils.escape_html(offer.label), offer.cost]), () =>
+					frappe
+						.call({ method: "mxt_ai_sales.research.retry_research", args: { name: frm.doc.name }, freeze: true })
+						.then(() => frm.reload_doc())
+				)
+			);
+		});
 		if (["No Match", "Failed", "On Hold", "Queued"].includes(frm.doc.status)) {
 			close(__("Close"));
 		}

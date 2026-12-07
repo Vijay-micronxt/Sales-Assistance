@@ -26,10 +26,10 @@ function ais_research_leads(leads) {
 			return;
 		}
 		if (!e.count) {
-			frappe.msgprint(__("These Leads already have research in progress or waiting for review."));
+			frappe.msgprint(__("Nothing to research: these Leads were researched recently, are waiting for review, or are flagged as test or spam."));
 			return;
 		}
-		const skipped = e.skipped ? `<br>${__("{0} skipped: research already open.", [e.skipped])}` : "";
+		const skipped = e.skipped ? `<br>${__("{0} skipped, at no cost: already researched in the last 90 days, waiting for review, or flagged as test or spam.", [e.skipped])}` : "";
 		frappe.confirm(
 			__("Research {0} Leads with {1}?", [e.count, e.model_label]) +
 				`<br>${__("Estimated cost about US${0} (up to US${1} each).", [e.estimate, e.per_lead])}` +

@@ -21,12 +21,13 @@ import time
 
 import frappe
 from frappe import _
-from frappe.utils import add_to_date, flt, get_first_day, getdate, now_datetime, today
+from frappe.utils import add_days, add_to_date, flt, get_first_day, getdate, now_datetime, today
 
 from mxt_ai_sales.ai_sales.config_document import has_any_role
 from mxt_ai_sales.constants import MANAGER_ROLES, PUBLISHED
 from mxt_ai_sales.engine.research import (
 	DEFAULT_MODEL,
+	FALLBACK_MODELS,
 	ESTIMATE_PER_LEAD,
 	MODELS,
 	PRICES,
@@ -44,6 +45,8 @@ SETTINGS = "AIS AI Settings"
 RESEARCH = "AIS Lead Research"
 DEFAULT_CAP_USD = 10.0
 BUSY = ("Queued", "Researching", "Ready for Review")
+DONE = ("Applied", "No Match", "Rejected")
+RECENT_DAYS = 90
 QUEUE_JOB = "mxt_ai_sales_lead_research"
 PAUSE_SECONDS = 5
 MAX_TURNS = 6
@@ -213,10 +216,26 @@ def _as_list(value) -> list:
 
 
 def _split(leads: list[str]) -> tuple[list[str], list[str]]:
-	"""(Leads to research, Leads skipped because research is already open)."""
+	"""(Leads to research, Leads skipped). Nothing is spent on a Lead that:
+	- already has research open;
+	- was researched in the last RECENT_DAYS days;
+	- the audit flagged as a possible test or spam record."""
 	leads = [l for l in dict.fromkeys(leads) if frappe.db.exists("Lead", l)]
-	busy = set(frappe.get_all(RESEARCH, filters={"lead": ["in", leads or [""]], "status": ["in", BUSY]}, pluck="lead"))
-	return [l for l in leads if l not in busy], [l for l in leads if l in busy]
+	only = {"lead": ["in", leads or [""]]}
+	skip = set(frappe.get_all(RESEARCH, filters={**only, "status": ["in", BUSY]}, pluck="lead"))
+	skip |= set(
+		frappe.get_all(
+			RESEARCH,
+			filters={**only, "status": ["in", DONE], "creation": [">=", add_days(today(), -RECENT_DAYS)]},
+			pluck="lead",
+		)
+	)
+	skip |= set(
+		frappe.get_all(
+			"AIS Lead Finding", filters={**only, "status": "Open", "finding_type": "Possible Test or Spam"}, pluck="lead"
+		)
+	)
+	return [l for l in leads if l not in skip], [l for l in leads if l in skip]
 
 
 def _check_ready(count: int) -> frappe._dict:
@@ -477,6 +496,11 @@ def call_claude(model: str, max_searches: int, context: dict, targets: list[dict
 	cost = 0.0
 	seen: set[str] = set()
 	served_model = model
+	fallback = (
+		{"betas": ["server-side-fallback-2026-07-01"], "extra_body": {"fallbacks": "default"}}
+		if model in FALLBACK_MODELS
+		else {}
+	)
 	key_index = 0
 	nudged = False
 	turns = 0
@@ -491,8 +515,7 @@ def call_claude(model: str, max_searches: int, context: dict, targets: list[dict
 				tools=tools,
 				thinking={"type": "adaptive"},
 				output_config={"effort": "medium"},
-				betas=["server-side-fallback-2026-07-01"],
-				extra_body={"fallbacks": "default"},
+				**fallback,
 			)
 		except ResearchError:
 			raise

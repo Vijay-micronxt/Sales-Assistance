@@ -22,16 +22,16 @@
    "label": "Enable AI research"
   },
   {
-   "default": "Claude Opus 5.5 (most accurate)",
+   "default": "Claude Haiku 5.5 (lowest cost)",
    "description": "AI research always uses Claude, because it searches the web and shows the page each fact came from. This setting is separate from the AI Assistant's provider.",
    "fieldname": "model",
    "fieldtype": "Select",
    "label": "Claude model",
-   "options": "Claude Opus 5.5 (most accurate)\nClaude Sonnet 5.5 (about half the cost)"
+   "options": "Claude Haiku 5.5 (lowest cost)\nClaude Sonnet 5.5 (balanced)\nClaude Opus 5.5 (most accurate)"
   },
   {
-   "default": "5",
-   "description": "More searches find more, and cost more.",
+   "default": "3",
+   "description": "Each search costs about US$0.01. Three is usually enough to find a company.",
    "fieldname": "max_searches_per_lead",
    "fieldtype": "Int",
    "label": "Web searches per Lead (max)"
@@ -67,7 +67,7 @@
  "index_web_pages_for_search": 0,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-08 11:00:00.000000",
+ "modified": "2026-12-08 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "AI Sales",
  "name": "AIS AI Settings",

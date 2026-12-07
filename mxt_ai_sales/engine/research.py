@@ -15,20 +15,32 @@ PROMPT_VERSION = "lead-research-v1"
 
 MODELS = {
 	# The names are the options of AIS AI Settings' model field; keep them in step.
+	"claude-haiku-5-5": "Claude Haiku 5.5 (lowest cost)",
+	"claude-sonnet-5-5": "Claude Sonnet 5.5 (balanced)",
 	"claude-opus-5-5": "Claude Opus 5.5 (most accurate)",
-	"claude-sonnet-5-5": "Claude Sonnet 5.5 (about half the cost)",
 }
-DEFAULT_MODEL = "claude-opus-5-5"
+DEFAULT_MODEL = "claude-haiku-5-5"
+# Models that can hand a refused request to another model on Anthropic's side.
+FALLBACK_MODELS = ("claude-opus-5-5", "claude-sonnet-5-5")
 
 # US$ per million tokens, and per web search. List prices; a site can override
 # them with "ai_sales_prices" in site config if Anthropic's prices change.
+# Haiku charges more for a request whose prompt is over 100K tokens.
 PRICES = {
 	"claude-opus-5-5": {"input": 4.0, "output": 20.0, "cache_write": 5.0, "cache_read": 0.20},
 	"claude-sonnet-5-5": {"input": 2.0, "output": 10.0, "cache_write": 2.5, "cache_read": 0.10},
+	"claude-haiku-5-5": {
+		"input": 0.10,
+		"output": 0.50,
+		"cache_write": 0.125,
+		"cache_read": 0.01,
+		"long_prompt": 100_000,
+		"long": {"input": 0.50, "output": 2.50, "cache_write": 0.625, "cache_read": 0.05},
+	},
 }
 WEB_SEARCH_PRICE = 0.01  # US$10 per 1,000 searches
 # Held back from the budget before each Lead, so one call cannot overshoot the cap by much.
-ESTIMATE_PER_LEAD = {"claude-opus-5-5": 0.30, "claude-sonnet-5-5": 0.15}
+ESTIMATE_PER_LEAD = {"claude-opus-5-5": 0.30, "claude-sonnet-5-5": 0.15, "claude-haiku-5-5": 0.06}
 
 # Lead fields the AI may propose, with their labels.
 PROPOSABLE = {
@@ -266,6 +278,11 @@ def usage_cost(model: str, usage: dict, prices: dict | None = None) -> float:
 	"""US$ for one response's usage. Unknown models are priced as the dearest known one."""
 	table = prices or PRICES
 	price = table.get(model) or max(table.values(), key=lambda p: p["output"])
+	prompt = (
+		usage.get("input_tokens", 0) + usage.get("cache_creation_input_tokens", 0) + usage.get("cache_read_input_tokens", 0)
+	)
+	if price.get("long") and prompt > price.get("long_prompt", 0):
+		price = {**price, **price["long"]}
 	million = 1_000_000
 	cost = (
 		usage.get("input_tokens", 0) * price["input"]

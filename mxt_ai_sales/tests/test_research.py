@@ -99,8 +99,50 @@ class TestResearch(FrappeTestCase):
 	def test_model_names(self):
 		# The settings page stores the model's name; the API gets its id.
 		self.assertEqual(research.settings().model, "claude-opus-5-5")
-		self.assertEqual(research.model_id("Claude Sonnet 5.5 (about half the cost)"), "claude-sonnet-5-5")
+		self.assertEqual(research.model_id("Claude Sonnet 5.5 (balanced)"), "claude-sonnet-5-5")
 		self.assertEqual(research.model_id("claude-sonnet-5-5"), "claude-sonnet-5-5")
+
+	def test_haiku_and_free_skips(self):
+		settings = frappe.get_single(research.SETTINGS)
+		settings.model = "Claude Haiku 5.5 (lowest cost)"
+		settings.save(ignore_permissions=True)
+		try:
+			row = lead(lead_name="Res Haiku", company_name="Res Haiku Co")
+			calls = []
+
+			def fake(key, **kwargs):
+				calls.append(kwargs)
+				return response([search_block(), tool_block(findings(fields=[]))], searches=3, model="claude-haiku-5-5")
+
+			name = self.queue(row)["queued"][0]
+			with patch.object(research, "_create_message", side_effect=fake):
+				research.process_queue()
+			# Haiku has no server-side fallback, so none is asked for.
+			self.assertEqual(calls[0]["model"], "claude-haiku-5-5")
+			self.assertNotIn("betas", calls[0])
+			self.assertNotIn("extra_body", calls[0])
+			doc = frappe.get_doc(research.RESEARCH, name)
+			# 20K in and 2K out at Haiku prices, plus 3 searches.
+			self.assertAlmostEqual(doc.cost_usd, 0.002 + 0.001 + 0.03, places=4)
+			with as_user("manager"):
+				research.reject_research(name)
+			# Researched and closed recently: skipped without cost.
+			self.assertEqual(self.queue(row), {"queued": [], "skipped": [row.name]})
+		finally:
+			settings.model = "Claude Opus 5.5 (most accurate)"
+			settings.save(ignore_permissions=True)
+
+		spam = lead(lead_name="Res Spam", company_name="Res Spam Co")
+		frappe.get_doc(
+			{
+				"doctype": "AIS Lead Finding",
+				"lead": spam.name,
+				"finding_type": "Possible Test or Spam",
+				"status": "Open",
+				"detail": "test",
+			}
+		).insert(ignore_permissions=True)
+		self.assertEqual(self.queue(spam), {"queued": [], "skipped": [spam.name]})
 
 	def setUp(self):
 		frappe.local.conf["claude_api_keys_ai_sales"] = [KEY1, KEY2]

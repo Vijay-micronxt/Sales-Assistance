@@ -289,7 +289,7 @@ be a person's name.
 | API keys | site config `claude_api_keys_ai_sales`, else `claude_api_keys` (a list), else `enable_ai_assistant.claude_api_keys`, else the Password field in AIS AI Settings | none |
 | Monthly cap in US$ | site config `ai_sales_monthly_cap_usd` | 10 |
 | Price overrides | site config `ai_sales_prices`, e.g. `{"claude-opus-5-5": {"input": 4, "output": 20}}` | list prices |
-| On or off, model, searches per Lead, Leads per day | AIS AI Settings | off, Opus 5.5, 5, 50 |
+| On or off, model, searches per Lead, Leads per day | AIS AI Settings | off, Haiku 5.5, 3, 50 |
 
 The settings page shows only whether Claude is connected (and whether the key is
 shared with the AI Assistant), the budget and today's usage. It never shows the
@@ -299,8 +299,21 @@ When several keys are listed, the next one is tried if a key is refused or
 rate limited. Keys are never stored on records, logged, shown in the browser
 or sent in a prompt; error text is scrubbed of them.
 
-Models: Claude Opus 5.5 (most accurate) or Claude Sonnet 5.5 (about half the
-cost). Other providers' keys in site config are not used.
+Models: Claude Haiku 5.5 (lowest cost, the default), Claude Sonnet 5.5
+(balanced) or Claude Opus 5.5 (most accurate). Other providers' keys in site
+config are not used: research needs web search with sources.
+
+Keeping it cheap:
+
+- On Haiku a Lead costs about US$0.03 to US$0.05, mostly the web searches
+  (about US$0.01 each), so US$10 covers roughly 200 Leads a month. Opus costs
+  about ten times as much per Lead.
+- Searches per Lead default to 3.
+- Nothing is spent on a Lead that already has research open, was researched
+  in the last 90 days, or is flagged by the audit as a possible test or spam
+  record.
+- Try Haiku first. Switch to Sonnet only if its findings are often wrong or
+  missing.
 
 ### How the cap is tracked
 
@@ -308,7 +321,7 @@ Every Claude response reports the tokens and web searches it used. Each run's
 cost is worked out from those and the price table and stored on its research
 record, including failed runs. Spend this month is the sum of those records.
 Before each Lead the job checks that spend plus a held-back amount per Lead
-(US$0.30 for Opus, US$0.15 for Sonnet) stays under the cap; if not, the rest
+(US$0.06 for Haiku, US$0.15 for Sonnet, US$0.30 for Opus) stays under the cap; if not, the rest
 of the queue goes **On Hold** until next month or a higher cap. Queuing them
 again resumes them. The figure is the app's own estimate from list prices;
 Anthropic's invoice is the final word.

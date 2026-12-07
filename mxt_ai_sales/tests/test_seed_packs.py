@@ -62,21 +62,24 @@ class TestSeedPacks(FrappeTestCase):
 				key = row["attribute_key"]
 				self.assertFalse(any(b in key for b in blocked), key)
 
-	def test_apparel_pack_uses_real_offerings(self):
+	def test_production_packs_use_real_offerings(self):
 		# Production packs map pains to MicroNXT's own products, not "Sample:" placeholders.
 		offered = {r["data"]["product_name"] for r in read_pack("micronxt_offerings")["records"]}
 		self.assertTrue(offered)
 		self.assertFalse(any(name.startswith("Sample") for name in offered))
-		mapped = {
-			row["product"]
-			for record in read_pack("apparel_retail")["records"]
-			if record["doctype"] == "AIS Solution Mapping"
-			for row in record["data"]["products"]
-		}
-		self.assertTrue(mapped)
-		self.assertLessEqual(mapped, offered)
-		result = load_pack("apparel_retail")
-		self.assertIn("micronxt_offerings", result["packs"])
+		for name in ("apparel_retail", "tiles_sanitaryware"):
+			pack = read_pack(name)
+			self.assertIn("micronxt_offerings", pack["requires"], name)
+			mapped = {
+				row["product"]
+				for record in pack["records"]
+				if record["doctype"] == "AIS Solution Mapping"
+				for row in record["data"]["products"]
+			}
+			self.assertTrue(mapped, name)
+			self.assertLessEqual(mapped, offered, name)
+			result = load_pack(name)
+			self.assertIn("micronxt_offerings", result["packs"], name)
 
 	def test_apparel_pack_publishes_in_order(self):
 		# The order the README gives: pain points, policy, industry, categories, then the rest.
@@ -127,7 +130,7 @@ class TestSeedPacks(FrappeTestCase):
 			self.assertIn("Tiles and Sanitaryware Outreach", states)
 
 			first = load_starter_pack("tiles_sanitaryware")
-			self.assertEqual(first["packs"], ["baseline", "tiles_sanitaryware"])
+			self.assertEqual(first["packs"], ["baseline", "micronxt_offerings", "tiles_sanitaryware"])
 			again = load_starter_pack("tiles_sanitaryware")
 			self.assertEqual((again["created"], again["updated"]), ([], []))
 

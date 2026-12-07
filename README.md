@@ -99,7 +99,7 @@ bench --site <site> execute mxt_ai_sales.seed.load_pack --kwargs '{"name": "heal
 | Pack | What it contains |
 | --- | --- |
 | `baseline` | Global outreach and follow-up policies, two lead sources and three **sample** products. Loaded automatically by the packs below. |
-| `tiles_sanitaryware` | First target segment: dealers, distributors and project suppliers. |
+| `tiles_sanitaryware` | First target segment: dealers, distributors and project suppliers. Solution mappings use the real offerings from `micronxt_offerings`. |
 | `healthcare_b2b` | Selling operations software to clinics, labs, pharmacies and distributors as businesses. No patient-data attributes; the agent guidance and policy disclosures forbid patient data. |
 | `micronxt_offerings` | MicroNXT and StoreNXT's real products and services, written from delivered projects: ERPNext implementation, StoreNXT POS, RFID store suite, owner dashboards, loyalty and WhatsApp, mobile sales and partner app, AI assistant. Claims load unapproved. |
 | `apparel_retail` | Clothing, saree and textile stores and their wholesalers: industry, eight pain points, three categories (single showroom, multi-branch, wholesaler), scoring model, outreach policy and solution mappings to the real offerings. The first target for Lead Discovery ([plan](docs/lead-discovery-plan.md)). |
@@ -107,10 +107,13 @@ bench --site <site> execute mxt_ai_sales.seed.load_pack --kwargs '{"name": "heal
 How packs behave:
 
 - Records are created as **Draft** and nothing is published.
-- Every seeded product claim is **unapproved**. Product names start with
-  "Sample:" until you replace them with real offerings.
+- Every seeded product claim is **unapproved**. The `baseline` and
+  `healthcare_b2b` packs still use "Sample:" products; `micronxt_offerings`,
+  `tiles_sanitaryware` and `apparel_retail` use the real offerings.
 - Loading is idempotent. Running a pack again updates matching Drafts and
-  leaves Published or Retired records alone.
+  leaves Published or Retired records alone. To take an update for a published
+  record, **Revise** it first (which turns it back into a Draft), load the pack,
+  then review and publish it again.
 
 ## Using it in Desk
 

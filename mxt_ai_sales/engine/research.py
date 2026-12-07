@@ -41,6 +41,12 @@ PRICES = {
 WEB_SEARCH_PRICE = 0.01  # US$10 per 1,000 searches
 # Held back from the budget before each Lead, so one call cannot overshoot the cap by much.
 ESTIMATE_PER_LEAD = {"claude-opus-5-5": 0.30, "claude-sonnet-5-5": 0.15, "claude-haiku-5-5": 0.06}
+# The judge reads a few thousand tokens and never searches, so it costs far less per Lead.
+JUDGE_ESTIMATE = {"claude-opus-5-5": 0.06, "claude-sonnet-5-5": 0.03, "claude-haiku-5-5": 0.005}
+# Share of Leads expected to need the one retry, for the cost estimate shown before queuing.
+RETRY_SHARE = 0.25
+DEFAULT_JUDGE = "claude-opus-5-5"
+DEFAULT_RETRY = "claude-sonnet-5-5"
 
 # Lead fields the AI may propose, with their labels.
 PROPOSABLE = {
@@ -64,6 +70,8 @@ CONFIDENCE = ("High", "Medium", "Low")
 CONFIDENCE_RANK = {c: i for i, c in enumerate(CONFIDENCE)}
 VERDICTS = ("Strong", "Possible", "Weak", "Unknown")
 TOOL_NAME = "record_findings"
+JUDGE_TOOL_NAME = "record_judgement"
+SAME_COMPANY = ("yes", "no", "unsure")
 
 
 def _nullable(schema: dict) -> dict:
@@ -122,20 +130,79 @@ def findings_tool() -> dict:
 						},
 					},
 				},
-				"fit": {
-					"type": "object",
-					"additionalProperties": False,
-					"required": ["industry", "category", "verdict", "reasons"],
-					"properties": {
-						"industry": _nullable({"type": "string", "description": "Exactly one of the target industry names given, or null."}),
-						"category": _nullable({"type": "string"}),
-						"verdict": {"type": "string", "enum": list(VERDICTS)},
-						"reasons": {"type": "string"},
-					},
-				},
+				"fit": _fit_schema(),
 			},
 		},
 	}
+
+
+def _fit_schema() -> dict:
+	return {
+		"type": "object",
+		"additionalProperties": False,
+		"required": ["industry", "category", "verdict", "reasons"],
+		"properties": {
+			"industry": _nullable({"type": "string", "description": "Exactly one of the target industry names given, or null."}),
+			"category": _nullable({"type": "string"}),
+			"verdict": {"type": "string", "enum": list(VERDICTS)},
+			"reasons": {"type": "string"},
+		},
+	}
+
+
+def judge_tool() -> dict:
+	"""The tool the judge model calls once with its decisions."""
+	return {
+		"name": JUDGE_TOOL_NAME,
+		"description": "Record your decisions about the research. Call this exactly once.",
+		"strict": True,
+		"input_schema": {
+			"type": "object",
+			"additionalProperties": False,
+			"required": ["same_company", "reason", "fields", "fit"],
+			"properties": {
+				"same_company": {
+					"type": "string",
+					"enum": list(SAME_COMPANY),
+					"description": "Is the researched company the one the Lead refers to?",
+				},
+				"reason": {"type": "string"},
+				"fields": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"additionalProperties": False,
+						"required": ["field", "decision", "reason"],
+						"properties": {
+							"field": {"type": "string", "enum": list(PROPOSABLE)},
+							"decision": {"type": "string", "enum": ["keep", "reject"]},
+							"reason": {"type": "string"},
+						},
+					},
+				},
+				"fit": _fit_schema(),
+			},
+		},
+	}
+
+
+def apply_judgement(kept: list, judgement: dict) -> tuple[list, list[str]]:
+	"""(proposals still kept, notes on what the judge removed). Unclear means low confidence."""
+	same = judgement.get("same_company")
+	reason = judgement.get("reason") or ""
+	if same == "no":
+		return [], [f"Judge: not the same company as the Lead. {reason}".strip()]
+	decisions = {d.get("field"): d for d in judgement.get("fields") or []}
+	out, dropped = [], []
+	for p in kept:
+		decision = decisions.get(p.field) or {}
+		if decision.get("decision") == "reject":
+			dropped.append(f"{p.label}: rejected by the judge. {decision.get('reason') or ''}".strip())
+			continue
+		if same != "yes":
+			p.confidence = "Low"
+		out.append(p)
+	return out, dropped
 
 
 # ------------------------------------------------------------------ URLs

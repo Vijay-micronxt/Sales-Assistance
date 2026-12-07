@@ -254,8 +254,9 @@ function ais_research_leads(leads) {
 		}
 		const skipped = e.skipped ? `<br>${__("{0} skipped, at no cost: already researched in the last 90 days, waiting for review, or flagged as test or spam.", [e.skipped])}` : "";
 		frappe.confirm(
-			__("Research {0} Leads with {1}?", [e.count, e.model_label]) +
-				`<br>${__("Estimated cost about US${0} (up to US${1} each).", [e.estimate, e.per_lead])}` +
+			__("Research {0} Leads?", [e.count]) +
+				`<br>${frappe.utils.escape_html(e.model_label)}.` +
+				`<br>${__("Estimated cost about US${0} (about US${1} each).", [e.estimate, e.per_lead])}` +
 				`<br>${__("Budget left this month: US${0} of US${1}. Leads left today: {2}.", [e.remaining, e.cap, e.left_today])}` +
 				skipped +
 				`<br><br>${__("Each Lead's name, company name, city, state, country and website are sent to Anthropic, never its phone, email or notes. Nothing is changed until you apply it.")}`,

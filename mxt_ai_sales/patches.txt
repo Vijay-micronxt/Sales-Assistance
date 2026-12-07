@@ -4,3 +4,4 @@
 mxt_ai_sales.patches.v0_2.show_status_badge
 mxt_ai_sales.patches.v0_3.model_names
 mxt_ai_sales.patches.v0_3.model_names #2026-12-08 Haiku labels
+mxt_ai_sales.patches.v0_3.split_models

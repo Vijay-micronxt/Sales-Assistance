@@ -85,6 +85,40 @@ def tool_block(data):
 	return Obj(type="tool_use", id="tu_1", name=research.TOOL_NAME, input=data)
 
 
+def judgement(**overrides):
+	data = {
+		"same_company": "yes",
+		"reason": "Name and city agree.",
+		"fields": [],
+		"fit": {"industry": None, "category": None, "verdict": "Possible", "reasons": "Sizeable."},
+	}
+	data.update(overrides)
+	return data
+
+
+def routed(research_fake, judge=None):
+	"""Send research calls to ``research_fake`` and judge calls to a fake judge."""
+	judged = []
+
+	def call(key, **kwargs):
+		if any(t.get("name") == research.JUDGE_TOOL_NAME for t in kwargs["tools"]):
+			judged.append(kwargs)
+			if isinstance(judge, Exception):
+				raise judge
+			block = Obj(type="tool_use", id="tu_j", name=research.JUDGE_TOOL_NAME, input=judge or judgement())
+			return response([block], model=kwargs["model"])
+		return research_fake(key, **kwargs)
+
+	call.judged = judged
+	return call
+
+
+def set_models(research_model="Claude Haiku 5.5 (lowest cost)", judge="Claude Opus 5.5 (most accurate)", retry="No retry"):
+	settings = frappe.get_single(research.SETTINGS)
+	settings.model, settings.judge_model, settings.retry_model = research_model, judge, retry
+	settings.save(ignore_permissions=True)
+
+
 class TestResearch(FrappeTestCase):
 	@classmethod
 	def setUpClass(cls):
@@ -92,45 +126,42 @@ class TestResearch(FrappeTestCase):
 		setup_users()
 		settings = frappe.get_single(research.SETTINGS)
 		settings.enabled = 1
-		settings.model = "Claude Opus 5.5 (most accurate)"
 		settings.daily_lead_limit = 1000
 		settings.save(ignore_permissions=True)
+		set_models()
 
 	def test_model_names(self):
 		# The settings page stores the model's name; the API gets its id.
-		self.assertEqual(research.settings().model, "claude-opus-5-5")
+		self.assertEqual(research.settings().model, "claude-haiku-5-5")
+		self.assertEqual(research.settings().judge, "claude-opus-5-5")
+		self.assertIsNone(research.settings().retry)
 		self.assertEqual(research.model_id("Claude Sonnet 5.5 (balanced)"), "claude-sonnet-5-5")
 		self.assertEqual(research.model_id("claude-sonnet-5-5"), "claude-sonnet-5-5")
 
 	def test_haiku_and_free_skips(self):
-		settings = frappe.get_single(research.SETTINGS)
-		settings.model = "Claude Haiku 5.5 (lowest cost)"
-		settings.save(ignore_permissions=True)
-		try:
-			row = lead(lead_name="Res Haiku", company_name="Res Haiku Co")
-			calls = []
+		row = lead(lead_name="Res Haiku", company_name="Res Haiku Co")
+		calls = []
 
-			def fake(key, **kwargs):
-				calls.append(kwargs)
-				return response([search_block(), tool_block(findings(fields=[]))], searches=3, model="claude-haiku-5-5")
+		def fake(key, **kwargs):
+			calls.append(kwargs)
+			return response([search_block(), tool_block(findings(fields=[]))], searches=3, model="claude-haiku-5-5")
 
-			name = self.queue(row)["queued"][0]
-			with patch.object(research, "_create_message", side_effect=fake):
-				research.process_queue()
-			# Haiku has no server-side fallback, so none is asked for.
-			self.assertEqual(calls[0]["model"], "claude-haiku-5-5")
-			self.assertNotIn("betas", calls[0])
-			self.assertNotIn("extra_body", calls[0])
-			doc = frappe.get_doc(research.RESEARCH, name)
-			# 20K in and 2K out at Haiku prices, plus 3 searches.
-			self.assertAlmostEqual(doc.cost_usd, 0.002 + 0.001 + 0.03, places=4)
-			with as_user("manager"):
-				research.reject_research(name)
-			# Researched and closed recently: skipped without cost.
-			self.assertEqual(self.queue(row), {"queued": [], "skipped": [row.name]})
-		finally:
-			settings.model = "Claude Opus 5.5 (most accurate)"
-			settings.save(ignore_permissions=True)
+		name = self.queue(row)["queued"][0]
+		with patch.object(research, "_create_message", side_effect=routed(fake)):
+			research.process_queue()
+		# Haiku has no server-side fallback, so none is asked for.
+		self.assertEqual(calls[0]["model"], "claude-haiku-5-5")
+		self.assertNotIn("betas", calls[0])
+		self.assertNotIn("extra_body", calls[0])
+		doc = frappe.get_doc(research.RESEARCH, name)
+		# 20K in and 2K out at Haiku prices, plus 3 searches.
+		self.assertAlmostEqual(doc.research_cost_usd, 0.002 + 0.001 + 0.03, places=4)
+		self.assertGreater(doc.judge_cost_usd, 0)
+		self.assertAlmostEqual(doc.cost_usd, doc.research_cost_usd + doc.judge_cost_usd, places=4)
+		with as_user("manager"):
+			research.reject_research(name)
+		# Researched and closed recently: skipped without cost.
+		self.assertEqual(self.queue(row), {"queued": [], "skipped": [row.name]})
 
 		spam = lead(lead_name="Res Spam", company_name="Res Spam Co")
 		frappe.get_doc(
@@ -143,6 +174,81 @@ class TestResearch(FrappeTestCase):
 			}
 		).insert(ignore_permissions=True)
 		self.assertEqual(self.queue(spam), {"queued": [], "skipped": [spam.name]})
+
+	def test_judge_decides(self):
+		rows = [lead(lead_name=f"Res Judge {i}", company_name=f"Res Judge Co {i}", phone="9999922222") for i in range(3)]
+		verdicts = [
+			judgement(fields=[{"field": "city", "decision": "reject", "reason": "Quote names another city."}]),
+			judgement(same_company="no", reason="Different city and website."),
+			judgement(same_company="unsure"),
+		]
+		names = self.queue(*rows)["queued"]
+		for name, verdict in zip(names, verdicts):
+			api = routed(lambda key, **kw: response([search_block(), tool_block(findings())], model="claude-haiku-5-5"), verdict)
+			with patch.object(research, "_create_message", side_effect=api):
+				research.process_queue(limit=1)
+			# The judge never searches and never sees the Lead's phone.
+			judge_call = api.judged[0]
+			self.assertEqual(judge_call["model"], "claude-opus-5-5")
+			self.assertEqual([t["name"] for t in judge_call["tools"]], [research.JUDGE_TOOL_NAME])
+			self.assertNotIn("9999922222", judge_call["messages"][0]["content"])
+
+		kept = frappe.get_doc(research.RESEARCH, names[0])
+		self.assertEqual(kept.same_company, "Yes")
+		self.assertNotIn("city", [p.field for p in kept.proposals])
+		self.assertIn("rejected by the judge", kept.dropped)
+		self.assertGreater(kept.judge_cost_usd, 0)
+
+		wrong = frappe.get_doc(research.RESEARCH, names[1])
+		self.assertEqual((wrong.status, wrong.same_company, len(wrong.proposals)), ("No Match", "No", 0))
+
+		unsure = frappe.get_doc(research.RESEARCH, names[2])
+		self.assertEqual(unsure.status, "Ready for Review")
+		self.assertEqual({p.confidence for p in unsure.proposals}, {"Low"})
+
+	def test_retry_runs_once(self):
+		set_models(retry="Claude Sonnet 5.5 (balanced)")
+		try:
+			stuck = lead(lead_name="Res Stuck", company_name="Res Stuck Co")
+			models = []
+
+			def ambiguous(key, **kw):
+				models.append(kw["model"])
+				return response([search_block(), tool_block(findings(match="ambiguous", fields=[]))], model=kw["model"])
+
+			name = self.queue(stuck)["queued"][0]
+			api = routed(ambiguous)
+			with patch.object(research, "_create_message", side_effect=api):
+				research.process_queue()
+			doc = frappe.get_doc(research.RESEARCH, name)
+			# Research once with Haiku, retry once with Sonnet, then stop. No judge without a match.
+			self.assertEqual(models, ["claude-haiku-5-5", "claude-sonnet-5-5"])
+			self.assertEqual((doc.retried, doc.status, doc.judge_cost_usd), (1, "Ready for Review", 0))
+			self.assertEqual(api.judged, [])
+
+			found_on_retry = lead(lead_name="Res Retry", company_name="Res Retry Co")
+			answers = iter([findings(match="not_found", fields=[]), findings()])
+			name = self.queue(found_on_retry)["queued"][0]
+			api = routed(lambda key, **kw: response([search_block(), tool_block(next(answers))], model=kw["model"]))
+			with patch.object(research, "_create_message", side_effect=api):
+				research.process_queue()
+			doc = frappe.get_doc(research.RESEARCH, name)
+			self.assertEqual((doc.retried, doc.status, doc.same_company), (1, "Ready for Review", "Yes"))
+			self.assertTrue(doc.proposals)
+			self.assertEqual(len(api.judged), 1)
+		finally:
+			set_models()
+
+	def test_judge_failure_keeps_research(self):
+		row = lead(lead_name="Res Judge Down", company_name="Res Judge Down Co")
+		name = self.queue(row)["queued"][0]
+		api = routed(lambda key, **kw: response([search_block(), tool_block(findings())]), APIError("overloaded", 529))
+		with patch.object(research, "_create_message", side_effect=api):
+			research.process_queue()
+		doc = frappe.get_doc(research.RESEARCH, name)
+		self.assertEqual(doc.status, "Ready for Review")
+		self.assertIn("could not check", doc.judge_notes)
+		self.assertTrue(doc.proposals)
 
 	def setUp(self):
 		frappe.local.conf["claude_api_keys_ai_sales"] = [KEY1, KEY2]
@@ -168,7 +274,7 @@ class TestResearch(FrappeTestCase):
 			return response([tool_block(findings())])
 
 		queued = self.queue(row)["queued"]
-		with patch.object(research, "_create_message", side_effect=fake):
+		with patch.object(research, "_create_message", side_effect=routed(fake)):
 			research.process_queue()
 		doc = frappe.get_doc(research.RESEARCH, queued[0])
 
@@ -218,7 +324,7 @@ class TestResearch(FrappeTestCase):
 			findings(match="not_found", fields=[]),
 		]
 		self.queue(a, b)
-		with patch.object(research, "_create_message", side_effect=lambda key, **kw: response([search_block(), tool_block(answers.pop(0))])):
+		with patch.object(research, "_create_message", side_effect=routed(lambda key, **kw: response([search_block(), tool_block(answers.pop(0))]))):
 			research.process_queue()
 		ra = frappe.get_last_doc(research.RESEARCH, {"lead": a.name})
 		rb = frappe.get_last_doc(research.RESEARCH, {"lead": b.name})
@@ -237,7 +343,7 @@ class TestResearch(FrappeTestCase):
 			raise APIError(f"server error for {KEY2} and sk-ant-other-secret", 500)
 
 		self.queue(row)
-		with patch.object(research, "_create_message", side_effect=fake):
+		with patch.object(research, "_create_message", side_effect=routed(fake)):
 			research.process_queue()
 		doc = frappe.get_last_doc(research.RESEARCH, {"lead": row.name})
 		self.assertEqual(used, [KEY1, KEY2])
@@ -249,13 +355,13 @@ class TestResearch(FrappeTestCase):
 	def test_refusal_and_missing_findings_fail(self):
 		row = lead(lead_name="Res Refuse", company_name="Res Refuse Co")
 		self.queue(row)
-		with patch.object(research, "_create_message", side_effect=lambda key, **kw: response([], stop="refusal")):
+		with patch.object(research, "_create_message", side_effect=routed(lambda key, **kw: response([], stop="refusal"))):
 			research.process_queue()
 		self.assertEqual(frappe.get_last_doc(research.RESEARCH, {"lead": row.name}).status, "Failed")
 
 		other = lead(lead_name="Res Silent", company_name="Res Silent Co")
 		self.queue(other)
-		with patch.object(research, "_create_message", side_effect=lambda key, **kw: response([Obj(type="text", text="hm")])):
+		with patch.object(research, "_create_message", side_effect=routed(lambda key, **kw: response([Obj(type="text", text="hm")]))):
 			research.process_queue()
 		doc = frappe.get_last_doc(research.RESEARCH, {"lead": other.name})
 		self.assertEqual(doc.status, "Failed")

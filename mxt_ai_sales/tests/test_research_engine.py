@@ -4,6 +4,9 @@ import unittest
 
 from mxt_ai_sales.engine.research import (
 	PROPOSABLE,
+	Proposal,
+	apply_judgement,
+	judge_tool,
 	collect_urls,
 	findings_tool,
 	normalize_url,
@@ -75,6 +78,20 @@ class TestResearchEngine(unittest.TestCase):
 		findings = {"fields": [item("city", "Rajkot", confidence="Low"), item("city", "Morbi", confidence="High")]}
 		review = review_findings(findings, SEEN, {})
 		self.assertEqual([(p.proposed_value, p.confidence) for p in review.kept], [("Morbi", "High")])
+
+	def test_judgement(self):
+		def kept():
+			return [Proposal("city", "City", "", "Pune", "High", "u", "q"), Proposal("website", "Website", "", "https://a.in", "High", "u", "q")]
+
+		out, dropped = apply_judgement(kept(), {"same_company": "yes", "fields": [{"field": "city", "decision": "reject", "reason": "no"}]})
+		self.assertEqual([p.field for p in out], ["website"])
+		self.assertIn("rejected by the judge", dropped[0])
+		out, dropped = apply_judgement(kept(), {"same_company": "no", "reason": "Other town."})
+		self.assertEqual((out, len(dropped)), ([], 1))
+		out, _ = apply_judgement(kept(), {"same_company": "unsure", "fields": []})
+		self.assertEqual({p.confidence for p in out}, {"Low"})
+		schema = judge_tool()["input_schema"]
+		self.assertEqual(set(schema["required"]), set(schema["properties"]))
 
 	def test_cost(self):
 		usage = {"input_tokens": 1_000_000, "output_tokens": 100_000, "web_search_requests": 3}

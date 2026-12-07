@@ -22,7 +22,8 @@ import frappe
 from frappe import _
 from frappe.utils import add_to_date, cint, getdate, now_datetime, today
 
-from mxt_ai_sales.constants import PUBLISHED
+from mxt_ai_sales.ai_sales.config_document import has_any_role
+from mxt_ai_sales.constants import MANAGER_ROLES, PUBLISHED
 from mxt_ai_sales.engine.discovery import (
 	JUDGE_PROMPT,
 	JUDGE_TOOL_NAME,
@@ -578,3 +579,44 @@ def _update_search(name: str):
 	if status == "Ready for Review" and not frappe.db.exists(BUSINESS, {"search": name, "status": "New"}):
 		values["status"] = "Done"
 	frappe.db.set_value(SEARCH, name, values)
+
+
+# ------------------------------------------------------------------ page
+SEARCH_LIST_FIELDS = [
+	"name", "title", "status", "industry", "business_category", "found_count", "new_count",
+	"duplicate_count", "leads_created", "cost_usd", "creation", "requested_by",
+]
+
+
+@frappe.whitelist()
+def get_discovery(search: str | None = None) -> dict:
+	"""Recent searches and, for one of them, every business it found. For the Lead Discovery page."""
+	if not frappe.has_permission(SEARCH, "read"):
+		frappe.throw(_("Not permitted"), frappe.PermissionError)
+	searches = frappe.get_all(SEARCH, fields=SEARCH_LIST_FIELDS, order_by="creation desc", limit=30)
+	if not search and searches:
+		search = searches[0].name
+	selected, businesses = None, []
+	if search:
+		doc = frappe.get_doc(SEARCH, search)
+		doc.check_permission("read")
+		selected = doc.as_dict(no_default_fields=False)
+		selected.pop("fingerprints", None)
+		order = {"New": 0, "Lead Created": 1, "Rejected": 2, "Duplicate": 3}
+		fit = {"Strong": 0, "Possible": 1, "Weak": 2, "Unknown": 3}
+		businesses = frappe.get_all(
+			BUSINESS,
+			filters={"search": search},
+			fields=[
+				"name", "business_name", "status", "recommended", "fit_verdict", "real_business", "category",
+				"judge_reason", "city", "state", "website", "phone", "email", "description", "source_url",
+				"evidence", "notes", "duplicate_doctype", "duplicate_of", "duplicate_reason", "lead",
+			],
+		)
+		businesses.sort(key=lambda b: (order.get(b.status, 9), -b.recommended, fit.get(b.fit_verdict or "Unknown", 9), b.business_name))
+	return {
+		"searches": searches,
+		"search": selected,
+		"businesses": businesses,
+		"can_act": frappe.session.user == "Administrator" or has_any_role(MANAGER_ROLES),
+	}

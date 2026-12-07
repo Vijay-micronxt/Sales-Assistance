@@ -48,7 +48,7 @@ Each step is its own commit, with tests, on `claude/friendly-ride-ieo1ph`.
 | 4 | DocTypes | **AIS Discovery Search** (AIS-DSC-#####: target, places, keywords, status, models, tokens, searches, costs, error, prompt version) and **AIS Discovered Business** (business fields, sources, judge verdict, duplicate of Lead/Customer, status New / Lead Created / Rejected / Duplicate, Lead link, fingerprint). Admin and Manager act; Auditor reads. Uninstall cleanup. | Done |
 | 5 | Pipeline | Background job: discover, check, dedupe, judge; budget hold-back before calling; failure and refusal handling; key rotation. Tests with a mocked Claude. | Done |
 | 6 | Approve and create Leads | Whitelisted approve, reject and create-leads calls. Lead Source "AI Discovery" created by the app and removed on uninstall if unused. Owner is the approving manager (decided). | Done |
-| 7 | Screens | Lead Discovery page (new search with estimate, results with verdicts, bulk approve), workspace link, dashboard card. | |
+| 7 | Screens | Lead Discovery page (new search with estimate, results with verdicts, bulk approve), workspace link, dashboard card. | Done |
 | 8 | Finish | README section, full test run, install/uninstall check, push. Then a pilot: one search, e.g. retail stores in Bhubaneswar (about US$0.15–0.20). | |
 
 ## Safety and privacy

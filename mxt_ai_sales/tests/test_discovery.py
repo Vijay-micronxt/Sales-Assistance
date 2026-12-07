@@ -381,3 +381,25 @@ class TestDiscoveryDecisions(FrappeTestCase):
 			discovery.reject_businesses([row.name])
 		with as_user("manager"), self.assertRaises(frappe.ValidationError):
 			discovery.reject_businesses([])
+
+	def test_page_data_and_dashboard_card(self):
+		from mxt_ai_sales import dashboard
+
+		search = make_search(status="Ready for Review", title="Disc Page Search")
+		self.business(search, "Disc Page Weak", fit_verdict="Weak")
+		self.business(search, "Disc Page Strong", fit_verdict="Strong", recommended=1)
+		self.business(search, "Disc Page Known", status="Duplicate")
+		with as_user("manager"):
+			data = discovery.get_discovery(search.name)
+			card = next(a for a in dashboard.get_dashboard()["team_actions"] if a["key"] == "ai_discovery")
+		self.assertTrue(data["can_act"])
+		self.assertEqual(data["search"]["name"], search.name)
+		# New and recommended first; known businesses last.
+		self.assertEqual([b.business_name for b in data["businesses"]], ["Disc Page Strong", "Disc Page Weak", "Disc Page Known"])
+		self.assertIn(search.name, [s.name for s in data["searches"]])
+		self.assertGreaterEqual(card["count"], 2)
+		self.assertEqual(card["route"][0], "ais-lead-discovery")
+		with as_user("auditor"):
+			self.assertFalse(discovery.get_discovery(search.name)["can_act"])
+		with as_user("sales"), self.assertRaises(frappe.PermissionError):
+			discovery.get_discovery(search.name)

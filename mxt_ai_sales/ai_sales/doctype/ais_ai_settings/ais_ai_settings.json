@@ -22,15 +22,15 @@
    "label": "Enable AI research"
   },
   {
-   "default": "claude-opus-5-5",
-   "description": "Opus 5.5 is the most accurate. Sonnet 5.5 costs about half.",
+   "default": "Claude Opus 5.5 (most accurate)",
    "fieldname": "model",
    "fieldtype": "Select",
    "label": "AI model",
-   "options": "claude-opus-5-5\nclaude-sonnet-5-5"
+   "options": "Claude Opus 5.5 (most accurate)\nClaude Sonnet 5.5 (about half the cost)"
   },
   {
    "default": "5",
+   "description": "More searches find more, and cost more.",
    "fieldname": "max_searches_per_lead",
    "fieldtype": "Int",
    "label": "Web searches per Lead (max)"
@@ -48,25 +48,25 @@
   {
    "fieldname": "usage_html",
    "fieldtype": "HTML",
-   "label": "Usage"
+   "label": "Status"
   },
   {
    "collapsible": 1,
    "fieldname": "section_key",
    "fieldtype": "Section Break",
-   "label": "API key"
+   "label": "Claude key"
   },
   {
-   "description": "Only used when site config has neither claude_api_keys_ai_sales nor claude_api_keys. The monthly cap is ai_sales_monthly_cap_usd in site config (default 10).",
+   "description": "Only needed if your system administrator has not connected Claude for the whole site.",
    "fieldname": "api_key",
    "fieldtype": "Password",
-   "label": "Claude API key (fallback)"
+   "label": "Claude API key"
   }
  ],
  "index_web_pages_for_search": 0,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-07 13:00:00.000000",
+ "modified": "2026-12-08 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "AI Sales",
  "name": "AIS AI Settings",

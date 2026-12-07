@@ -291,6 +291,10 @@ be a person's name.
 | Price overrides | site config `ai_sales_prices`, e.g. `{"claude-opus-5-5": {"input": 4, "output": 20}}` | list prices |
 | On or off, model, searches per Lead, Leads per day | AIS AI Settings | off, Opus 5.5, 5, 50 |
 
+The settings page shows only whether Claude is connected (and whether the key is
+shared with the AI Assistant), the budget and today's usage. It never shows the
+config key names or the keys.
+
 When several keys are listed, the next one is tried if a key is refused or
 rate limited. Keys are never stored on records, logged, shown in the browser
 or sent in a prompt; error text is scrubbed of them.

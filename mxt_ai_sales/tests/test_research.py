@@ -92,9 +92,15 @@ class TestResearch(FrappeTestCase):
 		setup_users()
 		settings = frappe.get_single(research.SETTINGS)
 		settings.enabled = 1
-		settings.model = "claude-opus-5-5"
+		settings.model = "Claude Opus 5.5 (most accurate)"
 		settings.daily_lead_limit = 1000
 		settings.save(ignore_permissions=True)
+
+	def test_model_names(self):
+		# The settings page stores the model's name; the API gets its id.
+		self.assertEqual(research.settings().model, "claude-opus-5-5")
+		self.assertEqual(research.model_id("Claude Sonnet 5.5 (about half the cost)"), "claude-sonnet-5-5")
+		self.assertEqual(research.model_id("claude-sonnet-5-5"), "claude-sonnet-5-5")
 
 	def setUp(self):
 		frappe.local.conf["claude_api_keys_ai_sales"] = [KEY1, KEY2]
@@ -263,7 +269,7 @@ class TestResearch(FrappeTestCase):
 		try:
 			keys, source = research.api_keys()
 			self.assertEqual(keys, ["sk-ant-shared-a", "sk-ant-shared-b"])
-			self.assertIn("claude_api_keys", source)
+			self.assertEqual(source, "site")
 		finally:
 			frappe.local.conf.pop("claude_api_keys")
 		# The ERPNext AI assistant app nests its keys.
@@ -271,7 +277,7 @@ class TestResearch(FrappeTestCase):
 		try:
 			keys, source = research.api_keys()
 			self.assertEqual(keys, ["sk-ant-nested-a"])
-			self.assertIn("enable_ai_assistant", source)
+			self.assertEqual(source, "assistant")
 		finally:
 			frappe.local.conf.pop("enable_ai_assistant")
 		if not research.api_keys()[0]:

@@ -14,6 +14,7 @@ from urllib.parse import urlsplit
 PROMPT_VERSION = "lead-research-v1"
 
 MODELS = {
+	# The names are the options of AIS AI Settings' model field; keep them in step.
 	"claude-opus-5-5": "Claude Opus 5.5 (most accurate)",
 	"claude-sonnet-5-5": "Claude Sonnet 5.5 (about half the cost)",
 }

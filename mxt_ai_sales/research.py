@@ -85,23 +85,37 @@ def api_keys() -> tuple[list[str], str]:
 	"""(keys, where they came from). Never log or return the keys themselves."""
 	shared = frappe.conf.get("enable_ai_assistant")
 	shared = shared if isinstance(shared, dict) else {}
+	# Site config first (set by the system administrator), then the key entered on the settings page.
 	places = (
-		("claude_api_keys_ai_sales", frappe.conf.get("claude_api_keys_ai_sales")),
-		("claude_api_keys", frappe.conf.get("claude_api_keys")),
-		# Where the ERPNext AI assistant app keeps its keys.
-		("enable_ai_assistant.claude_api_keys", shared.get("claude_api_keys")),
+		(frappe.conf.get("claude_api_keys_ai_sales"), "site"),
+		(frappe.conf.get("claude_api_keys"), "site"),
+		# Where the ERPNext AI Assistant app keeps its keys.
+		(shared.get("claude_api_keys"), "assistant"),
 	)
-	for place, value in places:
+	for value, source in places:
 		keys = _as_keys(value)
 		if keys:
-			return keys, _("site config: {0}").format(place)
+			return keys, source
 	key = frappe.get_single(SETTINGS).get_password("api_key", raise_exception=False)
-	return ([key.strip()] if key and key.strip() else []), _("AIS AI Settings")
+	return ([key.strip()] if key and key.strip() else []), "settings"
+
+
+KEY_SOURCES = {
+	"site": "Set up by your system administrator",
+	"assistant": "Shared with the AI Assistant",
+	"settings": "Using the key entered below",
+}
+
+
+def model_id(value: str | None) -> str:
+	"""The settings page shows model names; accept a name or an id."""
+	by_label = {label: model for model, label in MODELS.items()}
+	return by_label.get(value) or (value if value in MODELS else DEFAULT_MODEL)
 
 
 def settings() -> frappe._dict:
 	doc = frappe.get_single(SETTINGS)
-	model = doc.model if doc.model in MODELS else DEFAULT_MODEL
+	model = model_id(doc.model)
 	return frappe._dict(
 		enabled=bool(doc.enabled),
 		model=model,
@@ -154,7 +168,7 @@ def get_status() -> dict:
 		"model": conf.model,
 		"model_label": MODELS[conf.model],
 		"key_count": len(keys),
-		"key_source": source if keys else None,
+		"connection": _(KEY_SOURCES[source]) if keys else None,
 		"cap": cap,
 		"spent": spent,
 		"remaining": round(max(cap - spent, 0), 4),
@@ -187,7 +201,7 @@ def _check_ready(count: int) -> frappe._dict:
 	if not conf.enabled:
 		frappe.throw(_("AI research is turned off. Enable it in AIS AI Settings."))
 	if not api_keys()[0]:
-		frappe.throw(_("No Claude API key found. Add claude_api_keys to site config, or a key in AIS AI Settings."))
+		frappe.throw(_("AI research is not connected to Claude yet. Ask your system administrator to set it up."))
 	left_today = conf.daily_limit - _researched_today()
 	if count > left_today:
 		frappe.throw(
@@ -374,7 +388,7 @@ def _create_message(key: str, **kwargs):
 	try:
 		import anthropic
 	except ImportError as e:
-		raise ResearchError(_("The anthropic package is not installed. Run: bench pip install anthropic")) from e
+		raise ResearchError(_("AI research is not fully installed on the server. Ask your system administrator.")) from e
 	client = anthropic.Anthropic(api_key=key, max_retries=2, timeout=300)
 	return client.beta.messages.create(**kwargs)
 
@@ -498,7 +512,7 @@ def run_one(name: str):
 	conf = settings()
 	try:
 		if not keys:
-			raise ResearchError(_("No Claude API key found."))
+			raise ResearchError(_("AI research is not connected to Claude."))
 		lead = frappe.get_doc("Lead", doc.lead)
 		result = call_claude(doc.model or conf.model, conf.max_searches, _lead_context(lead), _targets(), keys)
 	except ResearchError as e:

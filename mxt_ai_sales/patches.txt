@@ -2,3 +2,4 @@
 
 [post_model_sync]
 mxt_ai_sales.patches.v0_2.show_status_badge
+mxt_ai_sales.patches.v0_3.model_names

@@ -4,6 +4,9 @@ import unittest
 
 from mxt_ai_sales.engine.research import (
 	PROPOSABLE,
+	Proposal,
+	apply_judgement,
+	judge_tool,
 	collect_urls,
 	findings_tool,
 	normalize_url,
@@ -76,10 +79,30 @@ class TestResearchEngine(unittest.TestCase):
 		review = review_findings(findings, SEEN, {})
 		self.assertEqual([(p.proposed_value, p.confidence) for p in review.kept], [("Morbi", "High")])
 
+	def test_judgement(self):
+		def kept():
+			return [Proposal("city", "City", "", "Pune", "High", "u", "q"), Proposal("website", "Website", "", "https://a.in", "High", "u", "q")]
+
+		out, dropped = apply_judgement(kept(), {"same_company": "yes", "fields": [{"field": "city", "decision": "reject", "reason": "no"}]})
+		self.assertEqual([p.field for p in out], ["website"])
+		self.assertIn("rejected by the judge", dropped[0])
+		out, dropped = apply_judgement(kept(), {"same_company": "no", "reason": "Other town."})
+		self.assertEqual((out, len(dropped)), ([], 1))
+		out, _ = apply_judgement(kept(), {"same_company": "unsure", "fields": []})
+		self.assertEqual({p.confidence for p in out}, {"Low"})
+		schema = judge_tool()["input_schema"]
+		self.assertEqual(set(schema["required"]), set(schema["properties"]))
+
 	def test_cost(self):
 		usage = {"input_tokens": 1_000_000, "output_tokens": 100_000, "web_search_requests": 3}
 		self.assertEqual(usage_cost("claude-opus-5-5", usage), 6.03)
 		self.assertEqual(usage_cost("claude-sonnet-5-5", usage), 3.03)
+		# Haiku: cheap per token, so searches are most of the cost.
+		small = {"input_tokens": 40_000, "output_tokens": 3_000, "web_search_requests": 3}
+		self.assertEqual(usage_cost("claude-haiku-5-5", small), 0.0355)
+		# A prompt over 100K tokens is charged at Haiku's higher rate.
+		big = {"input_tokens": 150_000, "output_tokens": 1_000}
+		self.assertEqual(usage_cost("claude-haiku-5-5", big), 0.0775)
 		# An unknown model is priced as the dearest one, never as free.
 		self.assertEqual(usage_cost("some-new-model", usage), 6.03)
 

@@ -15,15 +15,19 @@
   "fit_industry",
   "fit_category",
   "matched_company",
+  "same_company",
   "section_findings",
   "summary",
   "fit_reasons",
+  "judge_notes",
   "candidates",
   "proposals",
   "dropped",
   "section_usage",
   "model",
   "prompt_version",
+  "judge_model",
+  "retried",
   "started_on",
   "finished_on",
   "reviewed_by",
@@ -33,6 +37,8 @@
   "output_tokens",
   "web_searches",
   "cost_usd",
+  "research_cost_usd",
+  "judge_cost_usd",
   "error"
  ],
  "fields": [
@@ -103,6 +109,14 @@
    "read_only": 1
   },
   {
+   "fieldname": "same_company",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Right company? (judge)",
+   "options": "\nYes\nNo\nUnsure",
+   "read_only": 1
+  },
+  {
    "fieldname": "section_findings",
    "fieldtype": "Section Break",
    "label": "What the AI found"
@@ -117,6 +131,12 @@
    "fieldname": "fit_reasons",
    "fieldtype": "Small Text",
    "label": "Why this fit",
+   "read_only": 1
+  },
+  {
+   "fieldname": "judge_notes",
+   "fieldtype": "Small Text",
+   "label": "Judge's notes",
    "read_only": 1
   },
   {
@@ -156,6 +176,18 @@
    "fieldname": "prompt_version",
    "fieldtype": "Data",
    "label": "Prompt Version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "judge_model",
+   "fieldtype": "Data",
+   "label": "Judge model",
+   "read_only": 1
+  },
+  {
+   "fieldname": "retried",
+   "fieldtype": "Check",
+   "label": "Retried with a stronger model",
    "read_only": 1
   },
   {
@@ -214,6 +246,20 @@
    "read_only": 1
   },
   {
+   "fieldname": "research_cost_usd",
+   "fieldtype": "Float",
+   "label": "Research cost (US$)",
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "fieldname": "judge_cost_usd",
+   "fieldtype": "Float",
+   "label": "Judge cost (US$)",
+   "precision": "4",
+   "read_only": 1
+  },
+  {
    "fieldname": "error",
    "fieldtype": "Small Text",
    "label": "Error",
@@ -223,7 +269,7 @@
  "in_create": 1,
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-07 13:00:00.000000",
+ "modified": "2026-12-08 13:00:00.000000",
  "modified_by": "Administrator",
  "module": "AI Sales",
  "name": "AIS Lead Research",

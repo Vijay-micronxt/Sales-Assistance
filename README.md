@@ -262,11 +262,28 @@ Nothing is written until a manager accepts it.
    with AI*) or the Lead list (Actions, *Research with AI*). A dialog shows the
    estimated cost and the budget left, then queues them.
 2. A background job researches them one at a time, with a short pause
-   between Leads. Each result is an **AIS Lead Research** record: what the
+   between Leads. Each Lead goes through these steps:
+   - **Research** (Haiku by default): searches the web and collects facts,
+     each with its page and a quote. This is where most tokens go, so it
+     uses the low-cost model.
+   - **Retry, at most once** (Sonnet by default): only when the research
+     found no company or several possible ones. The retry is never retried,
+     and a Lead researched in the last 90 days is not researched again.
+   - **Checks in code** (free): facts whose page was not in the search
+     results, personal emails, bad phone numbers and invalid values are
+     dropped.
+   - **Judge** (Opus by default): reads only the Lead, the facts and their
+     quotes, a few thousand tokens, and decides whether it is the right
+     company, rejects facts the quotes do not support, and judges the fit.
+     It never searches. If it says "not the same company", nothing is
+     proposed; if it is unsure, every fact is marked low confidence. Each result is an **AIS Lead Research** record: what the
    company does, a fit verdict against the published industries, and the
    proposed changes, each with its source page and a quote.
-3. The manager opens the record, checks the sources, ticks the changes to
-   keep and clicks *Apply ticked*. The Lead is saved with the manager's own
+3. The results appear on the Lead itself, in an **AI Sales** panel at the
+   top of the Lead form, next to the audit's data checks; Lead Review shows
+   each Lead's AI status in its own column. The manager checks the sources,
+   clicks *Review and apply*, ticks the changes to keep and clicks *Apply
+   ticked*. The same is available on the AIS Lead Research record. The Lead is saved with the manager's own
    permissions and gets a comment listing the changes and sources.
 
 What the AI may propose: organization name (only when empty), website,
@@ -289,14 +306,33 @@ be a person's name.
 | API keys | site config `claude_api_keys_ai_sales`, else `claude_api_keys` (a list), else `enable_ai_assistant.claude_api_keys`, else the Password field in AIS AI Settings | none |
 | Monthly cap in US$ | site config `ai_sales_monthly_cap_usd` | 10 |
 | Price overrides | site config `ai_sales_prices`, e.g. `{"claude-opus-5-5": {"input": 4, "output": 20}}` | list prices |
-| On or off, model, searches per Lead, Leads per day | AIS AI Settings | off, Opus 5.5, 5, 50 |
+| On or off, research, judge and retry models, searches per Lead, Leads per day | AIS AI Settings | off, Haiku 5.5, Opus 5.5, Sonnet 5.5, 3, 50 |
+
+The settings page shows only whether Claude is connected (and whether the key is
+shared with the AI Assistant), the budget and today's usage. It never shows the
+config key names or the keys.
 
 When several keys are listed, the next one is tried if a key is refused or
 rate limited. Keys are never stored on records, logged, shown in the browser
 or sent in a prompt; error text is scrubbed of them.
 
-Models: Claude Opus 5.5 (most accurate) or Claude Sonnet 5.5 (about half the
-cost). Other providers' keys in site config are not used.
+Models: Claude Haiku 5.5 (lowest cost, the default), Claude Sonnet 5.5
+(balanced) or Claude Opus 5.5 (most accurate). Other providers' keys in site
+config are not used: research needs web search with sources.
+
+Keeping it cheap:
+
+- With the default split a Lead usually costs about US$0.16: about US$0.06
+  for the research (mostly web searches at about US$0.01 each), US$0.06 for
+  the Opus judge, and the Sonnet retry for about one Lead in four. US$10
+  covers roughly 60 to 80 Leads a month, against about 33 with Opus doing
+  everything. Each record shows the research and judge cost separately, so
+  the pilot gives the real figures.
+- Searches per Lead default to 3.
+- Nothing is spent on a Lead that already has research open, was researched
+  in the last 90 days, or is flagged by the audit as a possible test or spam
+  record.
+- If the judge often rejects the research, set the research model to Sonnet.
 
 ### How the cap is tracked
 
@@ -304,7 +340,7 @@ Every Claude response reports the tokens and web searches it used. Each run's
 cost is worked out from those and the price table and stored on its research
 record, including failed runs. Spend this month is the sum of those records.
 Before each Lead the job checks that spend plus a held-back amount per Lead
-(US$0.30 for Opus, US$0.15 for Sonnet) stays under the cap; if not, the rest
+(the most one Lead can cost: research, the one retry and the judge; US$0.27 with the defaults) stays under the cap; if not, the rest
 of the queue goes **On Hold** until next month or a higher cap. Queuing them
 again resumes them. The figure is the app's own estimate from list prices;
 Anthropic's invoice is the final word.
@@ -382,7 +418,7 @@ bench --site <test-site> run-tests --app mxt_ai_sales
 | Campaign pins, locked fields, policy check, prospect isolation and scoring | `test_campaigns` |
 | Follow-up reasons, cap, idempotency, snooze, dismiss, own items only | `test_followups` |
 | AI proposals need a seen source; personal emails refused; cost | `test_research_engine` |
-| AI research with Claude faked: apply, key failover, no keys in errors or prompts, cap, limits, roles | `test_research` |
+| AI research with Claude faked: judge decisions, one retry only, apply, key failover, no keys in errors or prompts, cap, limits, roles | `test_research` |
 
 The site tests create a Company, Lead Source, Sales Stage and Warehouse Type
 if a bare test site lacks them. All of it is rolled back.

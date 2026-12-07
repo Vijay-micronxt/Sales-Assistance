@@ -7,6 +7,8 @@
  "field_order": [
   "enabled",
   "model",
+  "judge_model",
+  "retry_model",
   "max_searches_per_lead",
   "daily_lead_limit",
   "column_break_1",
@@ -22,15 +24,32 @@
    "label": "Enable AI research"
   },
   {
-   "default": "claude-opus-5-5",
-   "description": "Opus 5.5 is the most accurate. Sonnet 5.5 costs about half.",
+   "default": "Claude Haiku 5.5 (lowest cost)",
+   "description": "Searches the web and collects facts with their sources. Haiku is enough for this.",
    "fieldname": "model",
    "fieldtype": "Select",
-   "label": "AI model",
-   "options": "claude-opus-5-5\nclaude-sonnet-5-5"
+   "label": "Research model",
+   "options": "Claude Haiku 5.5 (lowest cost)\nClaude Sonnet 5.5 (balanced)\nClaude Opus 5.5 (most accurate)"
   },
   {
-   "default": "5",
+   "default": "Claude Opus 5.5 (most accurate)",
+   "description": "Checks that the right company was found, that each fact is backed by its quote, and the fit. It reads only a short summary, so a strong model costs little here.",
+   "fieldname": "judge_model",
+   "fieldtype": "Select",
+   "label": "Judge model",
+   "options": "Claude Opus 5.5 (most accurate)\nClaude Sonnet 5.5 (balanced)\nClaude Haiku 5.5 (lowest cost)"
+  },
+  {
+   "default": "Claude Sonnet 5.5 (balanced)",
+   "description": "Used once, only when the research model finds no company or several possible ones. Never repeated.",
+   "fieldname": "retry_model",
+   "fieldtype": "Select",
+   "label": "Retry model",
+   "options": "Claude Sonnet 5.5 (balanced)\nClaude Opus 5.5 (most accurate)\nNo retry"
+  },
+  {
+   "default": "3",
+   "description": "Each search costs about US$0.01. Three is usually enough to find a company.",
    "fieldname": "max_searches_per_lead",
    "fieldtype": "Int",
    "label": "Web searches per Lead (max)"
@@ -48,25 +67,25 @@
   {
    "fieldname": "usage_html",
    "fieldtype": "HTML",
-   "label": "Usage"
+   "label": "Status"
   },
   {
    "collapsible": 1,
    "fieldname": "section_key",
    "fieldtype": "Section Break",
-   "label": "API key"
+   "label": "Claude key"
   },
   {
-   "description": "Only used when site config has neither claude_api_keys_ai_sales nor claude_api_keys. The monthly cap is ai_sales_monthly_cap_usd in site config (default 10).",
+   "description": "Only needed if your system administrator has not connected Claude for the whole site.",
    "fieldname": "api_key",
    "fieldtype": "Password",
-   "label": "Claude API key (fallback)"
+   "label": "Claude API key"
   }
  ],
  "index_web_pages_for_search": 0,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-07 13:00:00.000000",
+ "modified": "2026-12-08 13:00:00.000000",
  "modified_by": "Administrator",
  "module": "AI Sales",
  "name": "AIS AI Settings",

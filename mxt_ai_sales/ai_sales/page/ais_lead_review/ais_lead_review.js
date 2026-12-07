@@ -117,6 +117,7 @@ class AISLeadReview {
 				<th>${__("Lead")}</th>
 				<th>${__("Owner")}</th>
 				<th>${__("What needs fixing")}</th>
+				<th>${__("AI research")}</th>
 				<th style="width: 190px"></th>
 			</tr></thead><tbody></tbody></table>`).appendTo(this.$body);
 		const $tbody = $table.find("tbody");
@@ -151,6 +152,7 @@ class AISLeadReview {
 				<div class="text-muted small">${esc(row.lead)} · ${esc(__(row.status || ""))}</div></td>
 			<td>${owner}</td>
 			<td>${chips}</td>
+			<td>${ais_research_cell(row)}</td>
 			<td class="text-right"></td>
 		</tr>`);
 		$tr.find(".ais-pick").on("change", (e) =>
@@ -177,6 +179,11 @@ class AISLeadReview {
 					)
 					.appendTo($actions);
 			}
+			if (row.can_research) {
+				$(`<button class="btn btn-xs btn-default" style="margin-left: 4px">${__("Research")}</button>`)
+					.on("click", () => this.research(row.lead))
+					.appendTo($actions);
+			}
 			$(`<button class="btn btn-xs btn-default" style="margin-left: 4px" title="${__("Ignore every problem on this Lead")}">${__("Ignore")}</button>`)
 				.on("click", () =>
 					frappe.confirm(__("Ignore all problems on {0}? Later audits will not raise them again.", [esc(row.title)]), () =>
@@ -191,6 +198,10 @@ class AISLeadReview {
 			});
 		}
 		return $tr;
+	}
+
+	research(lead) {
+		ais_research_leads([lead], () => this.load());
 	}
 
 	apply(leads) {
@@ -237,8 +248,22 @@ class AISLeadReview {
 	}
 }
 
+// The AI research column: latest result for the Lead, linked to the Lead form where it is shown in full.
+function ais_research_cell(row) {
+	const esc = frappe.utils.escape_html;
+	const r = row.ai;
+	if (!r) return `<span class="text-muted small">${__("Not researched")}</span>`;
+	const colours = { "Ready for Review": "orange", Applied: "green", Rejected: "gray", "No Match": "gray", Failed: "red", "On Hold": "yellow" };
+	const parts = [`<span class="indicator-pill ${colours[r.status] || "blue"}">${esc(__(r.status))}</span>`];
+	if (r.fit_verdict) parts.push(`<span class="small">${__("Fit: {0}", [esc(__(r.fit_verdict))])}</span>`);
+	if (r.status === "Ready for Review" && r.proposals) {
+		parts.push(`<a class="small" href="/app/lead/${encodeURIComponent(row.lead)}">${__("{0} suggestions", [r.proposals])}</a>`);
+	}
+	return parts.join(" ");
+}
+
 // Estimate the cost, confirm, then queue AI research for the given Leads.
-function ais_research_leads(leads) {
+function ais_research_leads(leads, done) {
 	if (!leads.length) {
 		frappe.msgprint(__("Select one or more Leads first."));
 		return;
@@ -249,24 +274,26 @@ function ais_research_leads(leads) {
 			return;
 		}
 		if (!e.count) {
-			frappe.msgprint(__("These Leads already have research in progress or waiting for review."));
+			frappe.msgprint(__("Nothing to research: these Leads were researched recently, are waiting for review, or are flagged as test or spam."));
 			return;
 		}
-		const skipped = e.skipped ? `<br>${__("{0} skipped: research already open.", [e.skipped])}` : "";
+		const skipped = e.skipped ? `<br>${__("{0} skipped, at no cost: already researched in the last 90 days, waiting for review, or flagged as test or spam.", [e.skipped])}` : "";
 		frappe.confirm(
-			__("Research {0} Leads with {1}?", [e.count, e.model_label]) +
-				`<br>${__("Estimated cost about US${0} (up to US${1} each).", [e.estimate, e.per_lead])}` +
+			__("Research {0} Leads?", [e.count]) +
+				`<br>${frappe.utils.escape_html(e.model_label)}.` +
+				`<br>${__("Estimated cost about US${0} (about US${1} each).", [e.estimate, e.per_lead])}` +
 				`<br>${__("Budget left this month: US${0} of US${1}. Leads left today: {2}.", [e.remaining, e.cap, e.left_today])}` +
 				skipped +
 				`<br><br>${__("Each Lead's name, company name, city, state, country and website are sent to Anthropic, never its phone, email or notes. Nothing is changed until you apply it.")}`,
 			() =>
 				frappe
 					.call({ method: "mxt_ai_sales.research.request_research", args: { leads }, freeze: true })
-					.then(({ message: r }) =>
+					.then(({ message: r }) => {
 						frappe.msgprint(
-							__("{0} Leads queued. Results appear in AIS Lead Research as each one finishes.", [r.queued.length])
-						)
-					)
+							__("{0} Leads queued. Results appear on each Lead as it finishes.", [r.queued.length])
+						);
+						if (done) done(r);
+					})
 		);
 	});
 }

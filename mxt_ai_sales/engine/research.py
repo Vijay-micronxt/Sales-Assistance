@@ -14,20 +14,39 @@ from urllib.parse import urlsplit
 PROMPT_VERSION = "lead-research-v1"
 
 MODELS = {
+	# The names are the options of AIS AI Settings' model field; keep them in step.
+	"claude-haiku-5-5": "Claude Haiku 5.5 (lowest cost)",
+	"claude-sonnet-5-5": "Claude Sonnet 5.5 (balanced)",
 	"claude-opus-5-5": "Claude Opus 5.5 (most accurate)",
-	"claude-sonnet-5-5": "Claude Sonnet 5.5 (about half the cost)",
 }
-DEFAULT_MODEL = "claude-opus-5-5"
+DEFAULT_MODEL = "claude-haiku-5-5"
+# Models that can hand a refused request to another model on Anthropic's side.
+FALLBACK_MODELS = ("claude-opus-5-5", "claude-sonnet-5-5")
 
 # US$ per million tokens, and per web search. List prices; a site can override
 # them with "ai_sales_prices" in site config if Anthropic's prices change.
+# Haiku charges more for a request whose prompt is over 100K tokens.
 PRICES = {
 	"claude-opus-5-5": {"input": 4.0, "output": 20.0, "cache_write": 5.0, "cache_read": 0.20},
 	"claude-sonnet-5-5": {"input": 2.0, "output": 10.0, "cache_write": 2.5, "cache_read": 0.10},
+	"claude-haiku-5-5": {
+		"input": 0.10,
+		"output": 0.50,
+		"cache_write": 0.125,
+		"cache_read": 0.01,
+		"long_prompt": 100_000,
+		"long": {"input": 0.50, "output": 2.50, "cache_write": 0.625, "cache_read": 0.05},
+	},
 }
 WEB_SEARCH_PRICE = 0.01  # US$10 per 1,000 searches
 # Held back from the budget before each Lead, so one call cannot overshoot the cap by much.
-ESTIMATE_PER_LEAD = {"claude-opus-5-5": 0.30, "claude-sonnet-5-5": 0.15}
+ESTIMATE_PER_LEAD = {"claude-opus-5-5": 0.30, "claude-sonnet-5-5": 0.15, "claude-haiku-5-5": 0.06}
+# The judge reads a few thousand tokens and never searches, so it costs far less per Lead.
+JUDGE_ESTIMATE = {"claude-opus-5-5": 0.06, "claude-sonnet-5-5": 0.03, "claude-haiku-5-5": 0.005}
+# Share of Leads expected to need the one retry, for the cost estimate shown before queuing.
+RETRY_SHARE = 0.25
+DEFAULT_JUDGE = "claude-opus-5-5"
+DEFAULT_RETRY = "claude-sonnet-5-5"
 
 # Lead fields the AI may propose, with their labels.
 PROPOSABLE = {
@@ -51,6 +70,8 @@ CONFIDENCE = ("High", "Medium", "Low")
 CONFIDENCE_RANK = {c: i for i, c in enumerate(CONFIDENCE)}
 VERDICTS = ("Strong", "Possible", "Weak", "Unknown")
 TOOL_NAME = "record_findings"
+JUDGE_TOOL_NAME = "record_judgement"
+SAME_COMPANY = ("yes", "no", "unsure")
 
 
 def _nullable(schema: dict) -> dict:
@@ -109,20 +130,79 @@ def findings_tool() -> dict:
 						},
 					},
 				},
-				"fit": {
-					"type": "object",
-					"additionalProperties": False,
-					"required": ["industry", "category", "verdict", "reasons"],
-					"properties": {
-						"industry": _nullable({"type": "string", "description": "Exactly one of the target industry names given, or null."}),
-						"category": _nullable({"type": "string"}),
-						"verdict": {"type": "string", "enum": list(VERDICTS)},
-						"reasons": {"type": "string"},
-					},
-				},
+				"fit": _fit_schema(),
 			},
 		},
 	}
+
+
+def _fit_schema() -> dict:
+	return {
+		"type": "object",
+		"additionalProperties": False,
+		"required": ["industry", "category", "verdict", "reasons"],
+		"properties": {
+			"industry": _nullable({"type": "string", "description": "Exactly one of the target industry names given, or null."}),
+			"category": _nullable({"type": "string"}),
+			"verdict": {"type": "string", "enum": list(VERDICTS)},
+			"reasons": {"type": "string"},
+		},
+	}
+
+
+def judge_tool() -> dict:
+	"""The tool the judge model calls once with its decisions."""
+	return {
+		"name": JUDGE_TOOL_NAME,
+		"description": "Record your decisions about the research. Call this exactly once.",
+		"strict": True,
+		"input_schema": {
+			"type": "object",
+			"additionalProperties": False,
+			"required": ["same_company", "reason", "fields", "fit"],
+			"properties": {
+				"same_company": {
+					"type": "string",
+					"enum": list(SAME_COMPANY),
+					"description": "Is the researched company the one the Lead refers to?",
+				},
+				"reason": {"type": "string"},
+				"fields": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"additionalProperties": False,
+						"required": ["field", "decision", "reason"],
+						"properties": {
+							"field": {"type": "string", "enum": list(PROPOSABLE)},
+							"decision": {"type": "string", "enum": ["keep", "reject"]},
+							"reason": {"type": "string"},
+						},
+					},
+				},
+				"fit": _fit_schema(),
+			},
+		},
+	}
+
+
+def apply_judgement(kept: list, judgement: dict) -> tuple[list, list[str]]:
+	"""(proposals still kept, notes on what the judge removed). Unclear means low confidence."""
+	same = judgement.get("same_company")
+	reason = judgement.get("reason") or ""
+	if same == "no":
+		return [], [f"Judge: not the same company as the Lead. {reason}".strip()]
+	decisions = {d.get("field"): d for d in judgement.get("fields") or []}
+	out, dropped = [], []
+	for p in kept:
+		decision = decisions.get(p.field) or {}
+		if decision.get("decision") == "reject":
+			dropped.append(f"{p.label}: rejected by the judge. {decision.get('reason') or ''}".strip())
+			continue
+		if same != "yes":
+			p.confidence = "Low"
+		out.append(p)
+	return out, dropped
 
 
 # ------------------------------------------------------------------ URLs
@@ -265,6 +345,11 @@ def usage_cost(model: str, usage: dict, prices: dict | None = None) -> float:
 	"""US$ for one response's usage. Unknown models are priced as the dearest known one."""
 	table = prices or PRICES
 	price = table.get(model) or max(table.values(), key=lambda p: p["output"])
+	prompt = (
+		usage.get("input_tokens", 0) + usage.get("cache_creation_input_tokens", 0) + usage.get("cache_read_input_tokens", 0)
+	)
+	if price.get("long") and prompt > price.get("long_prompt", 0):
+		price = {**price, **price["long"]}
 	million = 1_000_000
 	cost = (
 		usage.get("input_tokens", 0) * price["input"]

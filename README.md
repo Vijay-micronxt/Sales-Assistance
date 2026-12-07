@@ -93,9 +93,10 @@ bench --site <site> execute mxt_ai_sales.seed.load_pack --kwargs '{"name": "heal
 
 | Pack | What it contains |
 | --- | --- |
-| `baseline` | Global outreach and follow-up policies, two lead sources and three **sample** products. Loaded automatically by the two packs below. |
+| `baseline` | Global outreach and follow-up policies, two lead sources and three **sample** products. Loaded automatically by the packs below. |
 | `tiles_sanitaryware` | First target segment: dealers, distributors and project suppliers. |
 | `healthcare_b2b` | Selling operations software to clinics, labs, pharmacies and distributors as businesses. No patient-data attributes; the agent guidance and policy disclosures forbid patient data. |
+| `retail_stores` | Owner-run stores with one or several outlets, the businesses StoreNXT sells to: industry, three categories, pain points, scoring model, outreach policy and a **sample** StoreNXT product. Check it against what StoreNXT offers before publishing. Used as the first target for Lead Discovery ([plan](docs/lead-discovery-plan.md)). |
 
 How packs behave:
 

@@ -15,10 +15,10 @@ class TestSeedPacks(FrappeTestCase):
 		ensure_users()
 
 	def test_packs_present(self):
-		self.assertEqual(set(available_packs()), {"baseline", "tiles_sanitaryware", "healthcare_b2b"})
+		self.assertEqual(set(available_packs()), {"baseline", "tiles_sanitaryware", "healthcare_b2b", "retail_stores"})
 
 	def test_load_twice_changes_nothing(self):
-		for name in ("tiles_sanitaryware", "healthcare_b2b"):
+		for name in ("tiles_sanitaryware", "healthcare_b2b", "retail_stores"):
 			first = load_pack(name)
 			self.assertIn(name, first["packs"])
 			second = load_pack(name)
@@ -38,7 +38,8 @@ class TestSeedPacks(FrappeTestCase):
 	def test_seeded_policies_tighten_baseline(self):
 		load_pack("tiles_sanitaryware")
 		load_pack("healthcare_b2b")
-		for name in ("Tiles and Sanitaryware Outreach", "Healthcare Business Outreach"):
+		load_pack("retail_stores")
+		for name in ("Tiles and Sanitaryware Outreach", "Healthcare Business Outreach", "Retail Store Outreach"):
 			eff = get_effective_policy(name)
 			self.assertIn("Identify MicroNXT Solutions as the sender.", eff["disclosures"])
 		self.assertNotIn("WhatsApp", get_effective_policy("Healthcare Business Outreach")["channels"])

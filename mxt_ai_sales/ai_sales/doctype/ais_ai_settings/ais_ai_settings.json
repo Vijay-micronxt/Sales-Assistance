@@ -14,6 +14,11 @@
   "daily_lead_limit",
   "column_break_1",
   "usage_html",
+  "section_discovery",
+  "businesses_per_run",
+  "discovery_searches",
+  "column_break_discovery",
+  "discovery_runs_per_day",
   "section_key",
   "api_key"
  ],
@@ -81,6 +86,36 @@
    "label": "Status"
   },
   {
+   "description": "Lead Discovery: AI looks for businesses that match a published industry. A manager approves each one before it becomes a Lead. It spends from the same monthly budget as research.",
+   "fieldname": "section_discovery",
+   "fieldtype": "Section Break",
+   "label": "Finding new businesses"
+  },
+  {
+   "default": "20",
+   "description": "Between 5 and 50. More businesses cost more per search.",
+   "fieldname": "businesses_per_run",
+   "fieldtype": "Int",
+   "label": "Businesses per search (max)"
+  },
+  {
+   "default": "5",
+   "description": "Between 1 and 10. Each web search costs US$0.01.",
+   "fieldname": "discovery_searches",
+   "fieldtype": "Int",
+   "label": "Web searches per discovery search (max)"
+  },
+  {
+   "fieldname": "column_break_discovery",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "5",
+   "fieldname": "discovery_runs_per_day",
+   "fieldtype": "Int",
+   "label": "Discovery searches per day (max)"
+  },
+  {
    "collapsible": 1,
    "fieldname": "section_key",
    "fieldtype": "Section Break",
@@ -96,7 +131,7 @@
  "index_web_pages_for_search": 0,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-08 15:00:00.000000",
+ "modified": "2026-12-09 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "AI Sales",
  "name": "AIS AI Settings",

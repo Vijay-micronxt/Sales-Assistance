@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\": \"hdr1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>AI Sales</b></span>\", \"col\": 12}}, {\"id\": \"spdash0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales Dashboard\", \"col\": 3}}, {\"id\": \"spdash1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Lead Review\", \"col\": 3}}, {\"id\": \"sp20\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My Follow-ups\", \"col\": 3}}, {\"id\": \"sp21\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Prospects\", \"col\": 3}}, {\"id\": \"sp22\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Campaigns\", \"col\": 3}}, {\"id\": \"sc0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Industry Profiles\", \"col\": 3}}, {\"id\": \"sc1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pain Points\", \"col\": 3}}, {\"id\": \"sc2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Products\", \"col\": 3}}, {\"id\": \"sc3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Solution Mappings\", \"col\": 3}}, {\"id\": \"sc4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Communication Policies\", \"col\": 3}}, {\"id\": \"sc5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Config Versions\", \"col\": 3}}, {\"id\": \"spstart\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Starter Packs\", \"col\": 3}}, {\"id\": \"sp1\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr2\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Configuration</b></span>\", \"col\": 12}}, {\"id\": \"cdn0\", \"type\": \"card\", \"data\": {\"card_name\": \"Daily Work\", \"col\": 4}}, {\"id\": \"cdn1\", \"type\": \"card\", \"data\": {\"card_name\": \"Lead Data Quality\", \"col\": 4}}, {\"id\": \"cd0\", \"type\": \"card\", \"data\": {\"card_name\": \"Market Knowledge\", \"col\": 4}}, {\"id\": \"cd1\", \"type\": \"card\", \"data\": {\"card_name\": \"Offer\", \"col\": 4}}, {\"id\": \"cd2\", \"type\": \"card\", \"data\": {\"card_name\": \"Qualification and Policy\", \"col\": 4}}, {\"id\": \"cd3\", \"type\": \"card\", \"data\": {\"card_name\": \"Governance\", \"col\": 4}}, {\"id\": \"cd4\", \"type\": \"card\", \"data\": {\"card_name\": \"ERPNext CRM\", \"col\": 4}}, {\"id\": \"cdsetup\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
+ "content": "[{\"id\": \"hdr1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>AI Sales</b></span>\", \"col\": 12}}, {\"id\": \"spdash0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales Dashboard\", \"col\": 3}}, {\"id\": \"spdash1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Lead Review\", \"col\": 3}}, {\"id\": \"spdisc\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Lead Discovery\", \"col\": 3}}, {\"id\": \"sp20\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My Follow-ups\", \"col\": 3}}, {\"id\": \"sp21\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Prospects\", \"col\": 3}}, {\"id\": \"sp22\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Campaigns\", \"col\": 3}}, {\"id\": \"sc0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Industry Profiles\", \"col\": 3}}, {\"id\": \"sc1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pain Points\", \"col\": 3}}, {\"id\": \"sc2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Products\", \"col\": 3}}, {\"id\": \"sc3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Solution Mappings\", \"col\": 3}}, {\"id\": \"sc4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Communication Policies\", \"col\": 3}}, {\"id\": \"sc5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Config Versions\", \"col\": 3}}, {\"id\": \"spstart\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Starter Packs\", \"col\": 3}}, {\"id\": \"sp1\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"hdr2\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Configuration</b></span>\", \"col\": 12}}, {\"id\": \"cdn0\", \"type\": \"card\", \"data\": {\"card_name\": \"Daily Work\", \"col\": 4}}, {\"id\": \"cdn1\", \"type\": \"card\", \"data\": {\"card_name\": \"Lead Data Quality\", \"col\": 4}}, {\"id\": \"cd0\", \"type\": \"card\", \"data\": {\"card_name\": \"Market Knowledge\", \"col\": 4}}, {\"id\": \"cd1\", \"type\": \"card\", \"data\": {\"card_name\": \"Offer\", \"col\": 4}}, {\"id\": \"cd2\", \"type\": \"card\", \"data\": {\"card_name\": \"Qualification and Policy\", \"col\": 4}}, {\"id\": \"cd3\", \"type\": \"card\", \"data\": {\"card_name\": \"Governance\", \"col\": 4}}, {\"id\": \"cd4\", \"type\": \"card\", \"data\": {\"card_name\": \"ERPNext CRM\", \"col\": 4}}, {\"id\": \"cdsetup\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
  "creation": "2026-12-05 10:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -79,7 +79,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Lead Data Quality",
-   "link_count": 6,
+   "link_count": 9,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -123,6 +123,39 @@
    "label": "Lead Research",
    "link_count": 0,
    "link_to": "AIS Lead Research",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Lead Discovery",
+   "link_count": 0,
+   "link_to": "ais-lead-discovery",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Discovery Search",
+   "link_count": 0,
+   "link_to": "AIS Discovery Search",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Discovered Business",
+   "link_count": 0,
+   "link_to": "AIS Discovered Business",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -374,7 +407,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-07 13:00:00.000000",
+ "modified": "2026-12-09 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "AI Sales",
  "name": "AI Sales",
@@ -417,6 +450,13 @@
    "doc_view": "",
    "label": "Lead Review",
    "link_to": "ais-lead-review",
+   "type": "Page"
+  },
+  {
+   "color": "Green",
+   "doc_view": "",
+   "label": "Lead Discovery",
+   "link_to": "ais-lead-discovery",
    "type": "Page"
   },
   {

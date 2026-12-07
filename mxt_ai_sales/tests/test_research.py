@@ -503,6 +503,20 @@ class TestResearch(FrappeTestCase):
 			settings.daily_lead_limit = 1000
 			settings.save(ignore_permissions=True)
 
+	def test_discovery_settings(self):
+		# Discovery shares the settings page and the monthly budget with research.
+		conf = research.settings()
+		self.assertEqual((conf.businesses_per_run, conf.discovery_searches, conf.discovery_runs_per_day), (20, 5, 5))
+		self.assertIn(research.RESEARCH, research.COST_DOCTYPES)
+		self.assertIn(research.DISCOVERY, research.COST_DOCTYPES)
+		settings = frappe.get_single(research.SETTINGS)
+		for field, bad in (("businesses_per_run", 60), ("businesses_per_run", 2), ("discovery_searches", 0), ("discovery_runs_per_day", 0)):
+			doc = frappe.get_single(research.SETTINGS)
+			doc.set(field, bad)
+			with self.assertRaises(frappe.ValidationError, msg=field):
+				doc.save(ignore_permissions=True)
+		self.assertEqual(frappe.get_single(research.SETTINGS).businesses_per_run, settings.businesses_per_run)
+
 	def test_permissions_and_switches(self):
 		row = lead(lead_name="Res Perm", company_name="Res Perm Co")
 		for key in ("sales", "auditor", "reviewer"):

@@ -10,8 +10,13 @@ acquisition. It's built for ERPNext v15 and works for any industry.
   stale and test records), campaigns that pin published configuration,
   prospects kept inside their campaign's team, and a short daily follow-up
   list for each salesperson with the reason for each item.
+- **Phase 3, AI Lead Research:** Claude looks up a Lead's company on the web and
+  proposes changes; a manager applies them.
+- **Phase 4, Lead Discovery:** Claude finds new businesses that match a
+  published industry; a manager approves them into Leads.
 
-There are still no agents, model calls or outreach. Later phases add them.
+AI only proposes; a person decides and ERPNext does the writing. There is no
+outreach yet; a later phase adds it.
 
 ## Principles
 
@@ -93,9 +98,10 @@ bench --site <site> execute mxt_ai_sales.seed.load_pack --kwargs '{"name": "heal
 
 | Pack | What it contains |
 | --- | --- |
-| `baseline` | Global outreach and follow-up policies, two lead sources and three **sample** products. Loaded automatically by the two packs below. |
+| `baseline` | Global outreach and follow-up policies, two lead sources and three **sample** products. Loaded automatically by the packs below. |
 | `tiles_sanitaryware` | First target segment: dealers, distributors and project suppliers. |
 | `healthcare_b2b` | Selling operations software to clinics, labs, pharmacies and distributors as businesses. No patient-data attributes; the agent guidance and policy disclosures forbid patient data. |
+| `retail_stores` | Owner-run stores with one or several outlets, the businesses StoreNXT sells to: industry, three categories, pain points, scoring model, outreach policy and a **sample** StoreNXT product. Check it against what StoreNXT offers before publishing. Used as the first target for Lead Discovery ([plan](docs/lead-discovery-plan.md)). |
 
 How packs behave:
 
@@ -243,9 +249,10 @@ Each person sees only their own items.
 ### Scheduler
 
 Two daily jobs: `mxt_ai_sales.hygiene.scheduled_audit` and
-`mxt_ai_sales.followups.scheduled_generate`, and an hourly
-`mxt_ai_sales.research.scheduled_resume` that restarts the AI research queue
-after a restart. AI research runs on the `long` queue, so a worker for it must
+`mxt_ai_sales.followups.scheduled_generate`, and two hourly
+jobs, `mxt_ai_sales.research.scheduled_resume` and
+`mxt_ai_sales.discovery.scheduled_resume`, that restart the AI research and
+Lead Discovery queues after a restart. Both run on the `long` queue, so a worker for it must
 be running. They need the bench scheduler
 enabled on the site (`bench --site <site> enable-scheduler`).
 
@@ -369,6 +376,87 @@ Phase 2 records:
 | AIS Sales User | Read the ones they are on | Their campaigns' only | No access | Their own |
 | AIS Auditor | Read all | Read all | Read | Read all |
 
+## Lead Discovery (Phase 4)
+
+AI research improves Leads you already have. Lead Discovery finds businesses
+you don't have yet: Claude searches the web for businesses that match a
+published industry, and a manager decides which ones become Leads. Nothing is
+created automatically. The plan and build order are in
+[docs/lead-discovery-plan.md](docs/lead-discovery-plan.md).
+
+1. A manager opens **Lead Discovery** (AI Sales workspace, or the dashboard
+   card *New businesses to review*) and chooses **New search**:
+   - an industry, and optionally one of its categories (published ones only);
+   - a country, a state and/or cities, and optional keywords;
+   - how many businesses to look for.
+
+   The form shows the estimated cost, the budget left and the searches left today.
+2. A background job runs the search:
+   - **Search** (the research model, Haiku by default) uses web search and
+     lists businesses through a strict tool: name, place, website, general
+     phone and email, what they do, source page and evidence. The tool has no
+     field for people's names.
+   - **Checks in code:** a business is kept only if its source page was really
+     returned by a search. Personal email addresses, directory or social pages
+     given as a website, and invalid phone numbers are left out with a note.
+     Repeats within the search are dropped.
+   - **Already known:** each business is matched on the site against Leads,
+     Customers and earlier finds, by the same website, the same phone number,
+     or the same or a similar name in the same city. Matches are saved as
+     *Duplicate*, with the record they match and why.
+   - **Judge** (the judge model, Opus by default), once for all new businesses:
+     is it an operating business, and how well does it fit? If nothing is
+     new, there is no judge call.
+3. The manager reviews the results on the page. Recommended businesses (real,
+   Strong or Possible fit) are ticked. **Create Leads from ticked** makes one
+   Lead each, with:
+   - the business name as the organization, plus city, state, country,
+     website, phone and email;
+   - Lead Source **AI Discovery**, and the approving manager as owner;
+   - a comment with the search, the source page, the evidence and the
+     judge's reason.
+
+   Each business is checked once more against Leads and Customers first.
+   **Reject ticked** keeps the business on record, so later searches don't
+   offer it again.
+
+Each search also tells the AI which names earlier searches for the same
+industry already found, so repeated searches look further.
+
+### What is sent to Anthropic
+
+Only the published industry's description, its categories and pain points,
+the places and the keywords. Leads and Customers never leave the site:
+matching happens after the answer comes back.
+
+### Settings and cost
+
+In **AIS AI Settings**, under *Finding new businesses*:
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| Businesses per search (max) | 20 | 5 to 50 |
+| Web searches per discovery search (max) | 5 | US$0.01 each |
+| Discovery searches per day (max) | 5 | |
+
+The research and judge models are the same ones AI research uses.
+A search for 20 businesses costs about US$0.10 to 0.20 with the default
+models. It spends from the same monthly cap as AI research. A search
+starts only if the budget left covers 1.5 times its estimate; queued searches
+go **On Hold** when the cap is reached. Hourly, queued searches are picked up
+again after a restart.
+
+Only AIS Administrators and Campaign Managers can start searches, create Leads
+or reject businesses; creating Leads also needs ERPNext permission to create
+Leads. Auditors can read everything. Salespeople don't see discovery.
+
+### Before the first search
+
+1. Load the `retail_stores` starter pack (or your own), check it against what
+   you sell, and publish the industry and its categories. Only published
+   industries can be searched.
+2. Turn on AI in AIS AI Settings (the same switch as AI research).
+
 ## Rules and policies
 
 - **Scoring rule operators:** `eq ne gt gte lt lte in not_in contains
@@ -393,7 +481,7 @@ Both engines are plain Python in `mxt_ai_sales/engine/` and don't import
 The pure engine tests and the code scan need no site:
 
 ```bash
-python3 -m unittest mxt_ai_sales.tests.test_rules mxt_ai_sales.tests.test_policy_merge mxt_ai_sales.tests.test_snapshot mxt_ai_sales.tests.test_no_industry_literals mxt_ai_sales.tests.test_engine_phase2 mxt_ai_sales.tests.test_research_engine
+python3 -m unittest mxt_ai_sales.tests.test_rules mxt_ai_sales.tests.test_policy_merge mxt_ai_sales.tests.test_snapshot mxt_ai_sales.tests.test_no_industry_literals mxt_ai_sales.tests.test_engine_phase2 mxt_ai_sales.tests.test_research_engine mxt_ai_sales.tests.test_discovery_engine
 ```
 
 The full suite needs a test site with `allow_tests`. Never point it at
@@ -421,6 +509,8 @@ bench --site <test-site> run-tests --app mxt_ai_sales
 | Campaign pins, locked fields, policy check, prospect isolation and scoring | `test_campaigns` |
 | Follow-up reasons, cap, idempotency, snooze, dismiss, own items only | `test_followups` |
 | AI proposals need a seen source; personal emails refused; cost | `test_research_engine` |
+| Discovered businesses need a seen source; no people; dedupe against Leads and Customers; judge decisions | `test_discovery_engine` |
+| Lead Discovery with Claude faked: only published industries, places required, daily limit and budget hold-back; sources checked, duplicates of Leads, Customers and earlier finds marked, one judge call for new businesses only, no Lead data or keys sent, key failover, refusal, cap hold; Leads created only by a manager, owned by them, with Lead Source AI Discovery and a sources comment; taken emails and unknown countries left out; rechecked for duplicates; reject | `test_discovery` |
 | AI research with Claude faked: judge decisions, one retry only, apply, key failover, no keys in errors or prompts, cap, limits, roles | `test_research` |
 
 The site tests create a Company, Lead Source, Sales Stage and Warehouse Type
@@ -441,6 +531,7 @@ Uninstalling removes:
 - the daily report and scheduled jobs
 - the workspace
 - any workflow states and actions the app created, if nothing else uses them
+- the **AI Discovery** Lead Source, if the app created it and no Lead uses it
 
 ## Layout
 
@@ -450,7 +541,9 @@ mxt_ai_sales/
   hygiene.py         Lead audit, apply, merge
   campaigns.py       membership and pinned configuration
   followups.py       daily follow-up lists
-  engine/            rules, policy_merge, snapshot, duplicates, lead_checks, followup (pure Python)
+  research.py        AI Lead Research (Claude calls, budget, apply)
+  discovery.py       Lead Discovery (searches, matching, create Leads, page data)
+  engine/            rules, policy_merge, snapshot, duplicates, lead_checks, followup, research, discovery (pure Python)
   ai_sales/          config_document.py (shared controller), doctype/, report/, workspace/
   seed/              loader and packs/*.json
   tests/
@@ -471,6 +564,9 @@ mxt_ai_sales/
 - **Duplicate Leads are merged, not linked.** Confirmed duplicates use ERPNext's
   standard merge.
 - **Next action lives on the prospect and in a ToDo.** No custom field on Lead.
+- **Discovered Leads belong to the approving manager.** They reassign them as usual.
+- **AI records keep their Lead.** A Lead linked from AI research or a
+  discovered business can't be deleted until those records are deleted first.
 - **Owner suggestion order:** creator, then last editor, then the policy's
   default owner. Administrator and other accounts listed as not people never
   count as owners.

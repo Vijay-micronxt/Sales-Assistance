@@ -1,0 +1,317 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:AIS-DSC-{#####}",
+ "creation": "2026-12-09 11:00:00.000000",
+ "description": "One AI search for new businesses that match a published industry.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "industry",
+  "business_category",
+  "industry_version",
+  "keywords",
+  "column_break_1",
+  "status",
+  "country",
+  "state",
+  "cities",
+  "max_results",
+  "requested_by",
+  "section_results",
+  "found_count",
+  "new_count",
+  "duplicate_count",
+  "leads_created",
+  "column_break_2",
+  "notes",
+  "judge_notes",
+  "dropped",
+  "section_usage",
+  "model",
+  "judge_model",
+  "prompt_version",
+  "started_on",
+  "finished_on",
+  "error",
+  "column_break_3",
+  "input_tokens",
+  "output_tokens",
+  "web_searches",
+  "cost_usd",
+  "search_cost_usd",
+  "judge_cost_usd"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Title",
+   "read_only": 1
+  },
+  {
+   "fieldname": "industry",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Industry",
+   "options": "AIS Industry Profile",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "business_category",
+   "fieldtype": "Link",
+   "label": "Business category",
+   "options": "AIS Business Category",
+   "read_only": 1
+  },
+  {
+   "description": "The published version of the industry the search used.",
+   "fieldname": "industry_version",
+   "fieldtype": "Data",
+   "label": "Industry version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "keywords",
+   "fieldtype": "Data",
+   "label": "Keywords",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Queued",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Queued\nSearching\nReady for Review\nNo Results\nDone\nOn Hold\nFailed",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Link",
+   "label": "Country",
+   "options": "Country",
+   "read_only": 1
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Data",
+   "label": "State",
+   "read_only": 1
+  },
+  {
+   "description": "One per line, or separated by commas.",
+   "fieldname": "cities",
+   "fieldtype": "Small Text",
+   "label": "Cities",
+   "read_only": 1
+  },
+  {
+   "fieldname": "max_results",
+   "fieldtype": "Int",
+   "label": "Businesses asked for",
+   "read_only": 1
+  },
+  {
+   "fieldname": "requested_by",
+   "fieldtype": "Link",
+   "label": "Requested By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_results",
+   "fieldtype": "Section Break",
+   "label": "Results"
+  },
+  {
+   "fieldname": "found_count",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Found",
+   "read_only": 1
+  },
+  {
+   "fieldname": "new_count",
+   "fieldtype": "Int",
+   "label": "New to us",
+   "read_only": 1
+  },
+  {
+   "fieldname": "duplicate_count",
+   "fieldtype": "Int",
+   "label": "Already known",
+   "read_only": 1
+  },
+  {
+   "fieldname": "leads_created",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Leads created",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "AI notes",
+   "read_only": 1
+  },
+  {
+   "fieldname": "judge_notes",
+   "fieldtype": "Small Text",
+   "label": "Judge's notes",
+   "read_only": 1
+  },
+  {
+   "description": "Businesses the AI gave that were refused, and why.",
+   "fieldname": "dropped",
+   "fieldtype": "Small Text",
+   "label": "Not kept",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_usage",
+   "fieldtype": "Section Break",
+   "label": "Run details"
+  },
+  {
+   "fieldname": "model",
+   "fieldtype": "Data",
+   "label": "Search model",
+   "read_only": 1
+  },
+  {
+   "fieldname": "judge_model",
+   "fieldtype": "Data",
+   "label": "Judge model",
+   "read_only": 1
+  },
+  {
+   "fieldname": "prompt_version",
+   "fieldtype": "Data",
+   "label": "Prompt Version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "started_on",
+   "fieldtype": "Datetime",
+   "label": "Started On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "finished_on",
+   "fieldtype": "Datetime",
+   "label": "Finished On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "error",
+   "fieldtype": "Small Text",
+   "label": "Error",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "input_tokens",
+   "fieldtype": "Int",
+   "label": "Input Tokens",
+   "read_only": 1
+  },
+  {
+   "fieldname": "output_tokens",
+   "fieldtype": "Int",
+   "label": "Output Tokens",
+   "read_only": 1
+  },
+  {
+   "fieldname": "web_searches",
+   "fieldtype": "Int",
+   "label": "Web Searches",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cost_usd",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Cost (US$)",
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "fieldname": "search_cost_usd",
+   "fieldtype": "Float",
+   "label": "Search cost (US$)",
+   "precision": "4",
+   "read_only": 1
+  },
+  {
+   "fieldname": "judge_cost_usd",
+   "fieldtype": "Float",
+   "label": "Judge cost (US$)",
+   "precision": "4",
+   "read_only": 1
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-09 11:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AI Sales",
+ "name": "AIS Discovery Search",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "delete": 1,
+   "export": 1,
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "role": "AIS Administrator"
+  },
+  {
+   "export": 1,
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "role": "AIS Campaign Manager"
+  },
+  {
+   "export": 1,
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "role": "AIS Auditor"
+  },
+  {
+   "permlevel": 0,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  }
+ ],
+ "show_title_field_in_link": 0,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}

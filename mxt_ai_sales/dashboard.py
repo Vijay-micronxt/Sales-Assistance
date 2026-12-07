@@ -91,6 +91,7 @@ def _team_actions() -> list[dict]:
 			["List", "AIS Duplicate Group", {"status": "Open"}],
 		),
 		_ai_action(),
+		_discovery_action(),
 		_action(
 			"planned",
 			_("Campaigns not started"),
@@ -111,6 +112,19 @@ def _ai_action() -> dict:
 		frappe.db.count(RESEARCH, {"status": "Ready for Review"}),
 		_("US${0} of US${1} AI budget used this month").format(f"{spent_this_month():.2f}", f"{cap_usd():g}"),
 		["List", RESEARCH, {"status": "Ready for Review"}],
+		"blue",
+	)
+
+
+def _discovery_action() -> dict:
+	from mxt_ai_sales.discovery import BUSINESS
+
+	return _action(
+		"ai_discovery",
+		_("New businesses to review"),
+		frappe.db.count(BUSINESS, {"status": "New"}),
+		_("Found by Lead Discovery; create Leads or reject them"),
+		["ais-lead-discovery", {}],
 		"blue",
 	)
 

@@ -30,7 +30,7 @@ doctype_js = {"Lead": "public/js/lead_form.js"}
 doctype_list_js = {"Lead": "public/js/lead_list.js"}
 
 scheduler_events = {
-	"hourly": ["mxt_ai_sales.research.scheduled_resume"],
+	"hourly": ["mxt_ai_sales.research.scheduled_resume", "mxt_ai_sales.discovery.scheduled_resume"],
 	"daily": [
 		"mxt_ai_sales.hygiene.scheduled_audit",
 		"mxt_ai_sales.followups.scheduled_generate",

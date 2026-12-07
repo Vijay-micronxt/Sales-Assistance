@@ -3,7 +3,8 @@
  "title": "Tile and Sanitaryware Dealers",
  "description": "First target segment: tile and sanitaryware dealers, distributors and project suppliers.",
  "requires": [
-  "baseline"
+  "baseline",
+  "micronxt_offerings"
  ],
  "records": [
   {
@@ -481,11 +482,11 @@
     "pitch_angle": "Know what is in every godown before you quote.",
     "products": [
      {
-      "product": "Sample: ERPNext Implementation",
+      "product": "MicroNXT ERPNext Implementation",
       "role": "Primary"
      },
      {
-      "product": "Sample: Business Analytics Dashboard",
+      "product": "StoreNXT Mobile Sales and Partner App",
       "role": "Supporting"
      }
     ]
@@ -506,7 +507,7 @@
     "pitch_angle": "Sell by batch and shade so the floor matches the sample.",
     "products": [
      {
-      "product": "Sample: ERPNext Implementation",
+      "product": "MicroNXT ERPNext Implementation",
       "role": "Primary"
      }
     ]
@@ -527,11 +528,11 @@
     "pitch_angle": "Send a project quotation the same day, from site.",
     "products": [
      {
-      "product": "Sample: Field Sales App",
+      "product": "StoreNXT Mobile Sales and Partner App",
       "role": "Primary"
      },
      {
-      "product": "Sample: ERPNext Implementation",
+      "product": "MicroNXT ERPNext Implementation",
       "role": "Supporting"
      }
     ]
@@ -552,11 +553,15 @@
     "pitch_angle": "See every overdue sub-dealer each morning.",
     "products": [
      {
-      "product": "Sample: Business Analytics Dashboard",
+      "product": "MicroNXT Owner Dashboards and Reports",
       "role": "Primary"
      },
      {
-      "product": "Sample: ERPNext Implementation",
+      "product": "MicroNXT ERPNext Implementation",
+      "role": "Supporting"
+     },
+     {
+      "product": "StoreNXT Mobile Sales and Partner App",
       "role": "Supporting"
      }
     ]

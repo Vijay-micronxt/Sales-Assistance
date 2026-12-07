@@ -11,7 +11,7 @@ import re
 from dataclasses import dataclass, field
 from urllib.parse import urlsplit
 
-PROMPT_VERSION = "lead-research-v1"
+PROMPT_VERSION = "lead-research-v2"
 
 MODELS = {
 	# The names are the options of AIS AI Settings' model field; keep them in step.

@@ -211,6 +211,7 @@ class TestResearch(FrappeTestCase):
 			self.assertEqual(judge_call["model"], "claude-opus-5-5")
 			self.assertEqual([t["name"] for t in judge_call["tools"]], [research.JUDGE_TOOL_NAME])
 			self.assertNotIn("9999922222", judge_call["messages"][0]["content"])
+			self.assertIn("other_businesses_with_similar_names", judge_call["messages"][0]["content"])
 
 		kept = frappe.get_doc(research.RESEARCH, names[0])
 		self.assertEqual(kept.same_company, "Yes")
@@ -380,6 +381,8 @@ class TestResearch(FrappeTestCase):
 		self.assertEqual(doc.status, "Ready for Review")
 		# The prompt carries the company, not the Lead's phone, email or the keys.
 		sent = calls[0][1]["messages"][0]["content"] + calls[0][1]["system"]
+		# Namesakes are told apart by the Lead's other details, such as the contact person.
+		self.assertIn("contact person", calls[0][1]["system"])
 		self.assertIn("Res Example Co", sent)
 		for secret in ("9999911111", PRIVATE, KEY1, KEY2):
 			self.assertNotIn(secret, sent)

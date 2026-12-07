@@ -10,7 +10,7 @@ from mxt_ai_sales import discovery, research
 from mxt_ai_sales.engine import discovery as engine
 from mxt_ai_sales.tests.phase2_fixtures import setup_users
 from mxt_ai_sales.tests.test_research import APIError, Obj, lead, response, set_models
-from mxt_ai_sales.tests.utils import as_user, make, publish
+from mxt_ai_sales.tests.utils import as_user, make, publish, user
 
 SEARCH = discovery.SEARCH
 BUSINESS = discovery.BUSINESS
@@ -310,3 +310,74 @@ class TestDiscovery(FrappeTestCase):
 		frappe.local.conf["ai_sales_monthly_cap_usd"] = research.spent_this_month() + 0.01
 		self.run_with(fake_claude([]))
 		self.assertEqual(frappe.db.get_value(SEARCH, name, "status"), "On Hold")
+
+
+class TestDiscoveryDecisions(FrappeTestCase):
+	@classmethod
+	def setUpClass(cls):
+		super().setUpClass()
+		setup_users()
+		published_target()
+
+	def business(self, search, name, **kw):
+		data = {"doctype": BUSINESS, "search": search.name, "business_name": name, "city": "Bhubaneswar", "state": "Odisha",
+			"country": "India", "source_url": "https://example.in/list", "evidence": "Listed.", "description": "A shop."}
+		data.update(kw)
+		return frappe.get_doc(data).insert(ignore_permissions=True)
+
+	def test_create_leads(self):
+		search = make_search(status="Ready for Review")
+		taken = lead(lead_name="Disc Email Owner", company_name="Disc Email Co", email_id="info@disc-taken.in")
+		a = self.business(search, "Disc Lakshmi Stores", website="https://disc-lakshmi.in", phone="+91 674 255 0101", email="info@disc-lakshmi.in")
+		b = self.business(search, "Disc Second Shop", email=taken.email_id, country="Nowhereland")
+		c = self.business(search, "Disc Third Shop")
+		gone = self.business(search, "Disc Later Known", website="https://disc-later.in")
+		lead(lead_name="Disc Later Owner", company_name="Disc Later Known Pvt Ltd", website="https://disc-later.in")
+
+		for key in ("sales", "auditor", "reviewer"):
+			with as_user(key), self.assertRaises(frappe.PermissionError):
+				discovery.create_leads([a.name])
+		with as_user("manager"):
+			result = discovery.create_leads(json.dumps([a.name, b.name, gone.name]))
+		self.assertEqual([r["business"] for r in result["created"]], [a.name, b.name])
+
+		new = frappe.get_doc("Lead", result["created"][0]["lead"])
+		self.assertEqual(new.company_name, "Disc Lakshmi Stores")
+		self.assertEqual(new.lead_owner, user("manager"))  # the approving manager owns it
+		self.assertEqual((new.source, new.city, new.state, new.country), (discovery.LEAD_SOURCE, "Bhubaneswar", "Odisha", "India"))
+		self.assertEqual((new.website, new.email_id), ("https://disc-lakshmi.in", "info@disc-lakshmi.in"))
+		comment = frappe.get_all("Comment", filters={"reference_doctype": "Lead", "reference_name": new.name, "comment_type": "Comment"}, pluck="content")
+		self.assertTrue(any("example.in/list" in c and search.name in c for c in comment), comment)
+
+		second = frappe.get_doc("Lead", result["created"][1]["lead"])
+		self.assertFalse(second.email_id)
+		self.assertFalse(second.country)
+		self.assertTrue(any("already on another Lead" in s for s in result["skipped"]))
+		self.assertTrue(any("Country list" in s for s in result["skipped"]))
+		self.assertTrue(any("already known as" in s for s in result["skipped"]))
+
+		self.assertEqual(frappe.db.get_value(BUSINESS, a.name, ["status", "lead"]), ("Lead Created", new.name))
+		self.assertEqual(frappe.db.get_value(BUSINESS, gone.name, ["status", "duplicate_doctype"]), ("Duplicate", "Lead"))
+		self.assertTrue(frappe.db.exists("Lead Source", discovery.LEAD_SOURCE))
+
+		# Once decided, a business cannot be turned into a Lead again.
+		with as_user("manager"):
+			again = discovery.create_leads([a.name])
+		self.assertEqual(again["created"], [])
+		self.assertEqual(frappe.db.get_value(SEARCH, search.name, ["leads_created", "status"]), (2, "Ready for Review"))
+
+		with as_user("manager"):
+			result = discovery.reject_businesses([c.name, a.name])
+		self.assertEqual(result["rejected"], [c.name])
+		self.assertEqual(len(result["skipped"]), 1)
+		self.assertEqual(frappe.db.get_value(BUSINESS, c.name, "status"), "Rejected")
+		# Nothing left to decide: the search is done.
+		self.assertEqual(frappe.db.get_value(SEARCH, search.name, "status"), "Done")
+
+	def test_reject_needs_a_manager(self):
+		search = make_search(status="Ready for Review")
+		row = self.business(search, "Disc Reject Shop")
+		with as_user("sales"), self.assertRaises(frappe.PermissionError):
+			discovery.reject_businesses([row.name])
+		with as_user("manager"), self.assertRaises(frappe.ValidationError):
+			discovery.reject_businesses([])

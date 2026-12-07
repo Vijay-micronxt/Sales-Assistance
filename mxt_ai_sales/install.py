@@ -159,6 +159,8 @@ def before_uninstall():
 	for doctype, name in _created_masters():
 		if doctype == "Workflow Action Master":
 			in_use = frappe.db.exists("Workflow Transition", {"action": name})
+		elif doctype == "Lead Source":
+			in_use = frappe.db.exists("Lead", {"source": name})
 		else:
 			in_use = frappe.db.exists("Workflow Document State", {"state": name}) or frappe.db.exists(
 				"Workflow Transition", {"next_state": name}

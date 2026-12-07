@@ -270,8 +270,8 @@ def _fields(doctype: str, wanted: tuple[str, ...]) -> list[str]:
 	return ["name"] + [f for f in wanted if meta.has_field(f)]
 
 
-def known_index() -> KnownIndex:
-	"""Every Lead, Customer and earlier discovered business, for matching on the site."""
+def known_index(include_discovered: bool = True) -> KnownIndex:
+	"""Every Lead, Customer and (optionally) earlier discovered business, for matching on the site."""
 	index = KnownIndex()
 	for row in frappe.get_all("Lead", fields=_fields("Lead", ("company_name", "city", "website", "phone", "mobile_no", "whatsapp_no"))):
 		if row.get("company_name") or row.get("website"):
@@ -281,6 +281,8 @@ def known_index() -> KnownIndex:
 			)
 	for row in frappe.get_all("Customer", fields=_fields("Customer", ("customer_name", "website", "mobile_no"))):
 		index.add("Customer", row.name, row.get("customer_name"), None, websites=[row.get("website")], phones=[row.get("mobile_no")])
+	if not include_discovered:
+		return index
 	for row in frappe.get_all(BUSINESS, filters={"status": ["!=", "Duplicate"]}, fields=["name", "business_name", "city", "website", "phone"]):
 		index.add(BUSINESS, row.name, row.business_name, row.city, websites=[row.website], phones=[row.phone])
 	return index
@@ -427,3 +429,152 @@ def _failed(doc, spend: dict, error: str):
 	doc.finished_on = now_datetime()
 	doc.save(ignore_permissions=True)
 	return doc
+
+
+# ------------------------------------------------------------- decisions
+LEAD_SOURCE = "AI Discovery"
+
+
+def ensure_lead_source() -> str:
+	"""The Lead Source for Leads made from discovery. Created once, removed on uninstall if unused."""
+	if not frappe.db.exists("Lead Source", LEAD_SOURCE):
+		from mxt_ai_sales.install import _remember_master
+
+		frappe.get_doc(
+			{"doctype": "Lead Source", "source_name": LEAD_SOURCE, "details": "Businesses found by MXT AI Sales Lead Discovery and approved by a manager."}
+		).insert(ignore_permissions=True)
+		_remember_master("Lead Source", LEAD_SOURCE)
+	return LEAD_SOURCE
+
+
+def _open_businesses(names) -> list:
+	names = _as_names(names)
+	if not names:
+		frappe.throw(_("Select one or more businesses first."))
+	rows = []
+	for name in names:
+		doc = frappe.get_doc(BUSINESS, name)
+		doc.check_permission("read")
+		rows.append(doc)
+	return rows
+
+
+def _as_names(value) -> list[str]:
+	if isinstance(value, str):
+		value = json.loads(value) if value.strip().startswith("[") else [value]
+	return list(dict.fromkeys(v for v in value or [] if v))
+
+
+def _lead_data(business, skipped: list[str]) -> dict:
+	"""Lead fields from a discovered business. Values the Lead would refuse are left out."""
+	data = {
+		"doctype": "Lead",
+		"company_name": business.business_name,
+		"lead_owner": frappe.session.user,
+		"source": ensure_lead_source(),
+		"status": "Lead",
+		"city": business.city,
+		"state": business.state,
+		"website": business.website,
+		"phone": business.phone,
+	}
+	if business.country:
+		if frappe.db.exists("Country", business.country):
+			data["country"] = business.country
+		else:
+			skipped.append(_("{0}: country {1} is not in the Country list; left out.").format(business.business_name, business.country))
+	if business.email:
+		if frappe.db.exists("Lead", {"email_id": business.email}):
+			skipped.append(_("{0}: email {1} is already on another Lead; left out.").format(business.business_name, business.email))
+		else:
+			data["email_id"] = business.email
+	return {k: v for k, v in data.items() if v}
+
+
+def _sources_comment(business, search_name: str) -> str:
+	esc = frappe.utils.escape_html
+	parts = [_("Found by AI Lead Discovery ({0}) and approved by {1}.").format(esc(search_name), esc(frappe.session.user))]
+	if business.description:
+		parts.append(esc(business.description))
+	if business.source_url:
+		url = esc(business.source_url)
+		link = f'<a href="{url}" target="_blank" rel="noopener">{url}</a>' if business.source_url.startswith(("http://", "https://")) else url
+		parts.append(_("Source: {0}").format(link))
+	if business.evidence:
+		parts.append(_("Evidence: {0}").format(esc(business.evidence)))
+	if business.judge_reason:
+		parts.append(_("Judge: {0}").format(esc(business.judge_reason)))
+	return "<br>".join(parts)
+
+
+@frappe.whitelist(methods=["POST"])
+def create_leads(names) -> dict:
+	"""Create a Lead from each approved business, owned by the manager who approves it."""
+	require_manager()
+	if not frappe.has_permission("Lead", "create"):
+		frappe.throw(_("You need permission to create Leads."), frappe.PermissionError)
+	businesses = _open_businesses(names)
+	index = known_index(include_discovered=False)
+	created, skipped = [], []
+	searches = set()
+	for business in businesses:
+		if business.status != "New":
+			skipped.append(_("{0}: already {1}.").format(business.business_name, _(business.status)))
+			continue
+		# Someone may have added it since the search ran.
+		match = index.match(_engine_business(business))
+		if match:
+			known, reason = match
+			business.db_set({"status": "Duplicate", "duplicate_doctype": known.doctype, "duplicate_of": known.name, "duplicate_reason": f"{reason}: {known.label}"[:140]})
+			skipped.append(_("{0}: already known as {1} {2} ({3}).").format(business.business_name, _(known.doctype), known.name, reason))
+			searches.add(business.search)
+			continue
+		frappe.db.savepoint("ais_discovery_lead")
+		try:
+			lead = frappe.get_doc(_lead_data(business, skipped)).insert()
+			lead.add_comment("Comment", _sources_comment(business, business.search))
+		except Exception as e:
+			frappe.db.rollback(save_point="ais_discovery_lead")
+			skipped.append(_("{0}: the Lead could not be created ({1}).").format(business.business_name, frappe.utils.strip_html(str(e))[:200]))
+			continue
+		business.db_set({"status": "Lead Created", "lead": lead.name, "reviewed_by": frappe.session.user, "reviewed_on": now_datetime()})
+		index.add("Lead", lead.name, business.business_name, business.city, websites=[business.website], phones=[business.phone])
+		created.append({"business": business.name, "lead": lead.name, "title": business.business_name})
+		searches.add(business.search)
+	for search in searches:
+		_update_search(search)
+	return {"created": created, "skipped": skipped}
+
+
+@frappe.whitelist(methods=["POST"])
+def reject_businesses(names) -> dict:
+	"""Mark businesses as not wanted. They stay known, so later searches do not offer them again."""
+	require_manager()
+	rejected, skipped = [], []
+	searches = set()
+	for business in _open_businesses(names):
+		if business.status != "New":
+			skipped.append(_("{0}: already {1}.").format(business.business_name, _(business.status)))
+			continue
+		business.db_set({"status": "Rejected", "reviewed_by": frappe.session.user, "reviewed_on": now_datetime()})
+		rejected.append(business.name)
+		searches.add(business.search)
+	for search in searches:
+		_update_search(search)
+	return {"rejected": rejected, "skipped": skipped}
+
+
+def _engine_business(doc):
+	from mxt_ai_sales.engine.discovery import Business
+
+	return Business(business_name=doc.business_name, city=doc.city or "", website=doc.website or "", phone=doc.phone or "")
+
+
+def _update_search(name: str):
+	"""Counts on the search, and Done once nothing is left to decide."""
+	created = frappe.db.count(BUSINESS, {"search": name, "status": "Lead Created"})
+	values = {"leads_created": created}
+	status = frappe.db.get_value(SEARCH, name, "status")
+	if status == "Ready for Review" and not frappe.db.exists(BUSINESS, {"search": name, "status": "New"}):
+		values["status"] = "Done"
+	frappe.db.set_value(SEARCH, name, values)

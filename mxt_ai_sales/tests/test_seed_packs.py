@@ -5,7 +5,7 @@ from frappe.tests.utils import FrappeTestCase
 
 from mxt_ai_sales.ai_sales.doctype.ais_communication_policy.ais_communication_policy import get_effective_policy
 from mxt_ai_sales.seed import available_packs, get_packs, load_pack, load_starter_pack, read_pack
-from mxt_ai_sales.tests.utils import as_user, ensure_users, publish
+from mxt_ai_sales.tests.utils import as_user, ensure_users, publish, publish_pack
 
 # Industry packs built on MicroNXT's real offerings.
 PRODUCTION_PACKS = (
@@ -110,30 +110,12 @@ class TestSeedPacks(FrappeTestCase):
 
 	def assert_publishes_in_order(self, pack_name):
 		# The order the README gives: pain points, policy, industry, categories, then the rest.
-		load_pack(pack_name)
-		pack = read_pack(pack_name)
-		frappe.db.savepoint("apparel_publish")
+		frappe.db.savepoint("pack_publish")
 		try:
-			baseline = frappe.get_doc("AIS Communication Policy", "Baseline Outreach Policy")
-			if baseline.ais_status == "Draft":
-				publish(baseline)  # already published on a live site
-			order = ["AIS Pain Point", "AIS Communication Policy", "AIS Industry Profile", "AIS Business Category",
-				"AIS Scoring Model", "AIS Product", "AIS Solution Mapping"]
-			offerings = [r for r in read_pack("micronxt_offerings")["records"]]
-			for doctype in order:
-				records = [r for r in pack["records"] + offerings if r["doctype"] == doctype]
-				for record in records:
-					filters = {f: record["data"].get(f) for f in record["match"] if record["data"].get(f)}
-					if doctype == "AIS Solution Mapping":
-						filters = {"industry": record["data"]["industry"], "pain_point": record["data"]["pain_point"],
-							"business_category": record["data"]["business_category"] or ["is", "not set"]}
-					name = frappe.db.get_value(doctype, filters, "name")
-					doc = frappe.get_doc(doctype, name)
-					if doc.ais_status == "Draft":
-						publish(doc)
-					self.assertEqual(frappe.db.get_value(doctype, name, "ais_status"), "Published", name)
+			for doctype, name in publish_pack(pack_name):
+				self.assertEqual(frappe.db.get_value(doctype, name, "ais_status"), "Published", name)
 		finally:
-			frappe.db.rollback(save_point="apparel_publish")
+			frappe.db.rollback(save_point="pack_publish")
 
 	def test_packs_never_approve_claims(self):
 		for name in available_packs():

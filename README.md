@@ -128,6 +128,20 @@ workspace). It explains every part in plain language, who does what, and how to
 start, and shows which setup steps this site has done. Every AI Sales role can
 open it.
 
+Administrators, Campaign Managers, Reviewers and Auditors also see a
+**Configuration health** card on the Guide. It checks the live configuration
+and lists findings, each linked to its record:
+
+- **Error**: something a pilot would trip over. Examples: a mapping that
+  points to a retired or unpublished product, a category or scoring model that
+  uses an attribute its industry no longer has, or AI enabled with no keys.
+- **Warning**: worth fixing before a pilot. Examples: placeholder `Sample:`
+  products in mappings, an industry with no policy, no scoring model or no
+  mappings, a product with no approved claims, or no follow-up owner.
+- **Note**: unused or unmapped records.
+
+The check only reads. Run it again after publishing or retiring anything.
+
 Open **AI Sales** in Desk. The workflow for each record is:
 
 1. **Draft.** An AIS Campaign Manager or Administrator edits the record, then
@@ -526,6 +540,7 @@ bench --site <test-site> run-tests --app mxt_ai_sales
 | AI proposals need a seen source; personal emails refused; cost | `test_research_engine` |
 | Discovered businesses need a seen source; no people; dedupe against Leads and Customers; judge decisions | `test_discovery_engine` |
 | Lead Discovery with Claude faked: only published industries, places required, daily limit and budget hold-back; sources checked, duplicates of Leads, Customers and earlier finds marked, one judge call for new businesses only, no Lead data or keys sent, key failover, refusal, cap hold; Leads created only by a manager, owned by them, with Lead Source AI Discovery and a sources comment; taken emails and unknown countries left out; rechecked for duplicates; reject | `test_discovery` |
+| Configuration health: who can run it, a fresh pack is clean, retired products, placeholders, removed attributes, missing scoring models | `test_health` |
 | AI research with Claude faked: judge decisions, one retry only, apply, key failover, no keys in errors or prompts, cap, limits, roles | `test_research` |
 
 The site tests create a Company, Lead Source, Sales Stage and Warehouse Type
@@ -559,6 +574,7 @@ mxt_ai_sales/
   research.py        AI Lead Research (Claude calls, budget, apply)
   discovery.py       Lead Discovery (searches, matching, create Leads, page data)
   guide.py           data for the AI Sales Guide page
+  health.py          configuration health check (read only)
   engine/            rules, policy_merge, snapshot, duplicates, lead_checks, followup, research, discovery (pure Python)
   ai_sales/          config_document.py (shared controller), doctype/, report/, workspace/
   seed/              loader and packs/*.json

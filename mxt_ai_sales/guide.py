@@ -5,7 +5,8 @@ from __future__ import annotations
 import frappe
 from frappe import _
 
-from mxt_ai_sales.constants import PUBLISHED, ROLES, ROLE_SALES
+from mxt_ai_sales.ai_sales.config_document import has_any_role
+from mxt_ai_sales.constants import FULL_VIEW_ROLES, PUBLISHED, ROLES, ROLE_SALES
 
 
 def _require_ais_user():
@@ -51,6 +52,7 @@ def get_guide() -> dict:
 	return {
 		"roles": sorted(set(frappe.get_roles()) & set(ROLES)) or (["Administrator"] if frappe.session.user == "Administrator" else []),
 		"steps": [{"key": k, "label": label, "done": done, "route": route} for k, label, done, route in steps],
+		"can_check_health": has_any_role(FULL_VIEW_ROLES),
 		"counts": {
 			"industries": _published("AIS Industry Profile"),
 			"products": _published("AIS Product"),

@@ -204,6 +204,7 @@ class AISGuide {
 		const $main = $layout.find(".ais-guide-main");
 
 		this.progress($main, data);
+		if (data.can_check_health) this.health($main);
 		AIS_GUIDE.forEach((s) => {
 			$(`<div class="small" style="margin-bottom: 4px"><a>${frappe.utils.escape_html(s.title)}</a></div>`)
 				.on("click", () => document.getElementById(`ais-guide-${s.id}`).scrollIntoView({ behavior: "smooth" }))
@@ -229,6 +230,52 @@ class AISGuide {
 				.on("click", () => ais_guide_go(s.route))
 				.appendTo($card.find(".ais-steps"));
 		});
+	}
+
+	health($main) {
+		const $card = $(`<div id="ais-guide-health" class="frappe-card" style="padding: 16px 20px; margin-bottom: 16px">
+			<div style="display: flex; justify-content: space-between; align-items: baseline">
+				<b>${__("Configuration health")}</b>
+				<button class="btn btn-xs btn-default ais-recheck">${__("Check again")}</button>
+			</div>
+			<div class="text-muted small" style="margin-top: 4px">${__("Problems across published configuration that each record's own checks cannot see, such as a mapping that offers a retired product.")}</div>
+			<div class="ais-health-body" style="margin-top: 10px">${__("Checking...")}</div></div>`).appendTo($main);
+		const run = () => {
+			$card.find(".ais-health-body").text(__("Checking..."));
+			frappe.call({ method: "mxt_ai_sales.health.get_health", quiet: true })
+				.then(({ message }) => this.render_health($card.find(".ais-health-body"), message || {}))
+				.catch(() => $card.find(".ais-health-body").text(__("Could not run the check.")));
+		};
+		$card.find(".ais-recheck").on("click", run);
+		run();
+	}
+
+	render_health($body, data) {
+		const esc = frappe.utils.escape_html;
+		const counts = data.counts || {};
+		const findings = data.findings || [];
+		const colour = { Error: "red", Warning: "orange", Info: "gray" };
+		$body.empty();
+		$body.append(`<div style="margin-bottom: 8px">
+			<span class="indicator-pill red">${__("{0} errors", [counts.Error || 0])}</span>
+			<span class="indicator-pill orange" style="margin-left: 6px">${__("{0} warnings", [counts.Warning || 0])}</span>
+			<span class="indicator-pill gray" style="margin-left: 6px">${__("{0} notes", [counts.Info || 0])}</span></div>`);
+		if (!findings.length) {
+			$body.append(`<div class="text-muted">${__("No problems found in published configuration.")}</div>`);
+			return;
+		}
+		const LIMIT = 25;
+		findings.slice(0, LIMIT).forEach((r) => {
+			$(`<div style="padding: 3px 0; cursor: pointer">
+				<span class="indicator-pill ${colour[r.severity] || "gray"}" style="min-width: 70px">${esc(__(r.severity))}</span>
+				<span style="margin-left: 8px"><b>${esc(r.name || "")}</b> <span class="text-muted small">${esc(__(r.doctype || ""))}</span></span>
+				<div class="small" style="margin-left: 86px">${esc(r.message)}</div></div>`)
+				.on("click", () => r.route && ais_guide_go(r.route))
+				.appendTo($body);
+		});
+		if (findings.length > LIMIT) {
+			$body.append(`<div class="text-muted small" style="margin-top: 6px">${__("And {0} more. Fix the errors first, then check again.", [findings.length - LIMIT])}</div>`);
+		}
 	}
 
 	section(s) {

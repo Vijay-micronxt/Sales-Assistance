@@ -44,11 +44,11 @@ One row per industry on the site, with what we already have in AI Sales.
 | Building Materials & Showrooms | Tile, sanitaryware, bath-fitting showrooms, distributors and builder suppliers | **Pack published** (Tiles and Sanitaryware) |
 | Retail & Omnichannel | Fashion stores, supermarkets, lifestyle brands, chain stores, omnichannel retailers | **Apparel pack published**; supermarkets and lifestyle chains not yet covered |
 | Distribution & Wholesale | Distributors and wholesalers with dealer networks and field sales | **Pack written** (`distribution_wholesale`), not yet loaded |
-| Hospitality, Cafeteria & Campus Commerce | Food courts, corporate and campus cafeterias | To build |
+| Hospitality, Cafeteria & Campus Commerce | Food courts, corporate and campus cafeterias | **Pack written** (`hospitality_cafeteria`), not yet loaded |
 | Institutions, Tourism & Public Venues | Temples, tourism destinations, events, craft villages, public venues | **Pack written** (`public_venues`), not yet loaded |
-| Construction & Project Operations | Construction and project companies | To build |
+| Construction & Project Operations | Construction and project companies | **Pack written** (`construction_projects`), not yet loaded |
 | Parking & Mobility | Parking operators at malls, hospitals, apartments, campuses, tourism spots, event venues | **Pack written** (`parking_mobility`), not yet loaded |
-| Education, Schools & Campuses | Schools, colleges and campuses | To build |
+| Education, Schools & Campuses | Schools, colleges and campuses | **Pack written** (`education_campuses`), not yet loaded |
 
 ### Building Materials & Showrooms
 - **Problem the site names:** quotes, stock, dispatch, credit and finance spread across disconnected tools.
@@ -113,4 +113,4 @@ One row per industry on the site, with what we already have in AI Sales.
 1. ~~**Distribution & Wholesale.**~~ Written as `distribution_wholesale`.
 2. ~~**Institutions, Tourism & Public Venues.**~~ Written as `public_venues`.
 3. ~~**Parking & Mobility.**~~ Written as `parking_mobility`.
-4. Then Education, Hospitality and Construction.
+4. ~~Then Education, Hospitality and Construction.~~ Written as `education_campuses`, `hospitality_cafeteria` and `construction_projects`.

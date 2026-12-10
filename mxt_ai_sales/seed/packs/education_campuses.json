@@ -1,0 +1,907 @@
+{
+ "name": "education_campuses",
+ "title": "Education and Campuses (Campus Management)",
+ "description": "Private school groups, colleges and campuses, and coaching institutes, from micronxt.com and MicroNXT's campus projects. Holds no student or parent personal data. Review, then publish.",
+ "requires": [
+  "baseline",
+  "micronxt_offerings"
+ ],
+ "records": [
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Fees collected late and chased by hand",
+    "statement": "Fee dues are tracked in a register or spreadsheet and chased by phone calls and letters, so collections run weeks behind and the office spends days on reminders.",
+    "detection_signals": [
+     {
+      "signal": "Asks parents to pay fees at the school office or by bank transfer",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Fee office staff send reminders by phone",
+      "source_hint": "Conversation"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Parent messages scattered across groups and circulars",
+    "statement": "Circulars, fee reminders and event news go out through paper notes and many WhatsApp groups, so parents miss messages and the office cannot tell who was told.",
+    "detection_signals": [
+     {
+      "signal": "Notices published only as PDFs or on a notice board",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Class WhatsApp groups run by teachers",
+      "source_hint": "Conversation"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Admission enquiries not followed up",
+    "statement": "Admission enquiries arrive by phone, website forms and walk-ins, are noted on paper, and many are never called back before they join another institution.",
+    "detection_signals": [
+     {
+      "signal": "Admission enquiry form or phone number on the website",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Advertises admissions every season",
+      "source_hint": "Social Profile"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Fees, admissions and accounts in separate tools",
+    "statement": "Admissions, fee collection and accounts each live in a different tool or in Tally, so the same family is entered three times and nothing matches at year end.",
+    "detection_signals": [
+     {
+      "signal": "Job posts ask for Tally or fee clerks",
+      "source_hint": "Social Profile"
+     },
+     {
+      "signal": "Separate fee portal and admission form",
+      "source_hint": "Website"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Campus canteen and store run on cash",
+    "statement": "The canteen, bookstore and uniform counter take cash, so queues form at breaks and takings are hard to check.",
+    "detection_signals": [
+     {
+      "signal": "Campus has a canteen, cafeteria or store",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Students pay cash at the canteen",
+      "source_hint": "Conversation"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Bookstore and uniform stock not tracked",
+    "statement": "Books and uniforms by size and class are counted by hand, so items run out at the start of the year and excess is left over.",
+    "detection_signals": [
+     {
+      "signal": "Sells books or uniforms on campus",
+      "source_hint": "Website"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Transport fees and routes kept in spreadsheets",
+    "statement": "Bus routes, stops and transport fees are kept in spreadsheets, separate from tuition fees and hard to update.",
+    "detection_signals": [
+     {
+      "signal": "Offers school or college bus transport",
+      "source_hint": "Website"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "No single view for management",
+    "statement": "The chairman or principal waits for reports from each office to see admissions, collections and dues, and cannot compare campuses.",
+    "detection_signals": [
+     {
+      "signal": "Several campuses or branches",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Management asks offices for figures by phone",
+      "source_hint": "Conversation"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Industry Profile",
+   "match": [
+    "industry_name"
+   ],
+   "data": {
+    "description": "Private schools and school groups, colleges and university campuses, and coaching institutes. Admissions, fees, parent communication and campus commerce such as the canteen, bookstore and transport.",
+    "agent_guidance": "Talk to the chairman, correspondent, trustee or principal about fee collection, parent communication, admission enquiries, the canteen and bookstore, and a single view across campuses. Write only to the institution's office or management, never to parents or students, and never ask for or record any student or parent personal data. Avoid the admission and examination peaks; suggest a meeting in a quieter month. Government and aided institutions usually buy through a tender, so ask how they buy first. Never promise more admissions or full fee collection.",
+    "attributes": [
+     {
+      "attribute_key": "institution_type",
+      "label": "Institution type",
+      "data_type": "Select",
+      "required": 0,
+      "options": "K-12 school\nSchool group\nCollege\nUniversity\nCoaching institute\nOther"
+     },
+     {
+      "attribute_key": "managed_by",
+      "label": "Managed by",
+      "data_type": "Select",
+      "required": 0,
+      "options": "Private trust or society\nPrivate company\nGovernment or aided"
+     },
+     {
+      "attribute_key": "student_count",
+      "label": "Students",
+      "data_type": "Int",
+      "required": 0
+     },
+     {
+      "attribute_key": "campus_count",
+      "label": "Campuses or branches",
+      "data_type": "Int",
+      "required": 0
+     },
+     {
+      "attribute_key": "staff_count",
+      "label": "Staff",
+      "data_type": "Int",
+      "required": 0
+     },
+     {
+      "attribute_key": "has_transport",
+      "label": "Runs transport",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "has_hostel",
+      "label": "Has a hostel",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "has_cafeteria",
+      "label": "Has a canteen or cafeteria",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "has_bookstore",
+      "label": "Sells books or uniforms",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "collects_fees_online",
+      "label": "Collects fees online",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "current_system",
+      "label": "Current school or fee software",
+      "data_type": "Data",
+      "required": 0
+     },
+     {
+      "attribute_key": "uses_tally",
+      "label": "Accounts in Tally",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "city_tier",
+      "label": "City tier",
+      "data_type": "Select",
+      "required": 0,
+      "options": "Tier 1\nTier 2\nTier 3"
+     },
+     {
+      "attribute_key": "has_website",
+      "label": "Has a website",
+      "data_type": "Check",
+      "required": 0
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "Fees collected late and chased by hand",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Admission enquiries not followed up",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Parent messages scattered across groups and circulars",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Fees, admissions and accounts in separate tools",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "No single view for management",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Campus canteen and store run on cash",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Bookstore and uniform stock not tracked",
+      "relevance": "Low"
+     },
+     {
+      "pain_point": "Transport fees and routes kept in spreadsheets",
+      "relevance": "Low"
+     }
+    ],
+    "buyer_personas": [
+     {
+      "persona_title": "Chairman, correspondent or trustee",
+      "authority": "Decision Maker",
+      "goals": "Fees on time and a clear view of every campus",
+      "objections": "Fear of disruption during the academic year"
+     },
+     {
+      "persona_title": "Principal or director",
+      "authority": "Influencer",
+      "goals": "Less office work and better contact with parents",
+      "objections": "Teachers already have too many apps"
+     },
+     {
+      "persona_title": "Accounts or fee office head",
+      "authority": "Influencer",
+      "goals": "Fee receipts that match the bank without manual work",
+      "objections": "Moving past years' fee records"
+     },
+     {
+      "persona_title": "Administrator or IT coordinator",
+      "authority": "User",
+      "goals": "One system instead of several logins",
+      "objections": "Training staff and parents"
+     }
+    ],
+    "industry_name": "Education and Campuses"
+   }
+  },
+  {
+   "doctype": "AIS Communication Policy",
+   "match": [
+    "policy_name"
+   ],
+   "data": {
+    "policy_name": "Education Outreach",
+    "send_window_start": "10:30",
+    "send_window_end": "16:30",
+    "send_mon": 1,
+    "send_tue": 1,
+    "send_wed": 1,
+    "send_thu": 1,
+    "send_fri": 1,
+    "send_sat": 1,
+    "send_sun": 0,
+    "disclosures": "Mention how we found the institution. Write to the office or management, never to parents or students.",
+    "channel_rules": [
+     {
+      "channel": "Email",
+      "daily_cap": 20,
+      "cooldown_hours": 168,
+      "consent_basis": "Legitimate Interest"
+     },
+     {
+      "channel": "Phone",
+      "daily_cap": 15,
+      "cooldown_hours": 168,
+      "consent_basis": "Legitimate Interest"
+     },
+     {
+      "channel": "WhatsApp",
+      "daily_cap": 10,
+      "cooldown_hours": 240,
+      "consent_basis": "Explicit Opt-in"
+     }
+    ],
+    "banned_claims": [
+     {
+      "phrase": "guaranteed admissions",
+      "reason": "Cannot be promised"
+     },
+     {
+      "phrase": "100% fee collection",
+      "reason": "Cannot be promised"
+     },
+     {
+      "phrase": "zero defaulters",
+      "reason": "Cannot be promised"
+     }
+    ],
+    "scope": "Industry",
+    "industry": "Education and Campuses",
+    "parent_policy": "Baseline Outreach Policy",
+    "timezone": "Asia/Kolkata",
+    "approval_mode": "Every Message"
+   }
+  },
+  {
+   "doctype": "AIS Industry Profile",
+   "match": [
+    "industry_name"
+   ],
+   "data": {
+    "industry_name": "Education and Campuses",
+    "default_policy": "Education Outreach"
+   }
+  },
+  {
+   "doctype": "AIS Business Category",
+   "match": [
+    "category_name",
+    "industry"
+   ],
+   "data": {
+    "category_name": "Private School Group",
+    "industry": "Education and Campuses",
+    "guidance": "A private school or a group of schools run by a trust, society or company, usually K-12 with transport and a uniform and book counter. The chairman or correspondent decides; the principal and fee office influence.",
+    "size_bands": [
+     {
+      "band_label": "Small",
+      "min_employees": 30,
+      "max_employees": 150,
+      "min_annual_revenue": 20000000,
+      "max_annual_revenue": 200000000
+     },
+     {
+      "band_label": "Large",
+      "min_employees": 151,
+      "max_employees": 2000,
+      "min_annual_revenue": 200000001,
+      "max_annual_revenue": 3000000000
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "Fees collected late and chased by hand",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Parent messages scattered across groups and circulars",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "No single view for management",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Transport fees and routes kept in spreadsheets",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Bookstore and uniform stock not tracked",
+      "relevance": "Medium"
+     }
+    ],
+    "attributes": [
+     {
+      "attribute_key": "institution_type",
+      "expected_value": "School group"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Business Category",
+   "match": [
+    "category_name",
+    "industry"
+   ],
+   "data": {
+    "category_name": "College and University Campus",
+    "industry": "Education and Campuses",
+    "guidance": "A college, university or residential campus with hostels, a cafeteria, stores and many fee heads. Several offices each run their own tools.",
+    "size_bands": [
+     {
+      "band_label": "Large",
+      "min_employees": 100,
+      "max_employees": 3000,
+      "min_annual_revenue": 100000000,
+      "max_annual_revenue": 5000000000
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "Fees, admissions and accounts in separate tools",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Campus canteen and store run on cash",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Admission enquiries not followed up",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Fees collected late and chased by hand",
+      "relevance": "Medium"
+     }
+    ],
+    "attributes": [
+     {
+      "attribute_key": "institution_type",
+      "expected_value": "College"
+     },
+     {
+      "attribute_key": "has_cafeteria",
+      "expected_value": "1"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Business Category",
+   "match": [
+    "category_name",
+    "industry"
+   ],
+   "data": {
+    "category_name": "Coaching Institute",
+    "industry": "Education and Campuses",
+    "guidance": "A coaching or tuition institute, often with several branches, that lives on admission enquiries and instalment fees. Fast-moving, owner-led and marketing-heavy.",
+    "size_bands": [
+     {
+      "band_label": "Small",
+      "min_employees": 10,
+      "max_employees": 200,
+      "min_annual_revenue": 10000000,
+      "max_annual_revenue": 500000000
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "Admission enquiries not followed up",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Fees collected late and chased by hand",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "No single view for management",
+      "relevance": "Medium"
+     }
+    ],
+    "attributes": [
+     {
+      "attribute_key": "institution_type",
+      "expected_value": "Coaching institute"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Scoring Model",
+   "match": [
+    "model_name"
+   ],
+   "data": {
+    "model_name": "Education Fit",
+    "qualify_threshold": 60,
+    "nurture_threshold": 35,
+    "description": "Favours private institutions with 1,000 or more students or several campuses, not yet collecting fees online, with campus commerce, in Tier 1 and 2 cities.",
+    "scoring_rules": [
+     {
+      "attribute_key": "student_count",
+      "operator": "gte",
+      "value": "1000",
+      "weight": 20
+     },
+     {
+      "attribute_key": "campus_count",
+      "operator": "gte",
+      "value": "2",
+      "weight": 15
+     },
+     {
+      "attribute_key": "collects_fees_online",
+      "operator": "eq",
+      "value": "0",
+      "weight": 15
+     },
+     {
+      "attribute_key": "managed_by",
+      "operator": "in",
+      "value": "Private trust or society, Private company",
+      "weight": 15
+     },
+     {
+      "attribute_key": "has_cafeteria",
+      "operator": "eq",
+      "value": "1",
+      "weight": 10
+     },
+     {
+      "attribute_key": "has_transport",
+      "operator": "eq",
+      "value": "1",
+      "weight": 5
+     },
+     {
+      "attribute_key": "has_bookstore",
+      "operator": "eq",
+      "value": "1",
+      "weight": 5
+     },
+     {
+      "attribute_key": "city_tier",
+      "operator": "in",
+      "value": "Tier 1, Tier 2",
+      "weight": 10
+     },
+     {
+      "attribute_key": "has_website",
+      "operator": "eq",
+      "value": "1",
+      "weight": 5
+     }
+    ],
+    "qualification_criteria": [
+     {
+      "question": "Who approves a purchase like this: the chairman, the trust or a committee?",
+      "mandatory": 1,
+      "disqualifier": 0
+     },
+     {
+      "question": "Is the institution privately managed, or must it buy through a tender?",
+      "mandatory": 1,
+      "disqualifier": 0
+     },
+     {
+      "question": "Can the rollout finish before the next admission season?",
+      "mandatory": 0,
+      "disqualifier": 0
+     },
+     {
+      "question": "Will the institution keep student and parent data in its own system, not ours?",
+      "mandatory": 1,
+      "disqualifier": 1
+     }
+    ],
+    "industry": "Education and Campuses"
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Education and Campuses",
+    "business_category": null,
+    "pain_point": "Fees collected late and chased by hand",
+    "priority": 95,
+    "pitch_angle": "Send every family a fee link on WhatsApp, matched to the student when they pay.",
+    "products": [
+     {
+      "product": "MicroNXT Payments and Pay-by-Link",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Education and Campus Management",
+      "role": "Supporting"
+     },
+     {
+      "product": "MicroNXT WhatsApp Automation and Flows",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Education and Campuses",
+    "business_category": null,
+    "pain_point": "Parent messages scattered across groups and circulars",
+    "priority": 85,
+    "pitch_angle": "Reach every parent from one WhatsApp account, and know who received each notice.",
+    "products": [
+     {
+      "product": "MicroNXT WhatsApp Automation and Flows",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Education and Campus Management",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Education and Campuses",
+    "business_category": null,
+    "pain_point": "Admission enquiries not followed up",
+    "priority": 85,
+    "pitch_angle": "Capture every admission enquiry on WhatsApp and follow it up the same day.",
+    "products": [
+     {
+      "product": "MicroNXT WhatsApp Automation and Flows",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Education and Campus Management",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Education and Campuses",
+    "business_category": null,
+    "pain_point": "Fees, admissions and accounts in separate tools",
+    "priority": 85,
+    "pitch_angle": "Admissions, fees and accounts in one system, entered once.",
+    "products": [
+     {
+      "product": "MicroNXT Education and Campus Management",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT ERPNext Implementation",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Education and Campuses",
+    "business_category": null,
+    "pain_point": "Campus canteen and store run on cash",
+    "priority": 75,
+    "pitch_angle": "Cashless canteen and store counters, with a wallet students top up.",
+    "products": [
+     {
+      "product": "StoreNXT POS",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Education and Campus Management",
+      "role": "Supporting"
+     },
+     {
+      "product": "MicroNXT Kiosk and Self-Service",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Education and Campuses",
+    "business_category": null,
+    "pain_point": "Bookstore and uniform stock not tracked",
+    "priority": 70,
+    "pitch_angle": "Books and uniforms by class and size, billed and counted at the counter.",
+    "products": [
+     {
+      "product": "StoreNXT POS",
+      "role": "Primary"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Education and Campuses",
+    "business_category": null,
+    "pain_point": "Transport fees and routes kept in spreadsheets",
+    "priority": 60,
+    "pitch_angle": "Routes, stops and transport fees kept with the student's other fees.",
+    "products": [
+     {
+      "product": "MicroNXT Education and Campus Management",
+      "role": "Primary"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Education and Campuses",
+    "business_category": null,
+    "pain_point": "No single view for management",
+    "priority": 75,
+    "pitch_angle": "Admissions, collections and dues for every campus on one screen.",
+    "products": [
+     {
+      "product": "MicroNXT Owner Dashboards and Reports",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT AI Assistant for ERPNext",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Education and Campuses",
+    "business_category": "Private School Group (Education and Campuses)",
+    "pain_point": "No single view for management",
+    "priority": 90,
+    "pitch_angle": "See every school's collections and dues each morning, without calling the offices.",
+    "products": [
+     {
+      "product": "MicroNXT Owner Dashboards and Reports",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Education and Campus Management",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Education and Campuses",
+    "business_category": "College and University Campus (Education and Campuses)",
+    "pain_point": "Campus canteen and store run on cash",
+    "priority": 85,
+    "pitch_angle": "Self-order kiosks and wallet billing for the cafeteria, so breaks have no queue for cash.",
+    "products": [
+     {
+      "product": "MicroNXT Kiosk and Self-Service",
+      "role": "Primary"
+     },
+     {
+      "product": "StoreNXT POS",
+      "role": "Supporting"
+     },
+     {
+      "product": "MicroNXT Education and Campus Management",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Education and Campuses",
+    "business_category": "Coaching Institute (Education and Campuses)",
+    "pain_point": "Admission enquiries not followed up",
+    "priority": 95,
+    "pitch_angle": "Answer and qualify every enquiry on WhatsApp, and hand the warm ones to a counsellor.",
+    "products": [
+     {
+      "product": "MicroNXT WhatsApp Automation and Flows",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT AI Assistant for ERPNext",
+      "role": "Supporting"
+     }
+    ]
+   }
+  }
+ ]
+}

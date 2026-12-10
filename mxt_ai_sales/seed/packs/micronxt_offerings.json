@@ -120,6 +120,14 @@
      {
       "capability": "WhatsApp digital receipts",
       "description": "Bills sent on WhatsApp to customers who share their number."
+     },
+     {
+      "capability": "KOT and kitchen display",
+      "description": "Food orders go to the kitchen as printed KOTs or on a kitchen display screen."
+     },
+     {
+      "capability": "Wallet and meal-plan billing",
+      "description": "Prepaid wallets, meal plans and subsidised employee meals billed at the counter."
      }
     ],
     "claims": [

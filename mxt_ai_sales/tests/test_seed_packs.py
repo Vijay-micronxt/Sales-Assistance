@@ -7,6 +7,18 @@ from mxt_ai_sales.ai_sales.doctype.ais_communication_policy.ais_communication_po
 from mxt_ai_sales.seed import available_packs, get_packs, load_pack, load_starter_pack, read_pack
 from mxt_ai_sales.tests.utils import as_user, ensure_users, publish
 
+# Industry packs built on MicroNXT's real offerings.
+PRODUCTION_PACKS = (
+	"apparel_retail",
+	"tiles_sanitaryware",
+	"distribution_wholesale",
+	"public_venues",
+	"parking_mobility",
+	"education_campuses",
+	"hospitality_cafeteria",
+	"construction_projects",
+)
+
 
 class TestSeedPacks(FrappeTestCase):
 	@classmethod
@@ -15,10 +27,10 @@ class TestSeedPacks(FrappeTestCase):
 		ensure_users()
 
 	def test_packs_present(self):
-		self.assertEqual(set(available_packs()), {"baseline", "tiles_sanitaryware", "healthcare_b2b", "micronxt_offerings", "apparel_retail", "distribution_wholesale", "public_venues", "parking_mobility"})
+		self.assertEqual(set(available_packs()), {"baseline", "healthcare_b2b", "micronxt_offerings", *PRODUCTION_PACKS})
 
 	def test_load_twice_changes_nothing(self):
-		for name in ("tiles_sanitaryware", "healthcare_b2b", "micronxt_offerings", "apparel_retail", "distribution_wholesale", "public_venues", "parking_mobility"):
+		for name in ("healthcare_b2b", "micronxt_offerings", *PRODUCTION_PACKS):
 			first = load_pack(name)
 			self.assertIn(name, first["packs"])
 			second = load_pack(name)
@@ -67,7 +79,7 @@ class TestSeedPacks(FrappeTestCase):
 		offered = {r["data"]["product_name"] for r in read_pack("micronxt_offerings")["records"]}
 		self.assertTrue(offered)
 		self.assertFalse(any(name.startswith("Sample") for name in offered))
-		for name in ("apparel_retail", "tiles_sanitaryware", "distribution_wholesale", "public_venues", "parking_mobility"):
+		for name in PRODUCTION_PACKS:
 			pack = read_pack(name)
 			self.assertIn("micronxt_offerings", pack["requires"], name)
 			mapped = {
@@ -81,17 +93,20 @@ class TestSeedPacks(FrappeTestCase):
 			result = load_pack(name)
 			self.assertIn("micronxt_offerings", result["packs"], name)
 
-	def test_apparel_pack_publishes_in_order(self):
-		self.assert_publishes_in_order("apparel_retail")
+	def test_production_packs_publish_in_order(self):
+		for name in PRODUCTION_PACKS:
+			with self.subTest(pack=name):
+				self.assert_publishes_in_order(name)
 
-	def test_distribution_pack_publishes_in_order(self):
-		self.assert_publishes_in_order("distribution_wholesale")
-
-	def test_public_venues_pack_publishes_in_order(self):
-		self.assert_publishes_in_order("public_venues")
-
-	def test_parking_pack_publishes_in_order(self):
-		self.assert_publishes_in_order("parking_mobility")
+	def test_education_pack_holds_no_personal_data(self):
+		# Counts about the institution only; never a student's or parent's details.
+		blocked = ("name", "phone", "email", "address", "aadhaar", "dob", "birth", "roll", "mark", "grade_of")
+		for record in read_pack("education_campuses")["records"]:
+			for row in record["data"].get("attributes", []):
+				key = row["attribute_key"]
+				self.assertFalse(any(b in key for b in blocked), key)
+		policy = next(r["data"] for r in read_pack("education_campuses")["records"] if r["doctype"] == "AIS Communication Policy")
+		self.assertIn("never to parents or students", policy["disclosures"])
 
 	def assert_publishes_in_order(self, pack_name):
 		# The order the README gives: pain points, policy, industry, categories, then the rest.

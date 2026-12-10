@@ -106,14 +106,16 @@ bench --site <site> execute mxt_ai_sales.seed.load_pack --kwargs '{"name": "heal
 | `distribution_wholesale` | Distributors, wholesalers and super stockists with dealer networks and field sales: industry, eight pain points (dealer orders, credit limits, collections, salesman visibility, stock, Tally, schemes, serial numbers), three categories (consumer goods distributor, electrical and hardware wholesaler, brand super stockist), scoring model, outreach policy and solution mappings to the real offerings. |
 | `public_venues` | Temples and religious trusts, tourist sites and museums, event and exhibition organisers, and craft villages: industry, eight pain points (counter queues, shift cash, paper tickets, daily footfall and collections, stall settlements, seva bookings, parking, visitor WhatsApp), four categories, scoring model, an outreach policy that writes only to the venue's office and stays away from festival seasons, and solution mappings to the real offerings. |
 | `parking_mobility` | Parking contractors and paid parking at malls, hospitals and residential communities: industry, eight pain points (gate leakage, queues, passes, shift collections, multi-site view, time disputes, revenue-share reports, cash-only gates), four categories, scoring model, outreach policy and solution mappings led by ParkNXT. |
+| `education_campuses` | Private school groups, colleges and campuses, and coaching institutes: industry, eight pain points (fees, parent messages, admission enquiries, separate tools, canteen and store cash, bookstore stock, transport, management view), three categories, scoring model, an outreach policy that writes only to the institution's office, and solution mappings to the real offerings. Holds no student or parent personal data. |
+| `hospitality_cafeteria` | Corporate cafeteria operators, food courts, and bakery and QSR chains: industry, eight pain points (meal-time queues, kitchen orders, employee meals, coupons and cash, consumption, outlet settlements, raw material, regulars), three categories, scoring model, an outreach policy that keeps away from meal service, and solution mappings to the real offerings. |
+| `construction_projects` | Building contractors, infrastructure subcontractors and real estate developers: industry, eight pain points (site bills, overruns, material issue, purchase approvals, petty cash, equipment, project view, subcontractor bills), three categories, scoring model, outreach policy and solution mappings led by BuildLedger. |
 
 How packs behave:
 
 - Records are created as **Draft** and nothing is published.
 - Every seeded product claim is **unapproved**. The `baseline` and
-  `healthcare_b2b` packs still use "Sample:" products; `micronxt_offerings`,
-  `tiles_sanitaryware`, `apparel_retail`, `distribution_wholesale`,
-  `public_venues` and `parking_mobility` use the real offerings.
+  `healthcare_b2b` packs still use "Sample:" products; `micronxt_offerings` and every
+  other industry pack use the real offerings.
 - Loading is idempotent. Running a pack again updates matching Drafts and
   leaves Published or Retired records alone. To take an update for a published
   record, **Revise** it first (which turns it back into a Draft), load the pack,

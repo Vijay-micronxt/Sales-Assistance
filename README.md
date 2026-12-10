@@ -548,6 +548,7 @@ bench --site <test-site> run-tests --app mxt_ai_sales
 | Discovered businesses need a seen source; no people; dedupe against Leads and Customers; judge decisions | `test_discovery_engine` |
 | Lead Discovery with Claude faked: only published industries, places required, daily limit and budget hold-back; sources checked, duplicates of Leads, Customers and earlier finds marked, one judge call for new businesses only, no Lead data or keys sent, key failover, refusal, cap hold; Leads created only by a manager, owned by them, with Lead Source AI Discovery and a sources comment; taken emails and unknown countries left out; rechecked for duplicates; reject | `test_discovery` |
 | Incomplete records cannot go to review or publish | `test_publish_checks` |
+| Pilot, Claude faked: all industry packs publish together with no health errors; per pack, a discovery search sees its categories, a find becomes a Lead, research fits it to the pack's industry, and a campaign on the pack's scoring model and policy scores it Qualified | `test_pilot` |
 | Configuration health: who can run it, a fresh pack is clean, retired products, placeholders, removed attributes, missing scoring models | `test_health` |
 | AI research with Claude faked: judge decisions, one retry only, apply, key failover, no keys in errors or prompts, cap, limits, roles | `test_research` |
 

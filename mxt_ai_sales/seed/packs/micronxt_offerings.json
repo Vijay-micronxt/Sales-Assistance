@@ -1,7 +1,7 @@
 {
  "name": "micronxt_offerings",
  "title": "MicroNXT Offerings",
- "description": "MicroNXT and StoreNXT products and services, from delivered projects. Claims load unapproved; a Reviewer approves each one.",
+ "description": "MicroNXT, StoreNXT, ParkNXT and BuildLedger products and services, from delivered projects and micronxt.com. Claims load unapproved; a Reviewer approves each one.",
  "requires": [
   "baseline"
  ],
@@ -14,7 +14,7 @@
    "data": {
     "product_name": "MicroNXT ERPNext Implementation",
     "product_type": "Service",
-    "description": "ERPNext set up and run for a trading or retail business: stock, buying, selling, GST accounts and approvals, moved over from Tally or spreadsheets.",
+    "description": "ERP set up around the business's own operations: sales, purchase, inventory, accounts, approvals, dispatch and reporting, moved over from Tally, Excel or spreadsheets, with the team supported through go-live.",
     "capabilities": [
      {
       "capability": "Migration from Tally and spreadsheets",
@@ -39,6 +39,22 @@
      {
       "capability": "Bank reconciliation and receivables",
       "description": "Bank reconciliation statement, overdue days and customer balance in one place."
+     },
+     {
+      "capability": "Sales orders, quotations and dispatch",
+      "description": "Quotation to sales order to dispatch on one workflow, with stock reserved against orders."
+     },
+     {
+      "capability": "Purchase and vendor management",
+      "description": "Purchase planning, vendor records and purchase approvals."
+     },
+     {
+      "capability": "Project costing extensions",
+      "description": "Project-wise costing on top of ERP accounts where the business needs it."
+     },
+     {
+      "capability": "GST and e-invoice",
+      "description": "GST invoicing and e-invoice on the same records as sales and stock."
      }
     ],
     "claims": [
@@ -59,7 +75,7 @@
    "data": {
     "product_name": "StoreNXT POS",
     "product_type": "Software",
-    "description": "Counter billing on ERPNext for stores, with payments by card machine or payment link, so every bill updates stock and accounts as it happens.",
+    "description": "Offline-first POS for retail counters, stores, food outlets and institutions, with GST invoicing, UPI, card and cash, loyalty, digital receipts and marketplace sync, connected to ERPNext so every bill updates stock and accounts.",
     "capabilities": [
      {
       "capability": "Fast counter billing",
@@ -80,11 +96,38 @@
      {
       "capability": "Staff training",
       "description": "Counter staff trained on the store's own items and offers."
+     },
+     {
+      "capability": "Offline-first billing",
+      "description": "The counter keeps billing when the internet drops, and syncs when it returns."
+     },
+     {
+      "capability": "UPI, card and cash",
+      "description": "UPI, card machine and cash at the counter, with Paytm, Mswipe or Razorpay."
+     },
+     {
+      "capability": "Returns and exchanges",
+      "description": "Returns and exchanges recorded against the original bill."
+     },
+     {
+      "capability": "Multi-store inventory",
+      "description": "Stock by outlet, kept in step across counters and channels."
+     },
+     {
+      "capability": "Marketplace sync",
+      "description": "Shopify, Amazon and Flipkart orders and stock synced with the store."
+     },
+     {
+      "capability": "WhatsApp digital receipts",
+      "description": "Bills sent on WhatsApp to customers who share their number."
      }
     ],
     "claims": [
      {
       "claim": "Every bill updates stock and accounts in ERPNext as you sell."
+     },
+     {
+      "claim": "Billing at the counter carries on when the internet connection drops."
      }
     ]
    }
@@ -118,6 +161,18 @@
      {
       "capability": "Zebra reader integration",
       "description": "Fixed readers such as the Zebra FX9600 and handheld readers connected to ERPNext."
+     },
+     {
+      "capability": "Barcode and label printing",
+      "description": "Barcode scanners and label printers alongside RFID."
+     },
+     {
+      "capability": "Wepsol / WeP printer integration",
+      "description": "WeP thermal and receipt printers connected to POS and ERP."
+     },
+     {
+      "capability": "POS hardware and handhelds",
+      "description": "POS terminals and handheld devices set up with the software."
      }
     ],
     "claims": [
@@ -152,6 +207,14 @@
      {
       "capability": "Number cards per role",
       "description": "The figures each manager watches, on their own dashboard."
+     },
+     {
+      "capability": "Multi-location visibility",
+      "description": "Every branch, store or site on the same dashboard."
+     },
+     {
+      "capability": "Outstanding and collection dashboards",
+      "description": "Customer and dealer dues with ageing."
      }
     ],
     "claims": [
@@ -216,6 +279,18 @@
      {
       "capability": "Visit tracking",
       "description": "Customer visits and location recorded against opportunities."
+     },
+     {
+      "capability": "Dealer portal",
+      "description": "Dealers place orders, see their statement and pay by link."
+     },
+     {
+      "capability": "Credit limit control",
+      "description": "Orders checked against the dealer's credit limit before they go through."
+     },
+     {
+      "capability": "Custom apps on the same backbone",
+      "description": "Service, campus or project apps built on the same ERP, payments and WhatsApp connections."
      }
     ],
     "claims": [
@@ -233,7 +308,7 @@
    "data": {
     "product_name": "MicroNXT AI Assistant for ERPNext",
     "product_type": "Software",
-    "description": "An AI assistant that answers questions from the business's ERPNext data in plain language.",
+    "description": "AI-assisted layer across ERP, WhatsApp and dashboards: answers questions from ERPNext data, writes daily summaries and flags exceptions, while approvals and postings stay with people.",
     "capabilities": [
      {
       "capability": "Questions in plain language",
@@ -242,11 +317,301 @@
      {
       "capability": "Role-aware answers",
       "description": "People see only what their ERPNext permissions allow."
+     },
+     {
+      "capability": "Daily business summaries",
+      "description": "Sales, collections and stock movement summarised for the owner each day."
+     },
+     {
+      "capability": "Exception alerts",
+      "description": "Slow-moving stock, overdue collections and procurement exceptions flagged."
+     },
+     {
+      "capability": "AI in WhatsApp flows",
+      "description": "Enquiries, dealer orders and support requests handled with AI help on WhatsApp."
+     },
+     {
+      "capability": "Humans approve",
+      "description": "Approvals, financial postings and operational decisions stay with people."
      }
     ],
     "claims": [
      {
       "claim": "Ask about sales, stock or dues in plain language and get an answer from your ERPNext data."
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Product",
+   "match": [
+    "product_name"
+   ],
+   "data": {
+    "product_name": "MicroNXT Payments and Pay-by-Link",
+    "product_type": "Software",
+    "description": "Payment links, UPI, QR and gateway payments tied to invoices, orders, bookings and fees, with WhatsApp reminders, settlement tracking and bank reconciliation.",
+    "capabilities": [
+     {
+      "capability": "Pay-by-link collection",
+      "description": "Payment links sent against an invoice, order, booking or fee."
+     },
+     {
+      "capability": "UPI and QR payments"
+     },
+     {
+      "capability": "Invoice-wise collection tracking",
+      "description": "Each payment matched to the invoice it pays."
+     },
+     {
+      "capability": "WhatsApp payment reminders",
+      "description": "Reminders with the payment link, sent on WhatsApp."
+     },
+     {
+      "capability": "Settlement and bank reconciliation",
+      "description": "Gateway settlements and bank entries reconciled against invoices."
+     },
+     {
+      "capability": "Outstanding ageing",
+      "description": "Dues by customer or dealer with ageing."
+     },
+     {
+      "capability": "Works with Paytm, Mswipe and Razorpay"
+     }
+    ],
+    "claims": [
+     {
+      "claim": "Every payment link is tied to the invoice, order or fee it collects."
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Product",
+   "match": [
+    "product_name"
+   ],
+   "data": {
+    "product_name": "MicroNXT WhatsApp Automation and Flows",
+    "product_type": "Software",
+    "description": "WhatsApp Business API and guided Flows for payment reminders, order capture, dealer sales, admission enquiries, ticket delivery, bookings and support, with the data flowing back to ERP and POS.",
+    "capabilities": [
+     {
+      "capability": "Guided WhatsApp Flows",
+      "description": "Structured forms inside WhatsApp instead of free chat."
+     },
+     {
+      "capability": "Order capture and dealer sales flows"
+     },
+     {
+      "capability": "Payment reminders and pay-by-link delivery"
+     },
+     {
+      "capability": "Admission enquiry flows"
+     },
+     {
+      "capability": "Ticket QR and booking confirmations"
+     },
+     {
+      "capability": "Catalogue and product enquiry"
+     },
+     {
+      "capability": "Support request capture"
+     },
+     {
+      "capability": "Customer feedback flows"
+     },
+     {
+      "capability": "AI-assisted conversations",
+      "description": "Enquiry handling and support triage with AI help."
+     }
+    ],
+    "claims": [
+     {
+      "claim": "Orders and enquiries captured on WhatsApp land in ERP as records, not chats."
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Product",
+   "match": [
+    "product_name"
+   ],
+   "data": {
+    "product_name": "ParkNXT Parking Management",
+    "product_type": "Software",
+    "description": "Parking platform for malls, hospitals, apartments, campuses, tourism spots and event venues: POS ticketing, time, flat-rate and pass parking, boom-barrier integration, LPR/ANPR-ready workflows and shift-wise reporting.",
+    "capabilities": [
+     {
+      "capability": "POS-based parking ticketing"
+     },
+     {
+      "capability": "Entry and exit tracking"
+     },
+     {
+      "capability": "Time-based and flat-rate parking"
+     },
+     {
+      "capability": "Monthly and seasonal passes"
+     },
+     {
+      "capability": "Boom barrier integration"
+     },
+     {
+      "capability": "LPR / ANPR-ready workflows"
+     },
+     {
+      "capability": "Shift-wise collection reports",
+      "description": "Collections by operator and shift."
+     },
+     {
+      "capability": "Multi-location dashboards"
+     },
+     {
+      "capability": "Operator login and audit"
+     },
+     {
+      "capability": "WhatsApp pass delivery"
+     }
+    ],
+    "claims": [
+     {
+      "claim": "Pass holders enter and exit without an operator.",
+      "evidence_url": "https://www.micronxt.com/case-studies"
+     },
+     {
+      "claim": "In one anonymised deployment, entry and exit at peak became more than 60% faster. The figure is directional.",
+      "evidence_url": "https://www.micronxt.com/case-studies"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Product",
+   "match": [
+    "product_name"
+   ],
+   "data": {
+    "product_name": "MicroNXT Kiosk and Self-Service",
+    "product_type": "Bundle",
+    "description": "Self-order and self-service kiosks for cafeterias, campuses and public venues: menu browsing, ticketing, badge printing and cashless checkout, connected to POS, ERP and payments.",
+    "capabilities": [
+     {
+      "capability": "Menu browsing and self-order"
+     },
+     {
+      "capability": "Cashless checkout",
+      "description": "UPI and QR at the kiosk."
+     },
+     {
+      "capability": "Ticketing and badge printing"
+     },
+     {
+      "capability": "Multi-language screens"
+     },
+     {
+      "capability": "POS and ERP integration"
+     },
+     {
+      "capability": "Kiosk hardware and printers"
+     }
+    ],
+    "claims": [
+     {
+      "claim": "Customers order and pay at the kiosk, so the counter queue is shorter at peak."
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Product",
+   "match": [
+    "product_name"
+   ],
+   "data": {
+    "product_name": "BuildLedger Project Control",
+    "product_type": "Software",
+    "description": "Project and construction cost control from gate to ledger: site bills, budgets, procurement, stores, material issue, assets, approvals and dashboards for owners and project managers.",
+    "capabilities": [
+     {
+      "capability": "Site bill entry"
+     },
+     {
+      "capability": "Bill verification workflow"
+     },
+     {
+      "capability": "Budget vs actual",
+      "description": "By project and by stage."
+     },
+     {
+      "capability": "Purchase and stores"
+     },
+     {
+      "capability": "Material issue and consumption"
+     },
+     {
+      "capability": "Asset register"
+     },
+     {
+      "capability": "Site-level approvals",
+      "description": "Including approvals on WhatsApp."
+     },
+     {
+      "capability": "Project dashboard for owners"
+     },
+     {
+      "capability": "AI-assisted cost variance summaries"
+     }
+    ],
+    "claims": [
+     {
+      "claim": "See budget against actual for every project and stage on one dashboard."
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Product",
+   "match": [
+    "product_name"
+   ],
+   "data": {
+    "product_name": "MicroNXT Education and Campus Management",
+    "product_type": "Software",
+    "description": "Admissions, fees, parent communication and campus commerce on one system for schools, colleges and campuses: fee pay-by-link, WhatsApp to parents, cafeteria wallet, bookstore and uniform POS, transport and dashboards.",
+    "capabilities": [
+     {
+      "capability": "Admissions and student records"
+     },
+     {
+      "capability": "Fee collection and pay-by-link"
+     },
+     {
+      "capability": "WhatsApp to parents and students"
+     },
+     {
+      "capability": "AI-assisted admission enquiry flows"
+     },
+     {
+      "capability": "Campus cafeteria and wallet"
+     },
+     {
+      "capability": "Bookstore and uniform POS"
+     },
+     {
+      "capability": "Transport, parking and access"
+     },
+     {
+      "capability": "Attendance and ID-based workflows"
+     },
+     {
+      "capability": "Dashboards for finance, admin and operations"
+     }
+    ],
+    "claims": [
+     {
+      "claim": "Parents pay fees from a link on WhatsApp and the payment is matched to the student."
      }
     ]
    }

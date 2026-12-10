@@ -5,7 +5,7 @@ from frappe.tests.utils import FrappeTestCase
 
 from mxt_ai_sales.guide import get_guide
 from mxt_ai_sales.health import check_configuration, get_health
-from mxt_ai_sales.tests.utils import as_user, ensure_users, publish, publish_pack, transition
+from mxt_ai_sales.tests.utils import as_user, ensure_users, make, publish, publish_pack, transition
 
 PACK = "apparel_retail"
 
@@ -61,11 +61,19 @@ class TestHealth(FrappeTestCase):
 		self.assertEqual(rows[0]["route"], f"Form/AIS Solution Mapping/{mapping}")
 
 	def test_placeholder_product_is_flagged(self):
-		# The baseline pack's placeholder, published, then swapped into a mapping behind its back.
-		placeholder = "Sample: Field Sales App"
-		doc = frappe.get_doc("AIS Product", placeholder)
-		if doc.ais_status == "Draft":
-			publish(doc)
+		# A placeholder product, published, then swapped into a mapping behind its back.
+		placeholder = "Sample: Test Placeholder"
+		publish(
+			make(
+				{
+					"doctype": "AIS Product",
+					"product_name": placeholder,
+					"product_type": "Service",
+					"description": "Placeholder",
+					"capabilities": [{"capability": "Nothing yet"}],
+				}
+			)
+		)
 		mapping = self.mapping_offering("StoreNXT POS")
 		row = frappe.db.get_value("AIS Mapped Product", {"parent": mapping, "product": "StoreNXT POS"}, "name")
 		frappe.db.set_value("AIS Mapped Product", row, "product", placeholder)

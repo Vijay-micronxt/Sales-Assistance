@@ -27,10 +27,10 @@ class TestSeedPacks(FrappeTestCase):
 		ensure_users()
 
 	def test_packs_present(self):
-		self.assertEqual(set(available_packs()), {"baseline", "healthcare_b2b", "micronxt_offerings", *PRODUCTION_PACKS})
+		self.assertEqual(set(available_packs()), {"baseline", "micronxt_offerings", *PRODUCTION_PACKS})
 
 	def test_load_twice_changes_nothing(self):
-		for name in ("healthcare_b2b", "micronxt_offerings", *PRODUCTION_PACKS):
+		for name in ("baseline", "micronxt_offerings", *PRODUCTION_PACKS):
 			first = load_pack(name)
 			self.assertIn(name, first["packs"])
 			second = load_pack(name)
@@ -40,7 +40,7 @@ class TestSeedPacks(FrappeTestCase):
 
 	def test_seeded_records_are_drafts_with_unapproved_claims(self):
 		load_pack("tiles_sanitaryware")
-		load_pack("healthcare_b2b")
+		load_pack("education_campuses")
 		for doctype in ("AIS Industry Profile", "AIS Product", "AIS Scoring Model", "AIS Communication Policy"):
 			for row in frappe.get_all(doctype, fields=["name", "ais_status", "published_version"]):
 				self.assertEqual(row.ais_status, "Draft", row.name)
@@ -48,13 +48,18 @@ class TestSeedPacks(FrappeTestCase):
 		self.assertFalse(frappe.db.exists("AIS Product Claim", {"is_approved": 1}))
 
 	def test_seeded_policies_tighten_baseline(self):
-		load_pack("tiles_sanitaryware")
-		load_pack("healthcare_b2b")
-		load_pack("apparel_retail")
-		for name in ("Tiles and Sanitaryware Outreach", "Healthcare Business Outreach", "Apparel Retail Outreach"):
+		names = []
+		for pack in PRODUCTION_PACKS:
+			load_pack(pack)
+			names += [
+				r["data"]["policy_name"]
+				for r in read_pack(pack)["records"]
+				if r["doctype"] == "AIS Communication Policy"
+			]
+		self.assertEqual(len(names), len(PRODUCTION_PACKS))
+		for name in names:
 			eff = get_effective_policy(name)
-			self.assertIn("Identify MicroNXT Solutions as the sender.", eff["disclosures"])
-		self.assertNotIn("WhatsApp", get_effective_policy("Healthcare Business Outreach")["channels"])
+			self.assertIn("Identify MicroNXT Solutions as the sender.", eff["disclosures"], name)
 
 	def test_published_records_are_not_overwritten(self):
 		load_pack("baseline")
@@ -66,19 +71,14 @@ class TestSeedPacks(FrappeTestCase):
 		finally:
 			frappe.db.rollback(save_point="seed_publish")
 
-	def test_healthcare_pack_holds_no_patient_attributes(self):
-		pack = read_pack("healthcare_b2b")
-		blocked = ("patient", "diagnos", "medical_record", "health_record", "prescription")
-		for record in pack["records"]:
-			for row in record["data"].get("attributes", []):
-				key = row["attribute_key"]
-				self.assertFalse(any(b in key for b in blocked), key)
-
 	def test_production_packs_use_real_offerings(self):
-		# Production packs map pains to MicroNXT's own products, not "Sample:" placeholders.
+		# Every pack maps pains to MicroNXT's own products; no pack ships placeholders.
 		offered = {r["data"]["product_name"] for r in read_pack("micronxt_offerings")["records"]}
 		self.assertTrue(offered)
-		self.assertFalse(any(name.startswith("Sample") for name in offered))
+		for name in available_packs():
+			for record in read_pack(name)["records"]:
+				if record["doctype"] == "AIS Product":
+					self.assertIn(record["data"]["product_name"], offered, name)
 		for name in PRODUCTION_PACKS:
 			pack = read_pack(name)
 			self.assertIn("micronxt_offerings", pack["requires"], name)

@@ -92,15 +92,10 @@ From the server, the same packs load with:
 bench --site <site> execute mxt_ai_sales.seed.load_pack --kwargs '{"name": "tiles_sanitaryware"}'
 ```
 
-```bash
-bench --site <site> execute mxt_ai_sales.seed.load_pack --kwargs '{"name": "healthcare_b2b"}'
-```
-
 | Pack | What it contains |
 | --- | --- |
-| `baseline` | Global outreach and follow-up policies, two lead sources and three **sample** products. Loaded automatically by the packs below. |
+| `baseline` | Global outreach and follow-up policies and two lead sources. Loaded automatically by the packs below. |
 | `tiles_sanitaryware` | First target segment: dealers, distributors and project suppliers. Solution mappings use the real offerings from `micronxt_offerings`. |
-| `healthcare_b2b` | Selling operations software to clinics, labs, pharmacies and distributors as businesses. No patient-data attributes; the agent guidance and policy disclosures forbid patient data. |
 | `micronxt_offerings` | MicroNXT and StoreNXT's real products and services, written from delivered projects: ERPNext implementation, StoreNXT POS, RFID store suite, owner dashboards, loyalty and WhatsApp, mobile sales and partner app, AI assistant. Claims load unapproved. |
 | `apparel_retail` | Clothing, saree and textile stores and their wholesalers: industry, eight pain points, three categories (single showroom, multi-branch, wholesaler), scoring model, outreach policy and solution mappings to the real offerings. The first target for Lead Discovery ([plan](docs/lead-discovery-plan.md)). |
 | `distribution_wholesale` | Distributors, wholesalers and super stockists with dealer networks and field sales: industry, eight pain points (dealer orders, credit limits, collections, salesman visibility, stock, Tally, schemes, serial numbers), three categories (consumer goods distributor, electrical and hardware wholesaler, brand super stockist), scoring model, outreach policy and solution mappings to the real offerings. |
@@ -113,9 +108,8 @@ bench --site <site> execute mxt_ai_sales.seed.load_pack --kwargs '{"name": "heal
 How packs behave:
 
 - Records are created as **Draft** and nothing is published.
-- Every seeded product claim is **unapproved**. The `baseline` and
-  `healthcare_b2b` packs still use "Sample:" products; `micronxt_offerings` and every
-  other industry pack use the real offerings.
+- Every seeded product claim is **unapproved**. All products come from
+  `micronxt_offerings`; no pack ships placeholder products.
 - Loading is idempotent. Running a pack again updates matching Drafts and
   leaves Published or Retired records alone. To take an update for a published
   record, **Revise** it first (which turns it back into a Draft), load the pack,
@@ -598,9 +592,9 @@ mxt_ai_sales/
 - **Tightening a parent policy.** Saving a stricter parent policy is allowed and
   shows a warning that names the child policies that now loosen it. Those child
   policies can't be used until they are revised, because the merge refuses them.
-- **Sample products.** The "Sample:" products and claims in the seed packs are
-  placeholders. The team replaces them with real offerings, and a Reviewer
-  approves the claims before any use.
+- **No sample data.** Packs carry only real offerings and target segments. The
+  earlier "Sample:" products and the Independent Retail Stores set were retired
+  on the live site. The health check still warns if a "Sample:" product is mapped.
 
 - **Duplicate Leads are merged, not linked.** Confirmed duplicates use ERPNext's
   standard merge.

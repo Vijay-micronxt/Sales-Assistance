@@ -1,7 +1,7 @@
 {
  "name": "baseline",
  "title": "Baseline (always needed)",
- "description": "Global outreach and follow-up policies, lead sources and sample MicroNXT products. Every claim is unapproved.",
+ "description": "Global outreach and follow-up policies and lead sources.",
  "requires": [],
  "records": [
   {
@@ -128,93 +128,6 @@
      {
       "fieldname": "business_phone",
       "purpose": "Business calls"
-     }
-    ]
-   }
-  },
-  {
-   "doctype": "AIS Product",
-   "match": [
-    "product_name"
-   ],
-   "data": {
-    "product_name": "Sample: ERPNext Implementation",
-    "product_type": "Service",
-    "description": "Sample record. ERPNext rollout covering stock, buying, selling and accounting.",
-    "capabilities": [
-     {
-      "capability": "Multi-warehouse stock with batches"
-     },
-     {
-      "capability": "Sales and purchase cycle"
-     },
-     {
-      "capability": "GST accounting and e-invoicing"
-     },
-     {
-      "capability": "Credit limits and receivables follow-up"
-     }
-    ],
-    "claims": [
-     {
-      "claim": "Sample claim: single-entity businesses typically go live in 8 to 12 weeks"
-     },
-     {
-      "claim": "Sample claim: one system for stock, billing and accounts"
-     }
-    ]
-   }
-  },
-  {
-   "doctype": "AIS Product",
-   "match": [
-    "product_name"
-   ],
-   "data": {
-    "product_name": "Sample: Field Sales App",
-    "product_type": "Software",
-    "description": "Sample record. Mobile app for field sales on top of ERPNext.",
-    "capabilities": [
-     {
-      "capability": "Quotations from a phone"
-     },
-     {
-      "capability": "Visit and follow-up log"
-     },
-     {
-      "capability": "Live stock lookup"
-     }
-    ],
-    "claims": [
-     {
-      "claim": "Sample claim: send a quotation during the customer visit"
-     }
-    ]
-   }
-  },
-  {
-   "doctype": "AIS Product",
-   "match": [
-    "product_name"
-   ],
-   "data": {
-    "product_name": "Sample: Business Analytics Dashboard",
-    "product_type": "Software",
-    "description": "Sample record. Owner dashboards built on ERPNext data.",
-    "capabilities": [
-     {
-      "capability": "Daily sales and collections view"
-     },
-     {
-      "capability": "Ageing and overdue alerts"
-     },
-     {
-      "capability": "Branch comparison"
-     }
-    ],
-    "claims": [
-     {
-      "claim": "Sample claim: see outstanding receivables by customer every morning"
      }
     ]
    }

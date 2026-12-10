@@ -47,7 +47,7 @@ One row per industry on the site, with what we already have in AI Sales.
 | Hospitality, Cafeteria & Campus Commerce | Food courts, corporate and campus cafeterias | To build |
 | Institutions, Tourism & Public Venues | Temples, tourism destinations, events, craft villages, public venues | **Pack written** (`public_venues`), not yet loaded |
 | Construction & Project Operations | Construction and project companies | To build |
-| Parking & Mobility | Parking operators at malls, hospitals, apartments, campuses, tourism spots, event venues | To build |
+| Parking & Mobility | Parking operators at malls, hospitals, apartments, campuses, tourism spots, event venues | **Pack written** (`parking_mobility`), not yet loaded |
 | Education, Schools & Campuses | Schools, colleges and campuses | To build |
 
 ### Building Materials & Showrooms
@@ -112,5 +112,5 @@ One row per industry on the site, with what we already have in AI Sales.
 
 1. ~~**Distribution & Wholesale.**~~ Written as `distribution_wholesale`.
 2. ~~**Institutions, Tourism & Public Venues.**~~ Written as `public_venues`.
-3. **Parking & Mobility.** It's a distinct product (ParkNXT) with the strongest proof point.
+3. ~~**Parking & Mobility.**~~ Written as `parking_mobility`.
 4. Then Education, Hospitality and Construction.

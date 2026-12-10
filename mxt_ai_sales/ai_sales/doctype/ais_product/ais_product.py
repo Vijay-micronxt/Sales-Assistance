@@ -11,6 +11,14 @@ class AISProduct(AISConfigDocument):
 	# Claim approval belongs to reviewers, not to whoever edits the product.
 	review_fields = {"claims": ("is_approved", "approved_by", "approved_on")}
 
+	def publish_requirements(self):
+		missing = []
+		if not (self.description or "").strip():
+			missing.append(_("A description"))
+		if not self.capabilities:
+			missing.append(_("At least one capability"))
+		return missing
+
 	def reviewer_changes(self, before):
 		previous = {row.name: row for row in (before.claims if before else [])}
 		changes = []

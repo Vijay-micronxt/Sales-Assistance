@@ -10,6 +10,11 @@ from mxt_ai_sales.engine.rules import NUMERIC_OPERATORS, RuleError, classify, ev
 
 
 class AISScoringModel(AISConfigDocument):
+	def publish_requirements(self):
+		if not self.scoring_rules:
+			return [_("At least one scoring rule")]
+		return []
+
 	def validate_config(self):
 		if flt(self.nurture_threshold) > flt(self.qualify_threshold):
 			frappe.throw(_("Nurture threshold cannot be above the qualify threshold"))

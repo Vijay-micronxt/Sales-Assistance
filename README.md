@@ -146,6 +146,13 @@ Open **AI Sales** in Desk. The workflow for each record is:
 
 1. **Draft.** An AIS Campaign Manager or Administrator edits the record, then
    chooses **Submit for Review**.
+   Submit for Review, and later Approve, refuse an incomplete record and say
+   what is missing:
+   - a pain point needs a detection signal;
+   - a product needs a description and a capability;
+   - a top-level industry needs an attribute and a pain point (a
+     sub-industry inherits them);
+   - a scoring model needs a rule.
 2. **In Review.** The content is locked. An AIS Reviewer can approve product
    claims, then chooses **Approve**, or **Reject** to send it back to Draft.
    The person who created the record cannot approve it.
@@ -540,6 +547,7 @@ bench --site <test-site> run-tests --app mxt_ai_sales
 | AI proposals need a seen source; personal emails refused; cost | `test_research_engine` |
 | Discovered businesses need a seen source; no people; dedupe against Leads and Customers; judge decisions | `test_discovery_engine` |
 | Lead Discovery with Claude faked: only published industries, places required, daily limit and budget hold-back; sources checked, duplicates of Leads, Customers and earlier finds marked, one judge call for new businesses only, no Lead data or keys sent, key failover, refusal, cap hold; Leads created only by a manager, owned by them, with Lead Source AI Discovery and a sources comment; taken emails and unknown countries left out; rechecked for duplicates; reject | `test_discovery` |
+| Incomplete records cannot go to review or publish | `test_publish_checks` |
 | Configuration health: who can run it, a fresh pack is clean, retired products, placeholders, removed attributes, missing scoring models | `test_health` |
 | AI research with Claude faked: judge decisions, one retry only, apply, key failover, no keys in errors or prompts, cap, limits, roles | `test_research` |
 

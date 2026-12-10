@@ -10,7 +10,7 @@ from mxt_ai_sales import discovery, research
 from mxt_ai_sales.engine import discovery as engine
 from mxt_ai_sales.tests.phase2_fixtures import setup_users
 from mxt_ai_sales.tests.test_research import APIError, Obj, lead, response, set_models
-from mxt_ai_sales.tests.utils import as_user, make, publish, user
+from mxt_ai_sales.tests.utils import as_user, fixture_pain_point, make, publish, user
 
 SEARCH = discovery.SEARCH
 BUSINESS = discovery.BUSINESS
@@ -28,6 +28,7 @@ def published_target() -> tuple[str, str]:
 				"industry_name": INDUSTRY_NAME,
 				"description": "Owner-run shops.",
 				"attributes": [{"attribute_key": "outlets", "label": "Outlets", "data_type": "Int"}],
+				"pain_points": [{"pain_point": fixture_pain_point()}],
 			}
 		)
 		publish(industry)

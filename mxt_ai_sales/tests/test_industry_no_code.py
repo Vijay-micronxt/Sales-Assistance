@@ -57,6 +57,8 @@ class TestNewIndustryWithoutCode(FrappeTestCase):
 				"doctype": "AIS Product",
 				"product_name": "Test Maintenance Module",
 				"product_type": "Software",
+				"description": "Maintenance planning module",
+				"capabilities": [{"capability": "Preventive maintenance schedules"}],
 				"claims": [{"claim": "Schedules preventive maintenance"}],
 			}
 		)
@@ -137,11 +139,19 @@ class TestNewIndustryWithoutCode(FrappeTestCase):
 			parent.save()
 
 	def test_publish_requires_published_references(self):
-		pain = make({"doctype": "AIS Pain Point", "title": "Test Draft Pain", "statement": "Not yet published"})
+		pain = make(
+			{
+				"doctype": "AIS Pain Point",
+				"title": "Test Draft Pain",
+				"statement": "Not yet published",
+				"detection_signals": [{"signal": "Signal", "source_hint": "Website"}],
+			}
+		)
 		industry = make(
 			{
 				"doctype": "AIS Industry Profile",
 				"industry_name": "Test Industry With Draft Pain",
+				"attributes": [{"attribute_key": "branch_count", "label": "Branches", "data_type": "Int"}],
 				"pain_points": [{"pain_point": pain.name}],
 			}
 		)

@@ -69,6 +69,26 @@ def make(data: dict, key: str = "admin"):
 		return frappe.get_doc(data).insert()
 
 
+FIXTURE_PAIN = "Test Fixture Pain"
+
+
+def fixture_pain_point() -> str:
+	"""A published pain point for fixtures; a top-level industry needs one to publish."""
+	name = frappe.db.get_value("AIS Pain Point", {"title": FIXTURE_PAIN}, "name")
+	if not name:
+		doc = make(
+			{
+				"doctype": "AIS Pain Point",
+				"title": FIXTURE_PAIN,
+				"statement": "Manual work slows the team down",
+				"detection_signals": [{"signal": "Mentions spreadsheets", "source_hint": "Website"}],
+			}
+		)
+		publish(doc)
+		name = doc.name
+	return name
+
+
 PUBLISH_ORDER = (
 	"AIS Pain Point",
 	"AIS Communication Policy",

@@ -45,7 +45,7 @@ One row per industry on the site, with what we already have in AI Sales.
 | Retail & Omnichannel | Fashion stores, supermarkets, lifestyle brands, chain stores, omnichannel retailers | **Apparel pack published**; supermarkets and lifestyle chains not yet covered |
 | Distribution & Wholesale | Distributors and wholesalers with dealer networks and field sales | **Pack written** (`distribution_wholesale`), not yet loaded |
 | Hospitality, Cafeteria & Campus Commerce | Food courts, corporate and campus cafeterias | To build |
-| Institutions, Tourism & Public Venues | Temples, tourism destinations, events, craft villages, public venues | To build |
+| Institutions, Tourism & Public Venues | Temples, tourism destinations, events, craft villages, public venues | **Pack written** (`public_venues`), not yet loaded |
 | Construction & Project Operations | Construction and project companies | To build |
 | Parking & Mobility | Parking operators at malls, hospitals, apartments, campuses, tourism spots, event venues | To build |
 | Education, Schools & Campuses | Schools, colleges and campuses | To build |
@@ -111,6 +111,6 @@ One row per industry on the site, with what we already have in AI Sales.
 ## Suggested order for new packs
 
 1. ~~**Distribution & Wholesale.**~~ Written as `distribution_wholesale`.
-2. **Institutions, Tourism & Public Venues.** Temples were already on our list, and there's a case study.
+2. ~~**Institutions, Tourism & Public Venues.**~~ Written as `public_venues`.
 3. **Parking & Mobility.** It's a distinct product (ParkNXT) with the strongest proof point.
 4. Then Education, Hospitality and Construction.

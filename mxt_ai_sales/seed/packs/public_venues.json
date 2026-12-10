@@ -1,0 +1,950 @@
+{
+ "name": "public_venues",
+ "title": "Tourism and Public Venues (Ticketing)",
+ "description": "Temples and religious trusts, tourist sites and museums, event organisers and craft villages, from micronxt.com and MicroNXT's high-footfall ticketing projects. Review, then publish.",
+ "requires": [
+  "baseline",
+  "micronxt_offerings"
+ ],
+ "records": [
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Queues at entry and ticket counters",
+    "statement": "On weekends, holidays and festival days, visitors wait a long time at entry, ticket and offering counters, and some leave without buying.",
+    "detection_signals": [
+     {
+      "signal": "Reviews mention long queues or waiting at the counter",
+      "source_hint": "Public Directory"
+     },
+     {
+      "signal": "Popular destination or busy festival calendar",
+      "source_hint": "Website"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Counter cash not reconciled by shift",
+    "statement": "Several counters take cash, UPI and cards, and the takings are matched by hand at the end of the day, so shortfalls are found late or not at all.",
+    "detection_signals": [
+     {
+      "signal": "Several ticket or offering counters",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Accounts team counts cash at day end",
+      "source_hint": "Conversation"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Paper tickets not fully accounted for",
+    "statement": "Tickets are printed rolls or handwritten receipts, so there is no reliable count of tickets sold against money collected.",
+    "detection_signals": [
+     {
+      "signal": "Photos show printed paper tickets or receipt books",
+      "source_hint": "Social Profile"
+     },
+     {
+      "signal": "No online or QR tickets offered",
+      "source_hint": "Website"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "No daily view of footfall and collections",
+    "statement": "Trustees, managers or owners learn the day's visitors and collections only from a register or a call, and cannot compare days or counters.",
+    "detection_signals": [
+     {
+      "signal": "Several entry points, counters or sites",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Management asks counters for figures by phone",
+      "source_hint": "Conversation"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Stall and vendor settlements worked out by hand",
+    "statement": "Stalls, artisans or vendors sell on site, and each one's sales, commission and payout are worked out by hand at the end of the day or event.",
+    "detection_signals": [
+     {
+      "signal": "Hosts stalls, artisans or food vendors",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Runs fairs, exhibitions or melas",
+      "source_hint": "Social Profile"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Seva and donation bookings on paper",
+    "statement": "Seva, pooja and donation bookings are written in registers or taken by phone, receipts are handwritten, and devotees cannot book or pay ahead.",
+    "detection_signals": [
+     {
+      "signal": "Lists sevas or poojas with prices but no online booking",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Asks devotees to call or visit to book",
+      "source_hint": "Website"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Venue parking collected by hand",
+    "statement": "Parking at the venue is run on paper slips or cash, so collections leak and vehicles queue at the gate on busy days.",
+    "detection_signals": [
+     {
+      "signal": "Large parking area or paid parking mentioned",
+      "source_hint": "Public Directory"
+     },
+     {
+      "signal": "Reviews mention parking trouble",
+      "source_hint": "Public Directory"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Visitors cannot get tickets or updates on WhatsApp",
+    "statement": "Visitors ask for timings, tickets and event news on the phone, and there is no way to send tickets or updates to those who want them.",
+    "detection_signals": [
+     {
+      "signal": "Phone number listed for enquiries only",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Many visitor questions in reviews or social comments",
+      "source_hint": "Social Profile"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Industry Profile",
+   "match": [
+    "industry_name"
+   ],
+   "data": {
+    "industry_name": "Tourism and Public Venues",
+    "description": "High-footfall venues that sell entry, tickets or services at counters: temples and religious trusts, tourist sites and museums, event and exhibition organisers, and craft villages and haats. Many counters, cash and UPI, festival and holiday peaks, and stalls or vendors to settle.",
+    "agent_guidance": "Talk to the trustee, secretary, general manager or owner about queues at counters, matching each counter's takings, tickets that are not accounted for, a daily view of footfall and collections, stall settlements, and parking. Be respectful with religious institutions: never comment on beliefs or rituals, and talk only about counters, bookings, receipts and visitors. Trusts and committees decide slowly and as a group; government-run bodies usually buy through a public tender, so ask how they buy before proposing anything. Never contact a venue during its main festival or peak season, and never promise a revenue figure or an end to queues.",
+    "attributes": [
+     {
+      "attribute_key": "venue_type",
+      "label": "Venue type",
+      "data_type": "Select",
+      "required": 0,
+      "options": "Temple or religious trust\nTourist site or museum\nEvent or exhibition venue\nCraft village or haat\nOther"
+     },
+     {
+      "attribute_key": "managed_by",
+      "label": "Managed by",
+      "data_type": "Select",
+      "required": 0,
+      "options": "Private trust\nSociety or committee\nPrivate company\nGovernment or board"
+     },
+     {
+      "attribute_key": "daily_footfall",
+      "label": "Visitors on a normal day",
+      "data_type": "Int",
+      "required": 0
+     },
+     {
+      "attribute_key": "peak_footfall",
+      "label": "Visitors on a peak day",
+      "data_type": "Int",
+      "required": 0
+     },
+     {
+      "attribute_key": "ticket_counters",
+      "label": "Ticket or offering counters",
+      "data_type": "Int",
+      "required": 0
+     },
+     {
+      "attribute_key": "has_entry_ticket",
+      "label": "Charges for entry or services",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "sells_online_tickets",
+      "label": "Sells tickets or bookings online",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "current_ticketing",
+      "label": "Current ticketing or billing system",
+      "data_type": "Data",
+      "required": 0
+     },
+     {
+      "attribute_key": "has_stalls",
+      "label": "Has stalls or vendors on site",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "stall_count",
+      "label": "Stalls or vendors",
+      "data_type": "Int",
+      "required": 0
+     },
+     {
+      "attribute_key": "has_paid_parking",
+      "label": "Runs paid parking",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "uses_erp",
+      "label": "Uses an ERP",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "city_tier",
+      "label": "City tier",
+      "data_type": "Select",
+      "required": 0,
+      "options": "Tier 1\nTier 2\nTier 3"
+     },
+     {
+      "attribute_key": "has_website",
+      "label": "Has a website",
+      "data_type": "Check",
+      "required": 0
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "Queues at entry and ticket counters",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Counter cash not reconciled by shift",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Paper tickets not fully accounted for",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "No daily view of footfall and collections",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Stall and vendor settlements worked out by hand",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Seva and donation bookings on paper",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Venue parking collected by hand",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Visitors cannot get tickets or updates on WhatsApp",
+      "relevance": "Low"
+     }
+    ],
+    "buyer_personas": [
+     {
+      "persona_title": "Trustee, secretary or general manager",
+      "authority": "Decision Maker",
+      "goals": "Transparent collections and fewer complaints from visitors",
+      "objections": "The committee must agree; past software did not work"
+     },
+     {
+      "persona_title": "Accounts officer",
+      "authority": "Influencer",
+      "goals": "Counter takings that match the bank, with clean receipts",
+      "objections": "Staff are used to the current registers"
+     },
+     {
+      "persona_title": "Operations or administration manager",
+      "authority": "User",
+      "goals": "Short queues on peak days and fewer disputes at counters",
+      "objections": "Training counter staff before the season"
+     },
+     {
+      "persona_title": "Procurement or IT officer",
+      "authority": "Gatekeeper",
+      "goals": "A purchase that follows the body's rules",
+      "objections": "Tender or approval process"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Communication Policy",
+   "match": [
+    "policy_name"
+   ],
+   "data": {
+    "policy_name": "Public Venues Outreach",
+    "scope": "Industry",
+    "industry": "Tourism and Public Venues",
+    "parent_policy": "Baseline Outreach Policy",
+    "timezone": "Asia/Kolkata",
+    "send_window_start": "10:30",
+    "send_window_end": "17:00",
+    "approval_mode": "Every Message",
+    "send_mon": 1,
+    "send_tue": 1,
+    "send_wed": 1,
+    "send_thu": 1,
+    "send_fri": 1,
+    "send_sat": 0,
+    "send_sun": 0,
+    "disclosures": "Mention how we found the venue. Write to the office or management, never to devotees or visitors.",
+    "channel_rules": [
+     {
+      "channel": "Email",
+      "daily_cap": 20,
+      "cooldown_hours": 168,
+      "consent_basis": "Legitimate Interest"
+     },
+     {
+      "channel": "Phone",
+      "daily_cap": 15,
+      "cooldown_hours": 168,
+      "consent_basis": "Legitimate Interest"
+     },
+     {
+      "channel": "WhatsApp",
+      "daily_cap": 10,
+      "cooldown_hours": 240,
+      "consent_basis": "Explicit Opt-in"
+     }
+    ],
+    "banned_claims": [
+     {
+      "phrase": "guaranteed revenue increase",
+      "reason": "Cannot be promised"
+     },
+     {
+      "phrase": "zero leakage",
+      "reason": "Cannot be promised"
+     },
+     {
+      "phrase": "no more queues",
+      "reason": "Cannot be promised"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Industry Profile",
+   "match": [
+    "industry_name"
+   ],
+   "data": {
+    "industry_name": "Tourism and Public Venues",
+    "default_policy": "Public Venues Outreach"
+   }
+  },
+  {
+   "doctype": "AIS Business Category",
+   "match": [
+    "category_name",
+    "industry"
+   ],
+   "data": {
+    "category_name": "Temple and Religious Trust",
+    "industry": "Tourism and Public Venues",
+    "guidance": "A temple, gurudwara, church or other religious body run by a trust, committee or board. Offering, seva and prasadam counters, donation receipts, and very large crowds on festival days. Decisions are made by trustees, often slowly.",
+    "size_bands": [
+     {
+      "band_label": "Small",
+      "min_employees": 10,
+      "max_employees": 50,
+      "min_annual_revenue": 10000000,
+      "max_annual_revenue": 100000000
+     },
+     {
+      "band_label": "Large",
+      "min_employees": 51,
+      "max_employees": 1000,
+      "min_annual_revenue": 100000001,
+      "max_annual_revenue": 5000000000
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "Queues at entry and ticket counters",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Counter cash not reconciled by shift",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Seva and donation bookings on paper",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "No daily view of footfall and collections",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Venue parking collected by hand",
+      "relevance": "Medium"
+     }
+    ],
+    "attributes": [
+     {
+      "attribute_key": "venue_type",
+      "expected_value": "Temple or religious trust"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Business Category",
+   "match": [
+    "category_name",
+    "industry"
+   ],
+   "data": {
+    "category_name": "Tourist Site and Museum",
+    "industry": "Tourism and Public Venues",
+    "guidance": "A fort, palace, park, zoo, museum or other attraction that charges for entry, cameras or activities. Weekend and holiday peaks, several gates, and often paid parking.",
+    "size_bands": [
+     {
+      "band_label": "Small",
+      "min_employees": 10,
+      "max_employees": 60,
+      "min_annual_revenue": 5000000,
+      "max_annual_revenue": 100000000
+     },
+     {
+      "band_label": "Large",
+      "min_employees": 61,
+      "max_employees": 500,
+      "min_annual_revenue": 100000001,
+      "max_annual_revenue": 1000000000
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "Queues at entry and ticket counters",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Paper tickets not fully accounted for",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "No daily view of footfall and collections",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Venue parking collected by hand",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Visitors cannot get tickets or updates on WhatsApp",
+      "relevance": "Medium"
+     }
+    ],
+    "attributes": [
+     {
+      "attribute_key": "venue_type",
+      "expected_value": "Tourist site or museum"
+     },
+     {
+      "attribute_key": "has_entry_ticket",
+      "expected_value": "1"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Business Category",
+   "match": [
+    "category_name",
+    "industry"
+   ],
+   "data": {
+    "category_name": "Event and Exhibition Organiser",
+    "industry": "Tourism and Public Venues",
+    "guidance": "Runs fairs, expos, melas, festivals or exhibitions with paid entry and many stalls. Short, intense events where ticketing and stall settlement have to work from the first hour.",
+    "size_bands": [
+     {
+      "band_label": "Small",
+      "min_employees": 5,
+      "max_employees": 50,
+      "min_annual_revenue": 10000000,
+      "max_annual_revenue": 300000000
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "Queues at entry and ticket counters",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Stall and vendor settlements worked out by hand",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Counter cash not reconciled by shift",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Visitors cannot get tickets or updates on WhatsApp",
+      "relevance": "Medium"
+     }
+    ],
+    "attributes": [
+     {
+      "attribute_key": "venue_type",
+      "expected_value": "Event or exhibition venue"
+     },
+     {
+      "attribute_key": "has_stalls",
+      "expected_value": "1"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Business Category",
+   "match": [
+    "category_name",
+    "industry"
+   ],
+   "data": {
+    "category_name": "Craft Village and Haat",
+    "industry": "Tourism and Public Venues",
+    "guidance": "A craft village, haat or artisan market where many artisans and vendors sell to visitors, often with an entry fee. Each stall's sales and the venue's share are settled regularly.",
+    "size_bands": [
+     {
+      "band_label": "Small",
+      "min_employees": 5,
+      "max_employees": 80,
+      "min_annual_revenue": 5000000,
+      "max_annual_revenue": 200000000
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "Stall and vendor settlements worked out by hand",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Counter cash not reconciled by shift",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Paper tickets not fully accounted for",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "No daily view of footfall and collections",
+      "relevance": "Medium"
+     }
+    ],
+    "attributes": [
+     {
+      "attribute_key": "venue_type",
+      "expected_value": "Craft village or haat"
+     },
+     {
+      "attribute_key": "has_stalls",
+      "expected_value": "1"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Scoring Model",
+   "match": [
+    "model_name"
+   ],
+   "data": {
+    "model_name": "Public Venue Fit",
+    "industry": "Tourism and Public Venues",
+    "qualify_threshold": 60,
+    "nurture_threshold": 35,
+    "description": "Favours busy venues with several paid counters and no online ticketing, run by a trust, society or company rather than a body that must tender.",
+    "scoring_rules": [
+     {
+      "attribute_key": "daily_footfall",
+      "operator": "gte",
+      "value": "2000",
+      "weight": 20
+     },
+     {
+      "attribute_key": "ticket_counters",
+      "operator": "gte",
+      "value": "2",
+      "weight": 15
+     },
+     {
+      "attribute_key": "has_entry_ticket",
+      "operator": "eq",
+      "value": "1",
+      "weight": 10
+     },
+     {
+      "attribute_key": "sells_online_tickets",
+      "operator": "eq",
+      "value": "0",
+      "weight": 10
+     },
+     {
+      "attribute_key": "uses_erp",
+      "operator": "eq",
+      "value": "0",
+      "weight": 10
+     },
+     {
+      "attribute_key": "has_paid_parking",
+      "operator": "eq",
+      "value": "1",
+      "weight": 10
+     },
+     {
+      "attribute_key": "managed_by",
+      "operator": "in",
+      "value": "Private trust, Society or committee, Private company",
+      "weight": 15
+     },
+     {
+      "attribute_key": "city_tier",
+      "operator": "in",
+      "value": "Tier 1, Tier 2",
+      "weight": 5
+     },
+     {
+      "attribute_key": "has_website",
+      "operator": "eq",
+      "value": "1",
+      "weight": 5
+     }
+    ],
+    "qualification_criteria": [
+     {
+      "question": "Who approves a purchase like this: the owner, the trustees, or a committee?",
+      "mandatory": 1,
+      "disqualifier": 0
+     },
+     {
+      "question": "Must the purchase go through a public tender, and is one open?",
+      "mandatory": 1,
+      "disqualifier": 0
+     },
+     {
+      "question": "Does the venue take payment at two or more counters?",
+      "mandatory": 0,
+      "disqualifier": 0
+     },
+     {
+      "question": "Can the rollout finish before the next festival or peak season?",
+      "mandatory": 0,
+      "disqualifier": 0
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Tourism and Public Venues",
+    "business_category": null,
+    "pain_point": "Queues at entry and ticket counters",
+    "priority": 90,
+    "pitch_angle": "Bill a ticket in seconds at every counter, and add a kiosk for the peak days.",
+    "products": [
+     {
+      "product": "StoreNXT POS",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Kiosk and Self-Service",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Tourism and Public Venues",
+    "business_category": null,
+    "pain_point": "Counter cash not reconciled by shift",
+    "priority": 90,
+    "pitch_angle": "Take UPI, card and cash at the counter, and see each shift's takings match the bank.",
+    "products": [
+     {
+      "product": "MicroNXT Payments and Pay-by-Link",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Owner Dashboards and Reports",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Tourism and Public Venues",
+    "business_category": null,
+    "pain_point": "Paper tickets not fully accounted for",
+    "priority": 85,
+    "pitch_angle": "Issue every ticket from the system, so each one is counted against the money collected.",
+    "products": [
+     {
+      "product": "StoreNXT POS",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Owner Dashboards and Reports",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Tourism and Public Venues",
+    "business_category": null,
+    "pain_point": "No daily view of footfall and collections",
+    "priority": 80,
+    "pitch_angle": "Footfall and collections for every counter, on one screen each evening.",
+    "products": [
+     {
+      "product": "MicroNXT Owner Dashboards and Reports",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT AI Assistant for ERPNext",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Tourism and Public Venues",
+    "business_category": null,
+    "pain_point": "Venue parking collected by hand",
+    "priority": 75,
+    "pitch_angle": "Ticket every vehicle at the gate, with passes for staff and regular visitors.",
+    "products": [
+     {
+      "product": "ParkNXT Parking Management",
+      "role": "Primary"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Tourism and Public Venues",
+    "business_category": null,
+    "pain_point": "Visitors cannot get tickets or updates on WhatsApp",
+    "priority": 60,
+    "pitch_angle": "Send tickets, timings and event news on WhatsApp to visitors who ask for them.",
+    "products": [
+     {
+      "product": "MicroNXT WhatsApp Automation and Flows",
+      "role": "Primary"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Tourism and Public Venues",
+    "business_category": "Temple and Religious Trust (Tourism and Public Venues)",
+    "pain_point": "Seva and donation bookings on paper",
+    "priority": 90,
+    "pitch_angle": "Let devotees book sevas ahead, pay by link and receive the receipt on WhatsApp.",
+    "products": [
+     {
+      "product": "MicroNXT Payments and Pay-by-Link",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT WhatsApp Automation and Flows",
+      "role": "Supporting"
+     },
+     {
+      "product": "StoreNXT POS",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Tourism and Public Venues",
+    "business_category": "Tourist Site and Museum (Tourism and Public Venues)",
+    "pain_point": "Queues at entry and ticket counters",
+    "priority": 95,
+    "pitch_angle": "Let visitors buy their own tickets at a kiosk, so the counters handle only the rest.",
+    "products": [
+     {
+      "product": "MicroNXT Kiosk and Self-Service",
+      "role": "Primary"
+     },
+     {
+      "product": "StoreNXT POS",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Tourism and Public Venues",
+    "business_category": "Event and Exhibition Organiser (Tourism and Public Venues)",
+    "pain_point": "Stall and vendor settlements worked out by hand",
+    "priority": 85,
+    "pitch_angle": "Bill every stall through the system, and settle each one from its own sales.",
+    "products": [
+     {
+      "product": "StoreNXT POS",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Payments and Pay-by-Link",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Tourism and Public Venues",
+    "business_category": "Craft Village and Haat (Tourism and Public Venues)",
+    "pain_point": "Stall and vendor settlements worked out by hand",
+    "priority": 90,
+    "pitch_angle": "Each artisan's sales and payout, worked out by the system instead of a ledger.",
+    "products": [
+     {
+      "product": "StoreNXT POS",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Payments and Pay-by-Link",
+      "role": "Supporting"
+     }
+    ]
+   }
+  }
+ ]
+}

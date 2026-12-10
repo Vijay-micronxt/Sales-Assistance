@@ -15,10 +15,10 @@ class TestSeedPacks(FrappeTestCase):
 		ensure_users()
 
 	def test_packs_present(self):
-		self.assertEqual(set(available_packs()), {"baseline", "tiles_sanitaryware", "healthcare_b2b", "micronxt_offerings", "apparel_retail", "distribution_wholesale"})
+		self.assertEqual(set(available_packs()), {"baseline", "tiles_sanitaryware", "healthcare_b2b", "micronxt_offerings", "apparel_retail", "distribution_wholesale", "public_venues"})
 
 	def test_load_twice_changes_nothing(self):
-		for name in ("tiles_sanitaryware", "healthcare_b2b", "micronxt_offerings", "apparel_retail", "distribution_wholesale"):
+		for name in ("tiles_sanitaryware", "healthcare_b2b", "micronxt_offerings", "apparel_retail", "distribution_wholesale", "public_venues"):
 			first = load_pack(name)
 			self.assertIn(name, first["packs"])
 			second = load_pack(name)
@@ -67,7 +67,7 @@ class TestSeedPacks(FrappeTestCase):
 		offered = {r["data"]["product_name"] for r in read_pack("micronxt_offerings")["records"]}
 		self.assertTrue(offered)
 		self.assertFalse(any(name.startswith("Sample") for name in offered))
-		for name in ("apparel_retail", "tiles_sanitaryware", "distribution_wholesale"):
+		for name in ("apparel_retail", "tiles_sanitaryware", "distribution_wholesale", "public_venues"):
 			pack = read_pack(name)
 			self.assertIn("micronxt_offerings", pack["requires"], name)
 			mapped = {
@@ -86,6 +86,9 @@ class TestSeedPacks(FrappeTestCase):
 
 	def test_distribution_pack_publishes_in_order(self):
 		self.assert_publishes_in_order("distribution_wholesale")
+
+	def test_public_venues_pack_publishes_in_order(self):
+		self.assert_publishes_in_order("public_venues")
 
 	def assert_publishes_in_order(self, pack_name):
 		# The order the README gives: pain points, policy, industry, categories, then the rest.

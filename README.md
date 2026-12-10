@@ -104,14 +104,15 @@ bench --site <site> execute mxt_ai_sales.seed.load_pack --kwargs '{"name": "heal
 | `micronxt_offerings` | MicroNXT and StoreNXT's real products and services, written from delivered projects: ERPNext implementation, StoreNXT POS, RFID store suite, owner dashboards, loyalty and WhatsApp, mobile sales and partner app, AI assistant. Claims load unapproved. |
 | `apparel_retail` | Clothing, saree and textile stores and their wholesalers: industry, eight pain points, three categories (single showroom, multi-branch, wholesaler), scoring model, outreach policy and solution mappings to the real offerings. The first target for Lead Discovery ([plan](docs/lead-discovery-plan.md)). |
 | `distribution_wholesale` | Distributors, wholesalers and super stockists with dealer networks and field sales: industry, eight pain points (dealer orders, credit limits, collections, salesman visibility, stock, Tally, schemes, serial numbers), three categories (consumer goods distributor, electrical and hardware wholesaler, brand super stockist), scoring model, outreach policy and solution mappings to the real offerings. |
+| `public_venues` | Temples and religious trusts, tourist sites and museums, event and exhibition organisers, and craft villages: industry, eight pain points (counter queues, shift cash, paper tickets, daily footfall and collections, stall settlements, seva bookings, parking, visitor WhatsApp), four categories, scoring model, an outreach policy that writes only to the venue's office and stays away from festival seasons, and solution mappings to the real offerings. |
 
 How packs behave:
 
 - Records are created as **Draft** and nothing is published.
 - Every seeded product claim is **unapproved**. The `baseline` and
   `healthcare_b2b` packs still use "Sample:" products; `micronxt_offerings`,
-  `tiles_sanitaryware`, `apparel_retail` and `distribution_wholesale` use the
-  real offerings.
+  `tiles_sanitaryware`, `apparel_retail`, `distribution_wholesale` and
+  `public_venues` use the real offerings.
 - Loading is idempotent. Running a pack again updates matching Drafts and
   leaves Published or Retired records alone. To take an update for a published
   record, **Revise** it first (which turns it back into a Draft), load the pack,

@@ -1,0 +1,868 @@
+{
+ "name": "distribution_wholesale",
+ "title": "Distribution and Wholesale (Dealer Sales)",
+ "description": "Distributors, wholesalers and super stockists with dealer networks and field sales, from micronxt.com and MicroNXT's dealer-sales projects. Review, then publish.",
+ "requires": [
+  "baseline",
+  "micronxt_offerings"
+ ],
+ "records": [
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Dealer orders taken by phone and WhatsApp",
+    "statement": "Retailer and dealer orders arrive by phone calls, WhatsApp messages and salesmen's notebooks, and are typed in again at the office, so orders are missed or keyed wrong.",
+    "detection_signals": [
+     {
+      "signal": "Asks retailers to send orders on WhatsApp",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Lists a phone number for orders but no ordering app or portal",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Office staff re-enter orders from salesmen",
+      "source_hint": "Conversation"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Credit given beyond limits",
+    "statement": "Goods go out to dealers who are already over their credit limit, because nobody checks the balance before the order is dispatched.",
+    "detection_signals": [
+     {
+      "signal": "Supplies many small retailers on credit",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Owner personally approves credit by phone",
+      "source_hint": "Conversation"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Collections followed up late",
+    "statement": "Outstanding payments are chased late and by hand, so money stays with dealers for weeks and cash runs short for purchases.",
+    "detection_signals": [
+     {
+      "signal": "Collections handled by the owner or salesmen in person",
+      "source_hint": "Conversation"
+     },
+     {
+      "signal": "Large dealer network across several districts",
+      "source_hint": "Website"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "No view of salesman visits and orders",
+    "statement": "The owner cannot see which salesman visited which outlet, what was ordered and what was missed, until the end of the day or week.",
+    "detection_signals": [
+     {
+      "signal": "Field sales team of several salesmen",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Hiring sales executives or field staff",
+      "source_hint": "Social Profile"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Stock-outs and excess at the godown",
+    "statement": "Fast lines run out while slow lines pile up in the godown, because reorders are guessed rather than based on what dealers are buying.",
+    "detection_signals": [
+     {
+      "signal": "Several brands or many product lines",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Large or multiple godowns",
+      "source_hint": "Public Directory"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Serial numbers and warranty not tracked",
+    "statement": "Serial numbers are not captured at dispatch, so warranty claims, returns and brand claims are hard to prove.",
+    "detection_signals": [
+     {
+      "signal": "Distributes appliances, electronics or branded electrical goods",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Handles warranty or service returns",
+      "source_hint": "Conversation"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Trade schemes worked out by hand",
+    "statement": "Brand schemes, slab discounts and free-goods offers are calculated in spreadsheets, so dealers dispute bills and brand claims are delayed.",
+    "detection_signals": [
+     {
+      "signal": "Distributor for several consumer brands",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Mentions schemes or offers for retailers",
+      "source_hint": "Social Profile"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Billing in Tally, stock in spreadsheets",
+    "statement": "Invoices are made in Tally while stock, orders and dealer balances are kept in spreadsheets, so nothing matches without a day of reconciling.",
+    "detection_signals": [
+     {
+      "signal": "Job posts ask for Tally operators",
+      "source_hint": "Social Profile"
+     },
+     {
+      "signal": "No ERP or distributor management system mentioned",
+      "source_hint": "Website"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Industry Profile",
+   "match": [
+    "industry_name"
+   ],
+   "data": {
+    "industry_name": "Distribution and Wholesale",
+    "description": "Distributors, wholesalers and super stockists that buy from brands and supply retailers, dealers and contractors through a field sales team. Many dealers on credit, daily orders, brand schemes, and collections that decide the cash cycle.",
+    "agent_guidance": "Talk to the owner about dealer orders that arrive by phone and WhatsApp, credit limits, collections and outstanding days, what salesmen do in the field, and stock for fast and slow lines. Most businesses are family-run and the owner decides; the accounts head influences anything that touches credit and Tally. Month-end and quarter-end are the busiest days for billing and brand targets; suggest a meeting in the middle of the month. Never promise a collection figure, a fall in bad debt or a sales increase.",
+    "attributes": [
+     {
+      "attribute_key": "product_line",
+      "label": "Main product line",
+      "data_type": "Select",
+      "required": 0,
+      "options": "FMCG and packaged foods\nConsumer durables and electronics\nElectrical and lighting\nHardware, tools and paints\nOther"
+     },
+     {
+      "attribute_key": "brand_count",
+      "label": "Brands distributed",
+      "data_type": "Int",
+      "required": 0
+     },
+     {
+      "attribute_key": "dealer_count",
+      "label": "Active dealers and retailers",
+      "data_type": "Int",
+      "required": 0
+     },
+     {
+      "attribute_key": "salesman_count",
+      "label": "Field salesmen",
+      "data_type": "Int",
+      "required": 0
+     },
+     {
+      "attribute_key": "godown_count",
+      "label": "Godowns",
+      "data_type": "Int",
+      "required": 0
+     },
+     {
+      "attribute_key": "sku_count",
+      "label": "Items stocked (SKUs)",
+      "data_type": "Int",
+      "required": 0
+     },
+     {
+      "attribute_key": "current_software",
+      "label": "Current billing software",
+      "data_type": "Data",
+      "required": 0
+     },
+     {
+      "attribute_key": "uses_tally",
+      "label": "Accounts in Tally",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "uses_erp",
+      "label": "Uses an ERP",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "has_dealer_app",
+      "label": "Has a dealer or salesman app",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "tracks_serials",
+      "label": "Sells serial-numbered goods",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "annual_turnover_cr",
+      "label": "Annual turnover",
+      "data_type": "Float",
+      "required": 0,
+      "unit": "INR crore"
+     },
+     {
+      "attribute_key": "city_tier",
+      "label": "City tier",
+      "data_type": "Select",
+      "required": 0,
+      "options": "Tier 1\nTier 2\nTier 3"
+     },
+     {
+      "attribute_key": "has_website",
+      "label": "Has a website",
+      "data_type": "Check",
+      "required": 0
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "Dealer orders taken by phone and WhatsApp",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Credit given beyond limits",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Collections followed up late",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "No view of salesman visits and orders",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Stock-outs and excess at the godown",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Billing in Tally, stock in spreadsheets",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Trade schemes worked out by hand",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Serial numbers and warranty not tracked",
+      "relevance": "Medium"
+     }
+    ],
+    "buyer_personas": [
+     {
+      "persona_title": "Owner or managing partner",
+      "authority": "Decision Maker",
+      "goals": "Faster collections, control over credit, and growth with the brands they carry",
+      "objections": "Salesmen and dealers will not use an app"
+     },
+     {
+      "persona_title": "Accounts or credit head",
+      "authority": "Influencer",
+      "goals": "Dealer balances that match, and GST filing without double entry",
+      "objections": "Moving years of Tally data"
+     },
+     {
+      "persona_title": "Sales manager",
+      "authority": "Influencer",
+      "goals": "Orders from every beat, and targets met for each brand",
+      "objections": "More reporting for the field team"
+     },
+     {
+      "persona_title": "Godown or operations manager",
+      "authority": "User",
+      "goals": "Right stock, dispatched on time",
+      "objections": "Extra scanning at dispatch"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Communication Policy",
+   "match": [
+    "policy_name"
+   ],
+   "data": {
+    "policy_name": "Distribution Outreach",
+    "scope": "Industry",
+    "industry": "Distribution and Wholesale",
+    "parent_policy": "Baseline Outreach Policy",
+    "timezone": "Asia/Kolkata",
+    "send_window_start": "10:30",
+    "send_window_end": "18:00",
+    "approval_mode": "Every Message",
+    "send_mon": 1,
+    "send_tue": 1,
+    "send_wed": 1,
+    "send_thu": 1,
+    "send_fri": 1,
+    "send_sat": 1,
+    "send_sun": 0,
+    "disclosures": "Mention how we found the business.",
+    "channel_rules": [
+     {
+      "channel": "Email",
+      "daily_cap": 30,
+      "cooldown_hours": 96,
+      "consent_basis": "Legitimate Interest"
+     },
+     {
+      "channel": "Phone",
+      "daily_cap": 20,
+      "cooldown_hours": 96,
+      "consent_basis": "Legitimate Interest"
+     },
+     {
+      "channel": "WhatsApp",
+      "daily_cap": 15,
+      "cooldown_hours": 168,
+      "consent_basis": "Explicit Opt-in"
+     }
+    ],
+    "banned_claims": [
+     {
+      "phrase": "guaranteed collections",
+      "reason": "Cannot be promised"
+     },
+     {
+      "phrase": "zero bad debt",
+      "reason": "Cannot be promised"
+     },
+     {
+      "phrase": "guaranteed sales increase",
+      "reason": "Cannot be promised"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Industry Profile",
+   "match": [
+    "industry_name"
+   ],
+   "data": {
+    "industry_name": "Distribution and Wholesale",
+    "default_policy": "Distribution Outreach"
+   }
+  },
+  {
+   "doctype": "AIS Business Category",
+   "match": [
+    "category_name",
+    "industry"
+   ],
+   "data": {
+    "category_name": "Consumer Goods Distributor",
+    "industry": "Distribution and Wholesale",
+    "guidance": "Distributes packaged foods, personal care or household goods for several brands to retailers on fixed beats. Salesmen visit outlets daily; schemes and brand claims matter; margins are thin, so collections and stock turns decide profit.",
+    "size_bands": [
+     {
+      "band_label": "Small",
+      "min_employees": 10,
+      "max_employees": 50,
+      "min_annual_revenue": 50000000,
+      "max_annual_revenue": 500000000
+     },
+     {
+      "band_label": "Mid",
+      "min_employees": 51,
+      "max_employees": 200,
+      "min_annual_revenue": 500000001,
+      "max_annual_revenue": 3000000000
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "Dealer orders taken by phone and WhatsApp",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "No view of salesman visits and orders",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Trade schemes worked out by hand",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Collections followed up late",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Stock-outs and excess at the godown",
+      "relevance": "Medium"
+     }
+    ],
+    "attributes": [
+     {
+      "attribute_key": "salesman_count",
+      "expected_value": "5"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Business Category",
+   "match": [
+    "category_name",
+    "industry"
+   ],
+   "data": {
+    "category_name": "Electrical and Hardware Wholesaler",
+    "industry": "Distribution and Wholesale",
+    "guidance": "Supplies electricians, contractors and retail counters with electrical, lighting, hardware or appliance lines from many brands. Thousands of SKUs, heavy credit to contractors, and serial numbers for warranty.",
+    "size_bands": [
+     {
+      "band_label": "Small",
+      "min_employees": 5,
+      "max_employees": 40,
+      "min_annual_revenue": 30000000,
+      "max_annual_revenue": 300000000
+     },
+     {
+      "band_label": "Mid",
+      "min_employees": 41,
+      "max_employees": 150,
+      "min_annual_revenue": 300000001,
+      "max_annual_revenue": 2000000000
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "Credit given beyond limits",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Collections followed up late",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Serial numbers and warranty not tracked",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Billing in Tally, stock in spreadsheets",
+      "relevance": "Medium"
+     }
+    ],
+    "attributes": [
+     {
+      "attribute_key": "sku_count",
+      "expected_value": "2000"
+     },
+     {
+      "attribute_key": "tracks_serials",
+      "expected_value": "1"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Business Category",
+   "match": [
+    "category_name",
+    "industry"
+   ],
+   "data": {
+    "category_name": "Brand Super Stockist",
+    "industry": "Distribution and Wholesale",
+    "guidance": "Appointed by a brand for a district or region and supplies the distributors below it. Few customers but large volumes, brand targets and reports, and big amounts outstanding at month-end.",
+    "size_bands": [
+     {
+      "band_label": "Mid",
+      "min_employees": 10,
+      "max_employees": 80,
+      "min_annual_revenue": 200000000,
+      "max_annual_revenue": 3000000000
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "Collections followed up late",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Stock-outs and excess at the godown",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Billing in Tally, stock in spreadsheets",
+      "relevance": "Medium"
+     }
+    ],
+    "attributes": [
+     {
+      "attribute_key": "brand_count",
+      "expected_value": "1"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Scoring Model",
+   "match": [
+    "model_name"
+   ],
+   "data": {
+    "model_name": "Distribution Fit",
+    "industry": "Distribution and Wholesale",
+    "qualify_threshold": 60,
+    "nurture_threshold": 35,
+    "description": "Favours distributors with a large dealer base and a field team, still on Tally without a dealer app, in Tier 1 and 2 cities.",
+    "scoring_rules": [
+     {
+      "attribute_key": "dealer_count",
+      "operator": "gte",
+      "value": "100",
+      "weight": 15
+     },
+     {
+      "attribute_key": "salesman_count",
+      "operator": "gte",
+      "value": "3",
+      "weight": 15
+     },
+     {
+      "attribute_key": "sku_count",
+      "operator": "gte",
+      "value": "500",
+      "weight": 5
+     },
+     {
+      "attribute_key": "uses_erp",
+      "operator": "eq",
+      "value": "0",
+      "weight": 15
+     },
+     {
+      "attribute_key": "uses_tally",
+      "operator": "eq",
+      "value": "1",
+      "weight": 10
+     },
+     {
+      "attribute_key": "has_dealer_app",
+      "operator": "eq",
+      "value": "0",
+      "weight": 10
+     },
+     {
+      "attribute_key": "annual_turnover_cr",
+      "operator": "between",
+      "value": "5, 300",
+      "weight": 15
+     },
+     {
+      "attribute_key": "city_tier",
+      "operator": "in",
+      "value": "Tier 1, Tier 2",
+      "weight": 10
+     },
+     {
+      "attribute_key": "has_website",
+      "operator": "eq",
+      "value": "1",
+      "weight": 5
+     }
+    ],
+    "qualification_criteria": [
+     {
+      "question": "Is the owner or a partner part of the software decision?",
+      "mandatory": 1,
+      "disqualifier": 0
+     },
+     {
+      "question": "Is the business GST registered?",
+      "mandatory": 1,
+      "disqualifier": 1
+     },
+     {
+      "question": "Does it supply at least 20 active dealers or retailers?",
+      "mandatory": 0,
+      "disqualifier": 0
+     },
+     {
+      "question": "Is a change of billing or dealer-order system planned in the next six months?",
+      "mandatory": 0,
+      "disqualifier": 0
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Distribution and Wholesale",
+    "business_category": null,
+    "pain_point": "Dealer orders taken by phone and WhatsApp",
+    "priority": 90,
+    "pitch_angle": "Let dealers and salesmen place orders straight into the system, without retyping.",
+    "products": [
+     {
+      "product": "StoreNXT Mobile Sales and Partner App",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT WhatsApp Automation and Flows",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Distribution and Wholesale",
+    "business_category": null,
+    "pain_point": "Credit given beyond limits",
+    "priority": 90,
+    "pitch_angle": "Check the dealer's credit limit before the order is accepted, not after dispatch.",
+    "products": [
+     {
+      "product": "StoreNXT Mobile Sales and Partner App",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT ERPNext Implementation",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Distribution and Wholesale",
+    "business_category": null,
+    "pain_point": "Collections followed up late",
+    "priority": 90,
+    "pitch_angle": "Send every dealer a payment link with the invoice, and a reminder on WhatsApp when it falls due.",
+    "products": [
+     {
+      "product": "MicroNXT Payments and Pay-by-Link",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT WhatsApp Automation and Flows",
+      "role": "Supporting"
+     },
+     {
+      "product": "MicroNXT Owner Dashboards and Reports",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Distribution and Wholesale",
+    "business_category": null,
+    "pain_point": "No view of salesman visits and orders",
+    "priority": 80,
+    "pitch_angle": "See each salesman's visits and orders by evening, outlet by outlet.",
+    "products": [
+     {
+      "product": "StoreNXT Mobile Sales and Partner App",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Owner Dashboards and Reports",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Distribution and Wholesale",
+    "business_category": null,
+    "pain_point": "Stock-outs and excess at the godown",
+    "priority": 75,
+    "pitch_angle": "Reorder from what dealers are actually buying, and spot slow lines early.",
+    "products": [
+     {
+      "product": "MicroNXT ERPNext Implementation",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT AI Assistant for ERPNext",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Distribution and Wholesale",
+    "business_category": null,
+    "pain_point": "Billing in Tally, stock in spreadsheets",
+    "priority": 75,
+    "pitch_angle": "One entry for orders, stock, dealer balances and GST, moved over from Tally.",
+    "products": [
+     {
+      "product": "MicroNXT ERPNext Implementation",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Owner Dashboards and Reports",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Distribution and Wholesale",
+    "business_category": "Consumer Goods Distributor (Distribution and Wholesale)",
+    "pain_point": "Trade schemes worked out by hand",
+    "priority": 80,
+    "pitch_angle": "Apply brand schemes and slab discounts on the bill, so dealers stop disputing them.",
+    "products": [
+     {
+      "product": "MicroNXT ERPNext Implementation",
+      "role": "Primary"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Distribution and Wholesale",
+    "business_category": "Electrical and Hardware Wholesaler (Distribution and Wholesale)",
+    "pain_point": "Serial numbers and warranty not tracked",
+    "priority": 85,
+    "pitch_angle": "Record serial numbers at dispatch, so every warranty claim can be traced.",
+    "products": [
+     {
+      "product": "MicroNXT ERPNext Implementation",
+      "role": "Primary"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Distribution and Wholesale",
+    "business_category": "Brand Super Stockist (Distribution and Wholesale)",
+    "pain_point": "Collections followed up late",
+    "priority": 95,
+    "pitch_angle": "Know every distributor's dues before month-end, and collect by link.",
+    "products": [
+     {
+      "product": "MicroNXT Payments and Pay-by-Link",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Owner Dashboards and Reports",
+      "role": "Supporting"
+     }
+    ]
+   }
+  }
+ ]
+}

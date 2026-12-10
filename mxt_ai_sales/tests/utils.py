@@ -67,3 +67,72 @@ def publish(doc, submitter: str = "admin", approver: str = "reviewer"):
 def make(data: dict, key: str = "admin"):
 	with as_user(key):
 		return frappe.get_doc(data).insert()
+
+
+FIXTURE_PAIN = "Test Fixture Pain"
+
+
+def fixture_pain_point() -> str:
+	"""A published pain point for fixtures; a top-level industry needs one to publish."""
+	name = frappe.db.get_value("AIS Pain Point", {"title": FIXTURE_PAIN}, "name")
+	if not name:
+		doc = make(
+			{
+				"doctype": "AIS Pain Point",
+				"title": FIXTURE_PAIN,
+				"statement": "Manual work slows the team down",
+				"detection_signals": [{"signal": "Mentions spreadsheets", "source_hint": "Website"}],
+			}
+		)
+		publish(doc)
+		name = doc.name
+	return name
+
+
+PUBLISH_ORDER = (
+	"AIS Pain Point",
+	"AIS Communication Policy",
+	"AIS Industry Profile",
+	"AIS Business Category",
+	"AIS Scoring Model",
+	"AIS Product",
+	"AIS Solution Mapping",
+)
+
+
+def find_pack_record(record: dict) -> str | None:
+	"""The name of the record a seed-pack entry loaded."""
+	data = record["data"]
+	if record["doctype"] == "AIS Solution Mapping":
+		filters = {"industry": data["industry"], "pain_point": data["pain_point"],
+			"business_category": data["business_category"] or ["is", "not set"]}
+	else:
+		filters = {f: data.get(f) for f in record["match"] if data.get(f)}
+	return frappe.db.get_value(record["doctype"], filters, "name")
+
+
+def publish_pack(pack_name: str) -> list[tuple[str, str]]:
+	"""Load a pack and publish it, and the offerings it uses, in the README's order.
+
+	Returns (doctype, name) for every record published or already live.
+	"""
+	from mxt_ai_sales.seed import load_pack, read_pack
+
+	load_pack(pack_name)
+	baseline = frappe.get_doc("AIS Communication Policy", "Baseline Outreach Policy")
+	if baseline.ais_status == "Draft":
+		publish(baseline)  # already published on a live site
+	records = read_pack(pack_name)["records"]
+	if "micronxt_offerings" in read_pack(pack_name).get("requires", []):
+		records = records + read_pack("micronxt_offerings")["records"]
+	done = []
+	for doctype in PUBLISH_ORDER:
+		for record in [r for r in records if r["doctype"] == doctype]:
+			name = find_pack_record(record)
+			if (doctype, name) in done:
+				continue
+			doc = frappe.get_doc(doctype, name)
+			if doc.ais_status == "Draft":
+				publish(doc)
+			done.append((doctype, name))
+	return done

@@ -92,24 +92,24 @@ From the server, the same packs load with:
 bench --site <site> execute mxt_ai_sales.seed.load_pack --kwargs '{"name": "tiles_sanitaryware"}'
 ```
 
-```bash
-bench --site <site> execute mxt_ai_sales.seed.load_pack --kwargs '{"name": "healthcare_b2b"}'
-```
-
 | Pack | What it contains |
 | --- | --- |
-| `baseline` | Global outreach and follow-up policies, two lead sources and three **sample** products. Loaded automatically by the packs below. |
+| `baseline` | Global outreach and follow-up policies and two lead sources. Loaded automatically by the packs below. |
 | `tiles_sanitaryware` | First target segment: dealers, distributors and project suppliers. Solution mappings use the real offerings from `micronxt_offerings`. |
-| `healthcare_b2b` | Selling operations software to clinics, labs, pharmacies and distributors as businesses. No patient-data attributes; the agent guidance and policy disclosures forbid patient data. |
 | `micronxt_offerings` | MicroNXT and StoreNXT's real products and services, written from delivered projects: ERPNext implementation, StoreNXT POS, RFID store suite, owner dashboards, loyalty and WhatsApp, mobile sales and partner app, AI assistant. Claims load unapproved. |
 | `apparel_retail` | Clothing, saree and textile stores and their wholesalers: industry, eight pain points, three categories (single showroom, multi-branch, wholesaler), scoring model, outreach policy and solution mappings to the real offerings. The first target for Lead Discovery ([plan](docs/lead-discovery-plan.md)). |
+| `distribution_wholesale` | Distributors, wholesalers and super stockists with dealer networks and field sales: industry, eight pain points (dealer orders, credit limits, collections, salesman visibility, stock, Tally, schemes, serial numbers), three categories (consumer goods distributor, electrical and hardware wholesaler, brand super stockist), scoring model, outreach policy and solution mappings to the real offerings. |
+| `public_venues` | Temples and religious trusts, tourist sites and museums, event and exhibition organisers, and craft villages: industry, eight pain points (counter queues, shift cash, paper tickets, daily footfall and collections, stall settlements, seva bookings, parking, visitor WhatsApp), four categories, scoring model, an outreach policy that writes only to the venue's office and stays away from festival seasons, and solution mappings to the real offerings. |
+| `parking_mobility` | Parking contractors and paid parking at malls, hospitals and residential communities: industry, eight pain points (gate leakage, queues, passes, shift collections, multi-site view, time disputes, revenue-share reports, cash-only gates), four categories, scoring model, outreach policy and solution mappings led by ParkNXT. |
+| `education_campuses` | Private school groups, colleges and campuses, and coaching institutes: industry, eight pain points (fees, parent messages, admission enquiries, separate tools, canteen and store cash, bookstore stock, transport, management view), three categories, scoring model, an outreach policy that writes only to the institution's office, and solution mappings to the real offerings. Holds no student or parent personal data. |
+| `hospitality_cafeteria` | Corporate cafeteria operators, food courts, and bakery and QSR chains: industry, eight pain points (meal-time queues, kitchen orders, employee meals, coupons and cash, consumption, outlet settlements, raw material, regulars), three categories, scoring model, an outreach policy that keeps away from meal service, and solution mappings to the real offerings. |
+| `construction_projects` | Building contractors, infrastructure subcontractors and real estate developers: industry, eight pain points (site bills, overruns, material issue, purchase approvals, petty cash, equipment, project view, subcontractor bills), three categories, scoring model, outreach policy and solution mappings led by BuildLedger. |
 
 How packs behave:
 
 - Records are created as **Draft** and nothing is published.
-- Every seeded product claim is **unapproved**. The `baseline` and
-  `healthcare_b2b` packs still use "Sample:" products; `micronxt_offerings`,
-  `tiles_sanitaryware` and `apparel_retail` use the real offerings.
+- Every seeded product claim is **unapproved**. All products come from
+  `micronxt_offerings`; no pack ships placeholder products.
 - Loading is idempotent. Running a pack again updates matching Drafts and
   leaves Published or Retired records alone. To take an update for a published
   record, **Revise** it first (which turns it back into a Draft), load the pack,
@@ -122,10 +122,31 @@ workspace). It explains every part in plain language, who does what, and how to
 start, and shows which setup steps this site has done. Every AI Sales role can
 open it.
 
+Administrators, Campaign Managers, Reviewers and Auditors also see a
+**Configuration health** card on the Guide. It checks the live configuration
+and lists findings, each linked to its record:
+
+- **Error**: something a pilot would trip over. Examples: a mapping that
+  points to a retired or unpublished product, a category or scoring model that
+  uses an attribute its industry no longer has, or AI enabled with no keys.
+- **Warning**: worth fixing before a pilot. Examples: placeholder `Sample:`
+  products in mappings, an industry with no policy, no scoring model or no
+  mappings, a product with no approved claims, or no follow-up owner.
+- **Note**: unused or unmapped records.
+
+The check only reads. Run it again after publishing or retiring anything.
+
 Open **AI Sales** in Desk. The workflow for each record is:
 
 1. **Draft.** An AIS Campaign Manager or Administrator edits the record, then
    chooses **Submit for Review**.
+   Submit for Review, and later Approve, refuse an incomplete record and say
+   what is missing:
+   - a pain point needs a detection signal;
+   - a product needs a description and a capability;
+   - a top-level industry needs an attribute and a pain point (a
+     sub-industry inherits them);
+   - a scoring model needs a rule.
 2. **In Review.** The content is locked. An AIS Reviewer can approve product
    claims, then chooses **Approve**, or **Reject** to send it back to Draft.
    The person who created the record cannot approve it.
@@ -520,6 +541,9 @@ bench --site <test-site> run-tests --app mxt_ai_sales
 | AI proposals need a seen source; personal emails refused; cost | `test_research_engine` |
 | Discovered businesses need a seen source; no people; dedupe against Leads and Customers; judge decisions | `test_discovery_engine` |
 | Lead Discovery with Claude faked: only published industries, places required, daily limit and budget hold-back; sources checked, duplicates of Leads, Customers and earlier finds marked, one judge call for new businesses only, no Lead data or keys sent, key failover, refusal, cap hold; Leads created only by a manager, owned by them, with Lead Source AI Discovery and a sources comment; taken emails and unknown countries left out; rechecked for duplicates; reject | `test_discovery` |
+| Incomplete records cannot go to review or publish | `test_publish_checks` |
+| Pilot, Claude faked: all industry packs publish together with no health errors; per pack, a discovery search sees its categories, a find becomes a Lead, research fits it to the pack's industry, and a campaign on the pack's scoring model and policy scores it Qualified | `test_pilot` |
+| Configuration health: who can run it, a fresh pack is clean, retired products, placeholders, removed attributes, missing scoring models | `test_health` |
 | AI research with Claude faked: judge decisions, one retry only, apply, key failover, no keys in errors or prompts, cap, limits, roles | `test_research` |
 
 The site tests create a Company, Lead Source, Sales Stage and Warehouse Type
@@ -553,6 +577,7 @@ mxt_ai_sales/
   research.py        AI Lead Research (Claude calls, budget, apply)
   discovery.py       Lead Discovery (searches, matching, create Leads, page data)
   guide.py           data for the AI Sales Guide page
+  health.py          configuration health check (read only)
   engine/            rules, policy_merge, snapshot, duplicates, lead_checks, followup, research, discovery (pure Python)
   ai_sales/          config_document.py (shared controller), doctype/, report/, workspace/
   seed/              loader and packs/*.json
@@ -567,9 +592,9 @@ mxt_ai_sales/
 - **Tightening a parent policy.** Saving a stricter parent policy is allowed and
   shows a warning that names the child policies that now loosen it. Those child
   policies can't be used until they are revised, because the merge refuses them.
-- **Sample products.** The "Sample:" products and claims in the seed packs are
-  placeholders. The team replaces them with real offerings, and a Reviewer
-  approves the claims before any use.
+- **No sample data.** Packs carry only real offerings and target segments. The
+  earlier "Sample:" products and the Independent Retail Stores set were retired
+  on the live site. The health check still warns if a "Sample:" product is mapped.
 
 - **Duplicate Leads are merged, not linked.** Confirmed duplicates use ERPNext's
   standard merge.

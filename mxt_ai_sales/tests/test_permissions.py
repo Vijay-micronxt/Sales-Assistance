@@ -13,7 +13,14 @@ class TestRoles(FrappeTestCase):
 		ensure_users()
 
 	def pain(self, title):
-		return make({"doctype": "AIS Pain Point", "title": title, "statement": "Statement"})
+		return make(
+			{
+				"doctype": "AIS Pain Point",
+				"title": title,
+				"statement": "Statement",
+				"detection_signals": [{"signal": "Signal", "source_hint": "Website"}],
+			}
+		)
 
 	def test_sales_user_cannot_create(self):
 		with as_user("sales"), self.assertRaises(frappe.PermissionError):
@@ -94,6 +101,8 @@ class TestRoles(FrappeTestCase):
 				"doctype": "AIS Product",
 				"product_name": "Test Claim Product",
 				"product_type": "Service",
+				"description": "Finance close service",
+				"capabilities": [{"capability": "Month-end close"}],
 				"claims": [{"claim": "Cuts month-end close time"}],
 			},
 			key="manager",

@@ -51,6 +51,14 @@ class AISConfigDocument(Document):
 	def validate(self):
 		self.guard_changes()
 		self.validate_config()
+		if self.is_leaving_draft():
+			# Completeness is checked at Submit for Review and again at publish.
+			missing = self.publish_requirements()
+			if missing:
+				frappe.throw(
+					_("Complete these before review or publish:") + "<br>" + "<br>".join(missing),
+					title=_("Not ready to publish"),
+				)
 		if self.is_being_published():
 			# Fail before saving if anything this record points to is unpublished.
 			versioning.collect_references(self, self.publish_exempt_links)
@@ -59,8 +67,19 @@ class AISConfigDocument(Document):
 		before = None if self.is_new() else self.get_doc_before_save()
 		return self.get(STATUS_FIELD) == PUBLISHED and (not before or before.get(STATUS_FIELD) != PUBLISHED)
 
+	def is_leaving_draft(self) -> bool:
+		status = self.get(STATUS_FIELD)
+		if status not in (IN_REVIEW, PUBLISHED):
+			return False
+		before = None if self.is_new() else self.get_doc_before_save()
+		return not before or before.get(STATUS_FIELD) in (None, "", DRAFT)
+
 	def validate_config(self):
 		"""Record-specific validation; override in subclasses."""
+
+	def publish_requirements(self) -> list[str]:
+		"""What must be filled in before review or publish; override in subclasses."""
+		return []
 
 	def reviewer_changes(self, before) -> list[str]:
 		"""Describe changes that need a reviewer; override in subclasses."""

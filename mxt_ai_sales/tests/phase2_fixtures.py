@@ -3,7 +3,7 @@
 import frappe
 
 from mxt_ai_sales.seed import load_pack
-from mxt_ai_sales.tests.utils import as_user, ensure_users, make, publish, user
+from mxt_ai_sales.tests.utils import as_user, ensure_users, fixture_pain_point, make, publish, user
 
 # ERPNext roles the test users need to work on Leads and Opportunities.
 ERP_ROLES = {"admin": "Sales Manager", "manager": "Sales Manager", "sales": "Sales User"}
@@ -47,6 +47,7 @@ def industry_setup(suffix: str):
 				{"attribute_key": "fleet_size", "label": "Fleet", "data_type": "Int"},
 				{"attribute_key": "has_erp", "label": "Has ERP", "data_type": "Check"},
 			],
+			"pain_points": [{"pain_point": fixture_pain_point()}],
 		}
 	)
 	model = make(

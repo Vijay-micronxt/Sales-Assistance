@@ -1,0 +1,919 @@
+{
+ "name": "parking_mobility",
+ "title": "Parking and Mobility (ParkNXT)",
+ "description": "Parking contractors and paid parking at malls, hospitals and residential communities, from micronxt.com and MicroNXT's parking projects. Review, then publish.",
+ "requires": [
+  "baseline",
+  "micronxt_offerings"
+ ],
+ "records": [
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Parking cash leaks at the gate",
+    "statement": "Tickets are torn from paper books or not issued at all, so the cash collected cannot be checked against the vehicles that actually parked.",
+    "detection_signals": [
+     {
+      "signal": "Photos or reviews mention paper parking slips",
+      "source_hint": "Public Directory"
+     },
+     {
+      "signal": "Parking run by attendants with cash bags",
+      "source_hint": "Conversation"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Vehicles queue at entry and exit",
+    "statement": "At peak hours vehicles back up at the gate while tickets are written and change is counted, and the queue spills onto the road.",
+    "detection_signals": [
+     {
+      "signal": "Reviews mention long waits to enter or leave the parking",
+      "source_hint": "Public Directory"
+     },
+     {
+      "signal": "Busy mall, hospital or venue on a main road",
+      "source_hint": "Public Directory"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Monthly passes checked by hand",
+    "statement": "Monthly and seasonal pass holders are checked against a list or a sticker, so expired passes go unnoticed and pass holders still wait at the gate.",
+    "detection_signals": [
+     {
+      "signal": "Offers monthly or annual parking passes",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Residents or staff park on passes",
+      "source_hint": "Conversation"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Operator shift collections disputed",
+    "statement": "Each attendant's shift collection is counted by hand at handover, and shortfalls end in arguments rather than a report.",
+    "detection_signals": [
+     {
+      "signal": "Several attendants or shifts at the gate",
+      "source_hint": "Conversation"
+     },
+     {
+      "signal": "Round-the-clock parking",
+      "source_hint": "Public Directory"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "No view across parking sites",
+    "statement": "Operators running several sites learn each site's vehicles and collections only from calls and registers, days later.",
+    "detection_signals": [
+     {
+      "signal": "Runs parking at several locations",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Advertises parking management services",
+      "source_hint": "Website"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Disputes over parking time and charges",
+    "statement": "Without a recorded entry time, customers dispute the hours charged and attendants waive or round the fee.",
+    "detection_signals": [
+     {
+      "signal": "Reviews complain about parking charges",
+      "source_hint": "Public Directory"
+     },
+     {
+      "signal": "Time-based parking rates",
+      "source_hint": "Website"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Revenue-share reports made by hand",
+    "statement": "Contractors owe the site owner or municipality a share of collections, and the monthly report is put together by hand from registers.",
+    "detection_signals": [
+     {
+      "signal": "Operates parking under a contract or tender",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Municipal or public parking lots",
+      "source_hint": "Public Directory"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "No UPI or card at the parking gate",
+    "statement": "The gate takes only cash, so drivers without change are held up and the cash must be counted and banked every day.",
+    "detection_signals": [
+     {
+      "signal": "Reviews mention cash-only parking",
+      "source_hint": "Public Directory"
+     },
+     {
+      "signal": "No digital payment shown at the gate",
+      "source_hint": "Social Profile"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Industry Profile",
+   "match": [
+    "industry_name"
+   ],
+   "data": {
+    "industry_name": "Parking and Mobility",
+    "description": "Paid parking at malls and commercial complexes, hospitals, residential communities, campuses, tourist spots and event venues, run by the site owner or by a parking contractor. Gates, attendants on shifts, flat and time-based rates, monthly passes and collections that must be accounted for.",
+    "agent_guidance": "Talk to the parking contractor, the facility or estate manager, or the residents' association about cash leaking at the gate, queues at peak, monthly passes, shift collections, and a view across sites. Contractors work under a contract with the site owner, so ask how long the contract runs and who would pay for barriers or hardware. Never promise a revenue increase, an end to queues or a percentage speed-up; the ParkNXT speed figure is directional and may only be quoted as an approved claim.",
+    "attributes": [
+     {
+      "attribute_key": "site_type",
+      "label": "Site type",
+      "data_type": "Select",
+      "required": 0,
+      "options": "Mall or commercial complex\nHospital\nResidential community\nCampus or office\nTourist or event venue\nMunicipal or street parking\nOther"
+     },
+     {
+      "attribute_key": "operator_type",
+      "label": "Run by",
+      "data_type": "Select",
+      "required": 0,
+      "options": "Site owner\nParking contractor"
+     },
+     {
+      "attribute_key": "site_count",
+      "label": "Parking sites run",
+      "data_type": "Int",
+      "required": 0
+     },
+     {
+      "attribute_key": "total_capacity",
+      "label": "Vehicle capacity",
+      "data_type": "Int",
+      "required": 0
+     },
+     {
+      "attribute_key": "daily_vehicles",
+      "label": "Vehicles on a normal day",
+      "data_type": "Int",
+      "required": 0
+     },
+     {
+      "attribute_key": "entry_exit_lanes",
+      "label": "Entry and exit lanes",
+      "data_type": "Int",
+      "required": 0
+     },
+     {
+      "attribute_key": "pricing",
+      "label": "Pricing",
+      "data_type": "Select",
+      "required": 0,
+      "options": "Flat rate\nTime-based\nBoth\nFree"
+     },
+     {
+      "attribute_key": "has_passes",
+      "label": "Sells monthly passes",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "has_boom_barrier",
+      "label": "Has boom barriers",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "accepts_upi",
+      "label": "Takes UPI or card at the gate",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "current_system",
+      "label": "Current parking system",
+      "data_type": "Data",
+      "required": 0
+     },
+     {
+      "attribute_key": "annual_parking_revenue_cr",
+      "label": "Annual parking revenue",
+      "data_type": "Float",
+      "required": 0,
+      "unit": "INR crore"
+     },
+     {
+      "attribute_key": "city_tier",
+      "label": "City tier",
+      "data_type": "Select",
+      "required": 0,
+      "options": "Tier 1\nTier 2\nTier 3"
+     },
+     {
+      "attribute_key": "has_website",
+      "label": "Has a website",
+      "data_type": "Check",
+      "required": 0
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "Parking cash leaks at the gate",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Vehicles queue at entry and exit",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Operator shift collections disputed",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Monthly passes checked by hand",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "No view across parking sites",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Revenue-share reports made by hand",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Disputes over parking time and charges",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "No UPI or card at the parking gate",
+      "relevance": "Medium"
+     }
+    ],
+    "buyer_personas": [
+     {
+      "persona_title": "Parking contractor or owner",
+      "authority": "Decision Maker",
+      "goals": "Every rupee collected accounted for, across every site",
+      "objections": "Hardware cost on a contract that may not be renewed"
+     },
+     {
+      "persona_title": "Facility, estate or association manager",
+      "authority": "Decision Maker",
+      "goals": "No queues on the road and fewer complaints",
+      "objections": "The contractor runs the parking, not us"
+     },
+     {
+      "persona_title": "Accounts or finance head",
+      "authority": "Influencer",
+      "goals": "Collections that match the bank and the revenue-share statement",
+      "objections": "Another system to reconcile"
+     },
+     {
+      "persona_title": "Site supervisor",
+      "authority": "User",
+      "goals": "Quick shift handovers without arguments",
+      "objections": "Attendants are not used to devices"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Communication Policy",
+   "match": [
+    "policy_name"
+   ],
+   "data": {
+    "policy_name": "Parking Outreach",
+    "scope": "Industry",
+    "industry": "Parking and Mobility",
+    "parent_policy": "Baseline Outreach Policy",
+    "timezone": "Asia/Kolkata",
+    "send_window_start": "10:30",
+    "send_window_end": "18:00",
+    "approval_mode": "Every Message",
+    "send_mon": 1,
+    "send_tue": 1,
+    "send_wed": 1,
+    "send_thu": 1,
+    "send_fri": 1,
+    "send_sat": 1,
+    "send_sun": 0,
+    "disclosures": "Mention how we found the business. Write to the operator or the site office, never to drivers or residents.",
+    "channel_rules": [
+     {
+      "channel": "Email",
+      "daily_cap": 25,
+      "cooldown_hours": 96,
+      "consent_basis": "Legitimate Interest"
+     },
+     {
+      "channel": "Phone",
+      "daily_cap": 20,
+      "cooldown_hours": 96,
+      "consent_basis": "Legitimate Interest"
+     },
+     {
+      "channel": "WhatsApp",
+      "daily_cap": 10,
+      "cooldown_hours": 168,
+      "consent_basis": "Explicit Opt-in"
+     }
+    ],
+    "banned_claims": [
+     {
+      "phrase": "guaranteed revenue increase",
+      "reason": "Cannot be promised"
+     },
+     {
+      "phrase": "zero leakage",
+      "reason": "Cannot be promised"
+     },
+     {
+      "phrase": "no more queues",
+      "reason": "Cannot be promised"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Industry Profile",
+   "match": [
+    "industry_name"
+   ],
+   "data": {
+    "industry_name": "Parking and Mobility",
+    "default_policy": "Parking Outreach"
+   }
+  },
+  {
+   "doctype": "AIS Business Category",
+   "match": [
+    "category_name",
+    "industry"
+   ],
+   "data": {
+    "category_name": "Parking Contractor",
+    "industry": "Parking and Mobility",
+    "guidance": "Runs paid parking at several sites under contracts with malls, hospitals, municipalities or venues. Attendants on shifts, cash at the gate, and a share of collections owed to the site owner.",
+    "size_bands": [
+     {
+      "band_label": "Small",
+      "min_employees": 10,
+      "max_employees": 100,
+      "min_annual_revenue": 10000000,
+      "max_annual_revenue": 200000000
+     },
+     {
+      "band_label": "Mid",
+      "min_employees": 101,
+      "max_employees": 500,
+      "min_annual_revenue": 200000001,
+      "max_annual_revenue": 1500000000
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "Parking cash leaks at the gate",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Operator shift collections disputed",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "No view across parking sites",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Revenue-share reports made by hand",
+      "relevance": "High"
+     }
+    ],
+    "attributes": [
+     {
+      "attribute_key": "operator_type",
+      "expected_value": "Parking contractor"
+     },
+     {
+      "attribute_key": "site_count",
+      "expected_value": "2"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Business Category",
+   "match": [
+    "category_name",
+    "industry"
+   ],
+   "data": {
+    "category_name": "Mall and Commercial Complex Parking",
+    "industry": "Parking and Mobility",
+    "guidance": "Parking at a mall, multiplex or commercial complex, run by the property team or a contractor. Heavy weekend and evening peaks, time-based rates, and tenant staff on passes.",
+    "size_bands": [
+     {
+      "band_label": "Mid",
+      "min_employees": 5,
+      "max_employees": 60,
+      "min_annual_revenue": 10000000,
+      "max_annual_revenue": 300000000
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "Vehicles queue at entry and exit",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Disputes over parking time and charges",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Monthly passes checked by hand",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "No UPI or card at the parking gate",
+      "relevance": "Medium"
+     }
+    ],
+    "attributes": [
+     {
+      "attribute_key": "site_type",
+      "expected_value": "Mall or commercial complex"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Business Category",
+   "match": [
+    "category_name",
+    "industry"
+   ],
+   "data": {
+    "category_name": "Hospital Parking",
+    "industry": "Parking and Mobility",
+    "guidance": "Visitor and staff parking at a hospital campus, open round the clock. Families arrive under stress, so queues and charge disputes cause complaints; staff park on passes.",
+    "size_bands": [
+     {
+      "band_label": "Mid",
+      "min_employees": 5,
+      "max_employees": 40,
+      "min_annual_revenue": 5000000,
+      "max_annual_revenue": 100000000
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "Vehicles queue at entry and exit",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Operator shift collections disputed",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Monthly passes checked by hand",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Disputes over parking time and charges",
+      "relevance": "Medium"
+     }
+    ],
+    "attributes": [
+     {
+      "attribute_key": "site_type",
+      "expected_value": "Hospital"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Business Category",
+   "match": [
+    "category_name",
+    "industry"
+   ],
+   "data": {
+    "category_name": "Residential Community Parking",
+    "industry": "Parking and Mobility",
+    "guidance": "An apartment complex or gated community whose association manages residents' and visitors' vehicles, often with security staff at the gate and a register for visitors.",
+    "size_bands": [
+     {
+      "band_label": "Small",
+      "min_employees": 2,
+      "max_employees": 30,
+      "min_annual_revenue": 1000000,
+      "max_annual_revenue": 50000000
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "Monthly passes checked by hand",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Vehicles queue at entry and exit",
+      "relevance": "Medium"
+     }
+    ],
+    "attributes": [
+     {
+      "attribute_key": "site_type",
+      "expected_value": "Residential community"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Scoring Model",
+   "match": [
+    "model_name"
+   ],
+   "data": {
+    "model_name": "Parking Fit",
+    "industry": "Parking and Mobility",
+    "qualify_threshold": 60,
+    "nurture_threshold": 35,
+    "description": "Favours busy, paid, multi-lane or multi-site parking with passes, in Tier 1 and 2 cities, especially contractors running several sites.",
+    "scoring_rules": [
+     {
+      "attribute_key": "daily_vehicles",
+      "operator": "gte",
+      "value": "500",
+      "weight": 20
+     },
+     {
+      "attribute_key": "total_capacity",
+      "operator": "gte",
+      "value": "200",
+      "weight": 10
+     },
+     {
+      "attribute_key": "site_count",
+      "operator": "gte",
+      "value": "2",
+      "weight": 15
+     },
+     {
+      "attribute_key": "entry_exit_lanes",
+      "operator": "gte",
+      "value": "2",
+      "weight": 10
+     },
+     {
+      "attribute_key": "pricing",
+      "operator": "in",
+      "value": "Time-based, Both",
+      "weight": 10
+     },
+     {
+      "attribute_key": "has_passes",
+      "operator": "eq",
+      "value": "1",
+      "weight": 10
+     },
+     {
+      "attribute_key": "accepts_upi",
+      "operator": "eq",
+      "value": "0",
+      "weight": 5
+     },
+     {
+      "attribute_key": "operator_type",
+      "operator": "eq",
+      "value": "Parking contractor",
+      "weight": 5
+     },
+     {
+      "attribute_key": "city_tier",
+      "operator": "in",
+      "value": "Tier 1, Tier 2",
+      "weight": 10
+     },
+     {
+      "attribute_key": "has_website",
+      "operator": "eq",
+      "value": "1",
+      "weight": 5
+     }
+    ],
+    "qualification_criteria": [
+     {
+      "question": "Who decides on the parking system: the site owner, the contractor or the association?",
+      "mandatory": 1,
+      "disqualifier": 0
+     },
+     {
+      "question": "If a contractor runs it, how long does the contract still run?",
+      "mandatory": 0,
+      "disqualifier": 0
+     },
+     {
+      "question": "Is the parking paid, or does it at least sell passes?",
+      "mandatory": 1,
+      "disqualifier": 1
+     },
+     {
+      "question": "Can barriers or devices be installed at the gate?",
+      "mandatory": 0,
+      "disqualifier": 0
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Parking and Mobility",
+    "business_category": null,
+    "pain_point": "Parking cash leaks at the gate",
+    "priority": 95,
+    "pitch_angle": "Issue every ticket from the system, so each vehicle is counted against the money collected.",
+    "products": [
+     {
+      "product": "ParkNXT Parking Management",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Owner Dashboards and Reports",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Parking and Mobility",
+    "business_category": null,
+    "pain_point": "Vehicles queue at entry and exit",
+    "priority": 90,
+    "pitch_angle": "Ticket a vehicle in seconds at the gate, and let pass holders through on their pass.",
+    "products": [
+     {
+      "product": "ParkNXT Parking Management",
+      "role": "Primary"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Parking and Mobility",
+    "business_category": null,
+    "pain_point": "Monthly passes checked by hand",
+    "priority": 85,
+    "pitch_angle": "Sell and renew passes in the system, and send them on WhatsApp.",
+    "products": [
+     {
+      "product": "ParkNXT Parking Management",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT WhatsApp Automation and Flows",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Parking and Mobility",
+    "business_category": null,
+    "pain_point": "Operator shift collections disputed",
+    "priority": 85,
+    "pitch_angle": "Close every shift with a report of what that attendant collected.",
+    "products": [
+     {
+      "product": "ParkNXT Parking Management",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Payments and Pay-by-Link",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Parking and Mobility",
+    "business_category": null,
+    "pain_point": "No view across parking sites",
+    "priority": 80,
+    "pitch_angle": "Vehicles and collections for every site on one screen.",
+    "products": [
+     {
+      "product": "ParkNXT Parking Management",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Owner Dashboards and Reports",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Parking and Mobility",
+    "business_category": null,
+    "pain_point": "Disputes over parking time and charges",
+    "priority": 70,
+    "pitch_angle": "Entry time on every ticket, and the charge worked out by the system.",
+    "products": [
+     {
+      "product": "ParkNXT Parking Management",
+      "role": "Primary"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Parking and Mobility",
+    "business_category": null,
+    "pain_point": "No UPI or card at the parking gate",
+    "priority": 75,
+    "pitch_angle": "Take UPI and card at the gate, matched to each ticket.",
+    "products": [
+     {
+      "product": "MicroNXT Payments and Pay-by-Link",
+      "role": "Primary"
+     },
+     {
+      "product": "ParkNXT Parking Management",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Parking and Mobility",
+    "business_category": "Parking Contractor (Parking and Mobility)",
+    "pain_point": "Revenue-share reports made by hand",
+    "priority": 90,
+    "pitch_angle": "The site owner's monthly statement straight from the day's tickets.",
+    "products": [
+     {
+      "product": "ParkNXT Parking Management",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Owner Dashboards and Reports",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Parking and Mobility",
+    "business_category": "Residential Community Parking (Parking and Mobility)",
+    "pain_point": "Monthly passes checked by hand",
+    "priority": 90,
+    "pitch_angle": "Residents pass through on their monthly pass; visitors get a ticket.",
+    "products": [
+     {
+      "product": "ParkNXT Parking Management",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT WhatsApp Automation and Flows",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Parking and Mobility",
+    "business_category": "Hospital Parking (Parking and Mobility)",
+    "pain_point": "Vehicles queue at entry and exit",
+    "priority": 95,
+    "pitch_angle": "Get visitors' cars in and out quickly, day and night.",
+    "products": [
+     {
+      "product": "ParkNXT Parking Management",
+      "role": "Primary"
+     }
+    ]
+   }
+  }
+ ]
+}

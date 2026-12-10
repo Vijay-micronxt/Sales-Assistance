@@ -1,0 +1,873 @@
+{
+ "name": "construction_projects",
+ "title": "Construction and Projects (BuildLedger)",
+ "description": "Building contractors, infrastructure subcontractors and real estate developers, from micronxt.com and MicroNXT's BuildLedger projects. Review, then publish.",
+ "requires": [
+  "baseline",
+  "micronxt_offerings"
+ ],
+ "records": [
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Site bills checked late or not at all",
+    "statement": "Supplier and labour bills from sites reach the office late, are checked against nothing, and are sometimes paid twice or for work not done.",
+    "detection_signals": [
+     {
+      "signal": "Several active sites at once",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Accounts team chases site bills",
+      "source_hint": "Conversation"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Project cost overruns found too late",
+    "statement": "Budget against actual is worked out only at the end of a stage or project, when it is too late to act on the overrun.",
+    "detection_signals": [
+     {
+      "signal": "Large or long-running projects listed",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Owner asks for cost reports by phone",
+      "source_hint": "Conversation"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Site material issue and consumption not tracked",
+    "statement": "Cement, steel and other materials are issued at the site store from a register, so consumption cannot be checked against the work done.",
+    "detection_signals": [
+     {
+      "signal": "Site stores at each project",
+      "source_hint": "Conversation"
+     },
+     {
+      "signal": "Large material-heavy works",
+      "source_hint": "Website"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Site purchases approved by phone",
+    "statement": "Site engineers buy materials after a phone call with the owner, with no record of who approved what, at which price.",
+    "detection_signals": [
+     {
+      "signal": "Owner-run contractor with several sites",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Local purchases at site",
+      "source_hint": "Conversation"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Site petty cash spent without records",
+    "statement": "Petty cash given to sites is spent on labour, transport and small purchases with few receipts, and is settled by guesswork.",
+    "detection_signals": [
+     {
+      "signal": "Many small sites or labour-heavy work",
+      "source_hint": "Website"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Equipment and assets lost track of across sites",
+    "statement": "Machines, shuttering and tools move between sites without a register, so they are lost, idle or hired again by mistake.",
+    "detection_signals": [
+     {
+      "signal": "Owns machinery or shuttering",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Works on several sites at once",
+      "source_hint": "Public Directory"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "No view across projects",
+    "statement": "The owner sees each project's spending and progress only through calls and meetings, and cannot compare projects.",
+    "detection_signals": [
+     {
+      "signal": "Several ongoing projects listed",
+      "source_hint": "Website"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Subcontractor bills and retention tracked in spreadsheets",
+    "statement": "Subcontractor running bills, measurements, retention and advances are tracked in spreadsheets, so disputes and overpayments follow.",
+    "detection_signals": [
+     {
+      "signal": "Uses subcontractors for parts of the work",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Mentions running bills or measurement books",
+      "source_hint": "Conversation"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Industry Profile",
+   "match": [
+    "industry_name"
+   ],
+   "data": {
+    "description": "Building contractors, infrastructure and civil subcontractors, and real estate developers running several sites at once. Site bills, material issue, purchases, petty cash, equipment, subcontractors and budget against actual.",
+    "agent_guidance": "Talk to the owner, managing director or project director about site bills, cost overruns, material issue at sites, purchase approvals, petty cash, equipment across sites, and subcontractor bills. Most firms are owner-run and the owner decides; the accounts head influences. Site engineers are busy in the day, so suggest meeting the owner at the office. Never promise cost savings, an end to leakage or that overruns will stop.",
+    "attributes": [
+     {
+      "attribute_key": "business_type",
+      "label": "Business type",
+      "data_type": "Select",
+      "required": 0,
+      "options": "Building contractor\nInfrastructure or civil contractor\nReal estate developer\nSpecialist subcontractor\nOther"
+     },
+     {
+      "attribute_key": "active_projects",
+      "label": "Active projects",
+      "data_type": "Int",
+      "required": 0
+     },
+     {
+      "attribute_key": "employee_count",
+      "label": "Employees",
+      "data_type": "Int",
+      "required": 0
+     },
+     {
+      "attribute_key": "has_site_stores",
+      "label": "Keeps stores at sites",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "owns_equipment",
+      "label": "Owns machinery or shuttering",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "uses_subcontractors",
+      "label": "Uses subcontractors",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "government_work",
+      "label": "Works on government contracts",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "current_software",
+      "label": "Current accounting or project software",
+      "data_type": "Data",
+      "required": 0
+     },
+     {
+      "attribute_key": "uses_tally",
+      "label": "Accounts in Tally",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "uses_erp",
+      "label": "Uses an ERP",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "annual_turnover_cr",
+      "label": "Annual turnover",
+      "data_type": "Float",
+      "required": 0,
+      "unit": "INR crore"
+     },
+     {
+      "attribute_key": "city_tier",
+      "label": "City tier",
+      "data_type": "Select",
+      "required": 0,
+      "options": "Tier 1\nTier 2\nTier 3"
+     },
+     {
+      "attribute_key": "has_website",
+      "label": "Has a website",
+      "data_type": "Check",
+      "required": 0
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "Project cost overruns found too late",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Site bills checked late or not at all",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Site material issue and consumption not tracked",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Site purchases approved by phone",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "No view across projects",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Subcontractor bills and retention tracked in spreadsheets",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Site petty cash spent without records",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Equipment and assets lost track of across sites",
+      "relevance": "Medium"
+     }
+    ],
+    "buyer_personas": [
+     {
+      "persona_title": "Owner or managing director",
+      "authority": "Decision Maker",
+      "goals": "Know each project's cost against budget, and stop leakage at sites",
+      "objections": "Site staff will not enter data"
+     },
+     {
+      "persona_title": "Project director or manager",
+      "authority": "Influencer",
+      "goals": "Materials and approvals on time at every site",
+      "objections": "More paperwork for engineers"
+     },
+     {
+      "persona_title": "Accounts head",
+      "authority": "Influencer",
+      "goals": "Bills that are verified before they are paid",
+      "objections": "Moving from Tally"
+     },
+     {
+      "persona_title": "Site engineer or storekeeper",
+      "authority": "User",
+      "goals": "Quick approvals and a simple store register",
+      "objections": "Poor network at site"
+     }
+    ],
+    "industry_name": "Construction and Projects"
+   }
+  },
+  {
+   "doctype": "AIS Communication Policy",
+   "match": [
+    "policy_name"
+   ],
+   "data": {
+    "policy_name": "Construction Outreach",
+    "send_window_start": "10:00",
+    "send_window_end": "18:00",
+    "send_mon": 1,
+    "send_tue": 1,
+    "send_wed": 1,
+    "send_thu": 1,
+    "send_fri": 1,
+    "send_sat": 1,
+    "send_sun": 0,
+    "disclosures": "Mention how we found the business.",
+    "channel_rules": [
+     {
+      "channel": "Email",
+      "daily_cap": 30,
+      "cooldown_hours": 96,
+      "consent_basis": "Legitimate Interest"
+     },
+     {
+      "channel": "Phone",
+      "daily_cap": 20,
+      "cooldown_hours": 96,
+      "consent_basis": "Legitimate Interest"
+     },
+     {
+      "channel": "WhatsApp",
+      "daily_cap": 15,
+      "cooldown_hours": 168,
+      "consent_basis": "Explicit Opt-in"
+     }
+    ],
+    "banned_claims": [
+     {
+      "phrase": "guaranteed cost savings",
+      "reason": "Cannot be promised"
+     },
+     {
+      "phrase": "zero leakage",
+      "reason": "Cannot be promised"
+     },
+     {
+      "phrase": "no cost overruns",
+      "reason": "Cannot be promised"
+     }
+    ],
+    "scope": "Industry",
+    "industry": "Construction and Projects",
+    "parent_policy": "Baseline Outreach Policy",
+    "timezone": "Asia/Kolkata",
+    "approval_mode": "Every Message"
+   }
+  },
+  {
+   "doctype": "AIS Industry Profile",
+   "match": [
+    "industry_name"
+   ],
+   "data": {
+    "industry_name": "Construction and Projects",
+    "default_policy": "Construction Outreach"
+   }
+  },
+  {
+   "doctype": "AIS Business Category",
+   "match": [
+    "category_name",
+    "industry"
+   ],
+   "data": {
+    "category_name": "Building Contractor",
+    "industry": "Construction and Projects",
+    "guidance": "Builds residential, commercial or institutional buildings for clients, usually with several sites, site stores, labour contractors and running bills to the client.",
+    "size_bands": [
+     {
+      "band_label": "Small",
+      "min_employees": 20,
+      "max_employees": 200,
+      "min_annual_revenue": 50000000,
+      "max_annual_revenue": 1000000000
+     },
+     {
+      "band_label": "Mid",
+      "min_employees": 201,
+      "max_employees": 1000,
+      "min_annual_revenue": 1000000001,
+      "max_annual_revenue": 10000000000
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "Site material issue and consumption not tracked",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Site bills checked late or not at all",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Site purchases approved by phone",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Subcontractor bills and retention tracked in spreadsheets",
+      "relevance": "Medium"
+     }
+    ],
+    "attributes": [
+     {
+      "attribute_key": "business_type",
+      "expected_value": "Building contractor"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Business Category",
+   "match": [
+    "category_name",
+    "industry"
+   ],
+   "data": {
+    "category_name": "Infrastructure Subcontractor",
+    "industry": "Construction and Projects",
+    "guidance": "Executes roads, pipelines, electrical or civil packages, often for government or large contractors, with machinery moving between scattered sites.",
+    "size_bands": [
+     {
+      "band_label": "Small",
+      "min_employees": 20,
+      "max_employees": 300,
+      "min_annual_revenue": 50000000,
+      "max_annual_revenue": 2000000000
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "Equipment and assets lost track of across sites",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Site petty cash spent without records",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Site bills checked late or not at all",
+      "relevance": "Medium"
+     }
+    ],
+    "attributes": [
+     {
+      "attribute_key": "business_type",
+      "expected_value": "Infrastructure or civil contractor"
+     },
+     {
+      "attribute_key": "owns_equipment",
+      "expected_value": "1"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Business Category",
+   "match": [
+    "category_name",
+    "industry"
+   ],
+   "data": {
+    "category_name": "Real Estate Developer",
+    "industry": "Construction and Projects",
+    "guidance": "Develops and sells residential or commercial projects, with budgets by tower and stage, many contractors, and buyers' payments tied to progress.",
+    "size_bands": [
+     {
+      "band_label": "Mid",
+      "min_employees": 20,
+      "max_employees": 500,
+      "min_annual_revenue": 100000000,
+      "max_annual_revenue": 10000000000
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "Project cost overruns found too late",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "No view across projects",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Subcontractor bills and retention tracked in spreadsheets",
+      "relevance": "Medium"
+     }
+    ],
+    "attributes": [
+     {
+      "attribute_key": "business_type",
+      "expected_value": "Real estate developer"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Scoring Model",
+   "match": [
+    "model_name"
+   ],
+   "data": {
+    "model_name": "Construction Fit",
+    "qualify_threshold": 60,
+    "nurture_threshold": 35,
+    "description": "Favours firms with three or more active projects and site stores, no ERP, between 10 and 1,000 crore turnover, in Tier 1 and 2 cities.",
+    "scoring_rules": [
+     {
+      "attribute_key": "active_projects",
+      "operator": "gte",
+      "value": "3",
+      "weight": 20
+     },
+     {
+      "attribute_key": "annual_turnover_cr",
+      "operator": "between",
+      "value": "10, 1000",
+      "weight": 15
+     },
+     {
+      "attribute_key": "uses_erp",
+      "operator": "eq",
+      "value": "0",
+      "weight": 15
+     },
+     {
+      "attribute_key": "uses_tally",
+      "operator": "eq",
+      "value": "1",
+      "weight": 10
+     },
+     {
+      "attribute_key": "has_site_stores",
+      "operator": "eq",
+      "value": "1",
+      "weight": 10
+     },
+     {
+      "attribute_key": "owns_equipment",
+      "operator": "eq",
+      "value": "1",
+      "weight": 5
+     },
+     {
+      "attribute_key": "employee_count",
+      "operator": "gte",
+      "value": "50",
+      "weight": 10
+     },
+     {
+      "attribute_key": "city_tier",
+      "operator": "in",
+      "value": "Tier 1, Tier 2",
+      "weight": 10
+     },
+     {
+      "attribute_key": "has_website",
+      "operator": "eq",
+      "value": "1",
+      "weight": 5
+     }
+    ],
+    "qualification_criteria": [
+     {
+      "question": "Is the owner or managing director part of the decision?",
+      "mandatory": 1,
+      "disqualifier": 0
+     },
+     {
+      "question": "Is the business GST registered?",
+      "mandatory": 1,
+      "disqualifier": 1
+     },
+     {
+      "question": "Does it run at least two sites at the same time?",
+      "mandatory": 0,
+      "disqualifier": 0
+     },
+     {
+      "question": "Will site staff have phones to record bills and material issue?",
+      "mandatory": 0,
+      "disqualifier": 0
+     }
+    ],
+    "industry": "Construction and Projects"
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Construction and Projects",
+    "business_category": null,
+    "pain_point": "Site bills checked late or not at all",
+    "priority": 90,
+    "pitch_angle": "Every site bill entered at the site and verified before it is paid.",
+    "products": [
+     {
+      "product": "BuildLedger Project Control",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT ERPNext Implementation",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Construction and Projects",
+    "business_category": null,
+    "pain_point": "Project cost overruns found too late",
+    "priority": 90,
+    "pitch_angle": "Budget against actual for every project, as the bills come in.",
+    "products": [
+     {
+      "product": "BuildLedger Project Control",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT AI Assistant for ERPNext",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Construction and Projects",
+    "business_category": null,
+    "pain_point": "Site material issue and consumption not tracked",
+    "priority": 85,
+    "pitch_angle": "Issue materials from the site store in the system, and check consumption against the work.",
+    "products": [
+     {
+      "product": "BuildLedger Project Control",
+      "role": "Primary"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Construction and Projects",
+    "business_category": null,
+    "pain_point": "Site purchases approved by phone",
+    "priority": 85,
+    "pitch_angle": "Approve site purchases on WhatsApp, with the price and approver on record.",
+    "products": [
+     {
+      "product": "BuildLedger Project Control",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT WhatsApp Automation and Flows",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Construction and Projects",
+    "business_category": null,
+    "pain_point": "Site petty cash spent without records",
+    "priority": 75,
+    "pitch_angle": "Site petty cash entered against each project, with receipts.",
+    "products": [
+     {
+      "product": "BuildLedger Project Control",
+      "role": "Primary"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Construction and Projects",
+    "business_category": null,
+    "pain_point": "Equipment and assets lost track of across sites",
+    "priority": 70,
+    "pitch_angle": "Know where every machine and set of shuttering is, by site.",
+    "products": [
+     {
+      "product": "BuildLedger Project Control",
+      "role": "Primary"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Construction and Projects",
+    "business_category": null,
+    "pain_point": "No view across projects",
+    "priority": 80,
+    "pitch_angle": "Every project's spend and progress on one dashboard.",
+    "products": [
+     {
+      "product": "BuildLedger Project Control",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Owner Dashboards and Reports",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Construction and Projects",
+    "business_category": null,
+    "pain_point": "Subcontractor bills and retention tracked in spreadsheets",
+    "priority": 80,
+    "pitch_angle": "Subcontractor running bills, retention and advances kept against each project.",
+    "products": [
+     {
+      "product": "BuildLedger Project Control",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT ERPNext Implementation",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Construction and Projects",
+    "business_category": "Building Contractor (Construction and Projects)",
+    "pain_point": "Site material issue and consumption not tracked",
+    "priority": 90,
+    "pitch_angle": "Material issued at every site store, checked against the stage of work.",
+    "products": [
+     {
+      "product": "BuildLedger Project Control",
+      "role": "Primary"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Construction and Projects",
+    "business_category": "Infrastructure Subcontractor (Construction and Projects)",
+    "pain_point": "Equipment and assets lost track of across sites",
+    "priority": 90,
+    "pitch_angle": "A register of every machine across scattered sites, with where it is now.",
+    "products": [
+     {
+      "product": "BuildLedger Project Control",
+      "role": "Primary"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Construction and Projects",
+    "business_category": "Real Estate Developer (Construction and Projects)",
+    "pain_point": "Project cost overruns found too late",
+    "priority": 95,
+    "pitch_angle": "Budget against actual for every tower and stage, before the overrun grows.",
+    "products": [
+     {
+      "product": "BuildLedger Project Control",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT AI Assistant for ERPNext",
+      "role": "Supporting"
+     },
+     {
+      "product": "MicroNXT Owner Dashboards and Reports",
+      "role": "Supporting"
+     }
+    ]
+   }
+  }
+ ]
+}

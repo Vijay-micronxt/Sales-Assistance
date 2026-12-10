@@ -34,6 +34,17 @@ def get_attribute_definitions(industry: str) -> dict[str, dict]:
 
 
 class AISIndustryProfile(AISConfigDocument):
+	def publish_requirements(self):
+		# A sub-industry inherits from its parent, so only a top-level industry needs its own.
+		if self.parent_industry:
+			return []
+		missing = []
+		if not self.attributes:
+			missing.append(_("At least one attribute, so leads can be described and scored"))
+		if not self.pain_points:
+			missing.append(_("At least one pain point"))
+		return missing
+
 	def validate_config(self):
 		self.industry_name = (self.industry_name or "").strip()
 		self.validate_parent()

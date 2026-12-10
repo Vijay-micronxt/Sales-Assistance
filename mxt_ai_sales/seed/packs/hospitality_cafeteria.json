@@ -1,0 +1,887 @@
+{
+ "name": "hospitality_cafeteria",
+ "title": "Hospitality and Cafeteria (Food Service)",
+ "description": "Corporate cafeteria operators, food courts, and bakery and QSR chains, from micronxt.com and MicroNXT's food-service projects. Review, then publish.",
+ "requires": [
+  "baseline",
+  "micronxt_offerings"
+ ],
+ "records": [
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Lunch-hour queues at food counters",
+    "statement": "At breakfast, lunch and break times the counters cannot keep up, so people queue for a long time or leave without eating.",
+    "detection_signals": [
+     {
+      "signal": "Reviews mention long queues at the counter",
+      "source_hint": "Public Directory"
+     },
+     {
+      "signal": "Serves a large office park, campus or mall",
+      "source_hint": "Website"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Kitchen orders passed on paper slips",
+    "statement": "Orders reach the kitchen on handwritten slips or by shouting, so dishes are missed, made twice or served late.",
+    "detection_signals": [
+     {
+      "signal": "Several counters sharing one kitchen",
+      "source_hint": "Conversation"
+     },
+     {
+      "signal": "Busy outlet with a wide menu",
+      "source_hint": "Website"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Employee meals and subsidies counted by hand",
+    "statement": "Subsidised employee meals are recorded with coupons, registers or badge lists, and the monthly bill to the client company is worked out by hand.",
+    "detection_signals": [
+     {
+      "signal": "Runs cafeterias for companies or campuses",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Mentions meal coupons or employee meal cards",
+      "source_hint": "Conversation"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Paper coupons and cash at the counter",
+    "statement": "Counters take paper coupons and cash, which are slow to handle, easy to misuse and must be counted at the end of each shift.",
+    "detection_signals": [
+     {
+      "signal": "Coupon counter or token system at the outlet",
+      "source_hint": "Public Directory"
+     },
+     {
+      "signal": "Cash-only payment mentioned in reviews",
+      "source_hint": "Public Directory"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Food consumption and wastage not measured",
+    "statement": "Nobody knows how many meals of each item were served or wasted, so food is over-prepared and the client cannot see consumption.",
+    "detection_signals": [
+     {
+      "signal": "Large daily meal volumes",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Client asks for consumption reports",
+      "source_hint": "Conversation"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Food court outlet settlements worked out by hand",
+    "statement": "Each outlet's sales, commission and payout in the food court are worked out by hand from separate billing systems.",
+    "detection_signals": [
+     {
+      "signal": "Manages a food court with several brands or stalls",
+      "source_hint": "Website"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Raw material stock across outlets not tracked",
+    "statement": "Ingredients and packaging are bought and moved between outlets without stock records, so items run out or spoil.",
+    "detection_signals": [
+     {
+      "signal": "Several outlets or a central kitchen",
+      "source_hint": "Website"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Regular customers not reached with offers",
+    "statement": "The outlet has many regulars but no way to send them offers or news, so repeat visits depend on chance.",
+    "detection_signals": [
+     {
+      "signal": "Many repeat customers mentioned in reviews",
+      "source_hint": "Public Directory"
+     },
+     {
+      "signal": "Active social media but no loyalty programme",
+      "source_hint": "Social Profile"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Industry Profile",
+   "match": [
+    "industry_name"
+   ],
+   "data": {
+    "description": "Corporate and campus cafeteria operators, food courts, and bakery and quick-service restaurant chains. Peak meal times, many counters, kitchen coordination, meal subsidies and coupons, and consumption that clients want reported.",
+    "agent_guidance": "Talk to the owner, operations head or cafeteria manager about meal-time queues, kitchen orders, employee meals and subsidies, coupons and cash, consumption and wastage, and outlet settlements. Catering contractors serve a client company, which often decides on hardware and payment methods, so ask who must agree. Never call or message during meal service; afternoons are best. Never promise more sales, zero wastage or an end to queues.",
+    "attributes": [
+     {
+      "attribute_key": "venue_type",
+      "label": "Venue type",
+      "data_type": "Select",
+      "required": 0,
+      "options": "Corporate cafeteria\nFood court\nCampus canteen\nRestaurant or QSR\nBakery or cafe chain\nOther"
+     },
+     {
+      "attribute_key": "operator_type",
+      "label": "Run by",
+      "data_type": "Select",
+      "required": 0,
+      "options": "Owner\nCatering contractor\nFranchisee"
+     },
+     {
+      "attribute_key": "outlet_count",
+      "label": "Outlets or cafeterias",
+      "data_type": "Int",
+      "required": 0
+     },
+     {
+      "attribute_key": "counter_count",
+      "label": "Billing counters",
+      "data_type": "Int",
+      "required": 0
+     },
+     {
+      "attribute_key": "daily_covers",
+      "label": "Meals or orders a day",
+      "data_type": "Int",
+      "required": 0
+     },
+     {
+      "attribute_key": "uses_meal_coupons",
+      "label": "Uses paper coupons or tokens",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "has_kiosk",
+      "label": "Has self-order kiosks",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "has_kitchen_display",
+      "label": "Has a kitchen display",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "accepts_upi",
+      "label": "Takes UPI or card",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "current_pos",
+      "label": "Current billing software",
+      "data_type": "Data",
+      "required": 0
+     },
+     {
+      "attribute_key": "uses_erp",
+      "label": "Uses an ERP",
+      "data_type": "Check",
+      "required": 0
+     },
+     {
+      "attribute_key": "annual_turnover_cr",
+      "label": "Annual turnover",
+      "data_type": "Float",
+      "required": 0,
+      "unit": "INR crore"
+     },
+     {
+      "attribute_key": "city_tier",
+      "label": "City tier",
+      "data_type": "Select",
+      "required": 0,
+      "options": "Tier 1\nTier 2\nTier 3"
+     },
+     {
+      "attribute_key": "has_website",
+      "label": "Has a website",
+      "data_type": "Check",
+      "required": 0
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "Lunch-hour queues at food counters",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Paper coupons and cash at the counter",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Kitchen orders passed on paper slips",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Employee meals and subsidies counted by hand",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Food consumption and wastage not measured",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Food court outlet settlements worked out by hand",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Raw material stock across outlets not tracked",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Regular customers not reached with offers",
+      "relevance": "Low"
+     }
+    ],
+    "buyer_personas": [
+     {
+      "persona_title": "Owner or managing director",
+      "authority": "Decision Maker",
+      "goals": "Faster service at peak and clean numbers per outlet",
+      "objections": "Cost of kiosks and screens"
+     },
+     {
+      "persona_title": "Operations head",
+      "authority": "Influencer",
+      "goals": "Kitchens that keep up and less wastage",
+      "objections": "Staff turnover makes training hard"
+     },
+     {
+      "persona_title": "Client facility or admin manager",
+      "authority": "Influencer",
+      "goals": "Accurate meal and subsidy bills and fewer complaints",
+      "objections": "Security and IT approvals for devices"
+     },
+     {
+      "persona_title": "Cafeteria or outlet manager",
+      "authority": "User",
+      "goals": "Short queues and a quick shift close",
+      "objections": "One more system at the counter"
+     }
+    ],
+    "industry_name": "Hospitality and Cafeteria"
+   }
+  },
+  {
+   "doctype": "AIS Communication Policy",
+   "match": [
+    "policy_name"
+   ],
+   "data": {
+    "policy_name": "Hospitality Outreach",
+    "send_window_start": "15:00",
+    "send_window_end": "18:30",
+    "send_mon": 1,
+    "send_tue": 1,
+    "send_wed": 1,
+    "send_thu": 1,
+    "send_fri": 1,
+    "send_sat": 1,
+    "send_sun": 0,
+    "disclosures": "Mention how we found the business. Never contact an outlet during meal service.",
+    "channel_rules": [
+     {
+      "channel": "Email",
+      "daily_cap": 25,
+      "cooldown_hours": 96,
+      "consent_basis": "Legitimate Interest"
+     },
+     {
+      "channel": "Phone",
+      "daily_cap": 15,
+      "cooldown_hours": 96,
+      "consent_basis": "Legitimate Interest"
+     },
+     {
+      "channel": "WhatsApp",
+      "daily_cap": 10,
+      "cooldown_hours": 168,
+      "consent_basis": "Explicit Opt-in"
+     }
+    ],
+    "banned_claims": [
+     {
+      "phrase": "guaranteed sales increase",
+      "reason": "Cannot be promised"
+     },
+     {
+      "phrase": "zero wastage",
+      "reason": "Cannot be promised"
+     },
+     {
+      "phrase": "no more queues",
+      "reason": "Cannot be promised"
+     }
+    ],
+    "scope": "Industry",
+    "industry": "Hospitality and Cafeteria",
+    "parent_policy": "Baseline Outreach Policy",
+    "timezone": "Asia/Kolkata",
+    "approval_mode": "Every Message"
+   }
+  },
+  {
+   "doctype": "AIS Industry Profile",
+   "match": [
+    "industry_name"
+   ],
+   "data": {
+    "industry_name": "Hospitality and Cafeteria",
+    "default_policy": "Hospitality Outreach"
+   }
+  },
+  {
+   "doctype": "AIS Business Category",
+   "match": [
+    "category_name",
+    "industry"
+   ],
+   "data": {
+    "category_name": "Corporate Cafeteria Operator",
+    "industry": "Hospitality and Cafeteria",
+    "guidance": "Runs cafeterias for companies, tech parks or campuses under contract, often at several client sites. Subsidised employee meals, badge or coupon systems, and monthly bills to each client.",
+    "size_bands": [
+     {
+      "band_label": "Mid",
+      "min_employees": 30,
+      "max_employees": 1000,
+      "min_annual_revenue": 50000000,
+      "max_annual_revenue": 2000000000
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "Employee meals and subsidies counted by hand",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Lunch-hour queues at food counters",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Food consumption and wastage not measured",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Paper coupons and cash at the counter",
+      "relevance": "Medium"
+     }
+    ],
+    "attributes": [
+     {
+      "attribute_key": "operator_type",
+      "expected_value": "Catering contractor"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Business Category",
+   "match": [
+    "category_name",
+    "industry"
+   ],
+   "data": {
+    "category_name": "Food Court",
+    "industry": "Hospitality and Cafeteria",
+    "guidance": "A food court in a mall, tech park or campus with several brands or stalls, often with a common billing or card system and settlements to each outlet.",
+    "size_bands": [
+     {
+      "band_label": "Small",
+      "min_employees": 5,
+      "max_employees": 80,
+      "min_annual_revenue": 10000000,
+      "max_annual_revenue": 300000000
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "Food court outlet settlements worked out by hand",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Paper coupons and cash at the counter",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Lunch-hour queues at food counters",
+      "relevance": "Medium"
+     }
+    ],
+    "attributes": [
+     {
+      "attribute_key": "venue_type",
+      "expected_value": "Food court"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Business Category",
+   "match": [
+    "category_name",
+    "industry"
+   ],
+   "data": {
+    "category_name": "Bakery and QSR Chain",
+    "industry": "Hospitality and Cafeteria",
+    "guidance": "A bakery, cafe or quick-service restaurant chain with several outlets, a central kitchen and many regular customers.",
+    "size_bands": [
+     {
+      "band_label": "Small",
+      "min_employees": 10,
+      "max_employees": 300,
+      "min_annual_revenue": 10000000,
+      "max_annual_revenue": 1000000000
+     }
+    ],
+    "pain_points": [
+     {
+      "pain_point": "Lunch-hour queues at food counters",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Raw material stock across outlets not tracked",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Regular customers not reached with offers",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Kitchen orders passed on paper slips",
+      "relevance": "Medium"
+     }
+    ],
+    "attributes": [
+     {
+      "attribute_key": "outlet_count",
+      "expected_value": "2"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Scoring Model",
+   "match": [
+    "model_name"
+   ],
+   "data": {
+    "model_name": "Hospitality Fit",
+    "qualify_threshold": 60,
+    "nurture_threshold": 35,
+    "description": "Favours high-volume, multi-outlet operations still on coupons, without kiosks or a kitchen display, in Tier 1 and 2 cities.",
+    "scoring_rules": [
+     {
+      "attribute_key": "daily_covers",
+      "operator": "gte",
+      "value": "500",
+      "weight": 20
+     },
+     {
+      "attribute_key": "outlet_count",
+      "operator": "gte",
+      "value": "2",
+      "weight": 15
+     },
+     {
+      "attribute_key": "counter_count",
+      "operator": "gte",
+      "value": "2",
+      "weight": 10
+     },
+     {
+      "attribute_key": "has_kiosk",
+      "operator": "eq",
+      "value": "0",
+      "weight": 10
+     },
+     {
+      "attribute_key": "uses_meal_coupons",
+      "operator": "eq",
+      "value": "1",
+      "weight": 10
+     },
+     {
+      "attribute_key": "has_kitchen_display",
+      "operator": "eq",
+      "value": "0",
+      "weight": 5
+     },
+     {
+      "attribute_key": "uses_erp",
+      "operator": "eq",
+      "value": "0",
+      "weight": 10
+     },
+     {
+      "attribute_key": "annual_turnover_cr",
+      "operator": "between",
+      "value": "1, 200",
+      "weight": 10
+     },
+     {
+      "attribute_key": "city_tier",
+      "operator": "in",
+      "value": "Tier 1, Tier 2",
+      "weight": 5
+     },
+     {
+      "attribute_key": "has_website",
+      "operator": "eq",
+      "value": "1",
+      "weight": 5
+     }
+    ],
+    "qualification_criteria": [
+     {
+      "question": "Who decides on billing and kiosks: the operator, or the client company too?",
+      "mandatory": 1,
+      "disqualifier": 0
+     },
+     {
+      "question": "Does the operation serve at least 300 meals or orders a day?",
+      "mandatory": 0,
+      "disqualifier": 0
+     },
+     {
+      "question": "Is the business GST registered?",
+      "mandatory": 1,
+      "disqualifier": 1
+     },
+     {
+      "question": "Can devices be installed at the counters and in the kitchen?",
+      "mandatory": 0,
+      "disqualifier": 0
+     }
+    ],
+    "industry": "Hospitality and Cafeteria"
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Hospitality and Cafeteria",
+    "business_category": null,
+    "pain_point": "Lunch-hour queues at food counters",
+    "priority": 90,
+    "pitch_angle": "Let people order and pay at a kiosk, so the counter only hands over food.",
+    "products": [
+     {
+      "product": "MicroNXT Kiosk and Self-Service",
+      "role": "Primary"
+     },
+     {
+      "product": "StoreNXT POS",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Hospitality and Cafeteria",
+    "business_category": null,
+    "pain_point": "Kitchen orders passed on paper slips",
+    "priority": 85,
+    "pitch_angle": "Send every order to the kitchen on a printed KOT or a kitchen screen.",
+    "products": [
+     {
+      "product": "StoreNXT POS",
+      "role": "Primary"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Hospitality and Cafeteria",
+    "business_category": null,
+    "pain_point": "Employee meals and subsidies counted by hand",
+    "priority": 90,
+    "pitch_angle": "Bill employee meals to a wallet or meal plan, and the client's monthly bill writes itself.",
+    "products": [
+     {
+      "product": "StoreNXT POS",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Payments and Pay-by-Link",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Hospitality and Cafeteria",
+    "business_category": null,
+    "pain_point": "Paper coupons and cash at the counter",
+    "priority": 85,
+    "pitch_angle": "Replace coupons with UPI, cards and prepaid wallets at the counter.",
+    "products": [
+     {
+      "product": "StoreNXT POS",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Payments and Pay-by-Link",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Hospitality and Cafeteria",
+    "business_category": null,
+    "pain_point": "Food consumption and wastage not measured",
+    "priority": 75,
+    "pitch_angle": "Meals served by item, counter and day, on one report.",
+    "products": [
+     {
+      "product": "MicroNXT Owner Dashboards and Reports",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT AI Assistant for ERPNext",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Hospitality and Cafeteria",
+    "business_category": null,
+    "pain_point": "Food court outlet settlements worked out by hand",
+    "priority": 85,
+    "pitch_angle": "Bill every outlet through one system and settle each from its own sales.",
+    "products": [
+     {
+      "product": "StoreNXT POS",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Payments and Pay-by-Link",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Hospitality and Cafeteria",
+    "business_category": null,
+    "pain_point": "Raw material stock across outlets not tracked",
+    "priority": 70,
+    "pitch_angle": "Ingredients and packaging tracked by outlet and central kitchen.",
+    "products": [
+     {
+      "product": "MicroNXT ERPNext Implementation",
+      "role": "Primary"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Hospitality and Cafeteria",
+    "business_category": null,
+    "pain_point": "Regular customers not reached with offers",
+    "priority": 60,
+    "pitch_angle": "Send offers on WhatsApp to regulars who opt in.",
+    "products": [
+     {
+      "product": "MicroNXT Customer Loyalty and WhatsApp",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT WhatsApp Automation and Flows",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Hospitality and Cafeteria",
+    "business_category": "Corporate Cafeteria Operator (Hospitality and Cafeteria)",
+    "pain_point": "Employee meals and subsidies counted by hand",
+    "priority": 95,
+    "pitch_angle": "Every subsidised meal recorded at the counter, and each client billed from it.",
+    "products": [
+     {
+      "product": "StoreNXT POS",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Owner Dashboards and Reports",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Hospitality and Cafeteria",
+    "business_category": "Food Court (Hospitality and Cafeteria)",
+    "pain_point": "Food court outlet settlements worked out by hand",
+    "priority": 90,
+    "pitch_angle": "One billing system for every stall, with each stall's settlement ready at day end.",
+    "products": [
+     {
+      "product": "StoreNXT POS",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Payments and Pay-by-Link",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Hospitality and Cafeteria",
+    "business_category": "Bakery and QSR Chain (Hospitality and Cafeteria)",
+    "pain_point": "Lunch-hour queues at food counters",
+    "priority": 95,
+    "pitch_angle": "A self-order kiosk at each outlet for the rush, linked to the kitchen.",
+    "products": [
+     {
+      "product": "MicroNXT Kiosk and Self-Service",
+      "role": "Primary"
+     },
+     {
+      "product": "StoreNXT POS",
+      "role": "Supporting"
+     }
+    ]
+   }
+  }
+ ]
+}

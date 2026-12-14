@@ -298,7 +298,7 @@
    "data": {
     "category_name": "Retail Showroom Dealer",
     "industry": "Tiles and Sanitaryware",
-    "guidance": "Walk-in and contractor sales from one or more showrooms; owner on the floor.",
+    "guidance": "Tile and sanitaryware showroom or bath studio selling to homeowners, architects, interior designers and plumbers. Signs: display gallery photos, several brands on show, a Maps listing with reviews, bathroom or room design help, one or more showrooms in the city.",
     "size_bands": [
      {
       "band_label": "Small",
@@ -328,7 +328,8 @@
     "attributes": [
      {
       "attribute_key": "showroom_count",
-      "expected_value": "1"
+      "expected_value": "2",
+      "notes": "Typically 1 to 3 showrooms; 2 or more scores higher in Tiles and Sanitaryware Fit."
      }
     ]
    }
@@ -342,7 +343,7 @@
    "data": {
     "category_name": "Distributor and Stockist",
     "industry": "Tiles and Sanitaryware",
-    "guidance": "Supplies sub-dealers in a region; large godowns, credit-heavy.",
+    "guidance": "Regional distributor or authorised stockist of tile or bath brands, supplying sub-dealers and retailers on credit. Signs: distributor or stockist in the name or listing, a large godown address, dealer enquiries invited, delivery across districts, bulk B2B listings.",
     "pain_points": [
      {
       "pain_point": "Stock visibility across godowns",
@@ -374,7 +375,7 @@
    "data": {
     "category_name": "Project Supplier",
     "industry": "Tiles and Sanitaryware",
-    "guidance": "Supplies builders, hotels and institutions; long quotations and staggered deliveries.",
+    "guidance": "Supplies tiles, sanitaryware and fittings in bulk to builders, hotels, hospitals and institutions. Signs: a projects or bulk-supply page, builder or architect clients or completed projects named, tender or bulk-order enquiries; often also runs a showroom.",
     "pain_points": [
      {
       "pain_point": "Slow project quotations",

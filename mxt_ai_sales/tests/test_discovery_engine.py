@@ -81,6 +81,16 @@ class TestDiscoveryEngine(unittest.TestCase):
 		self.assertEqual(d.own_website("https://acme.business.site"), "")
 		self.assertEqual(d.own_website("acmestores.in/about"), "acmestores.in")
 		self.assertNotIn("web:facebook.com", d.fingerprints("A Shop", "X", "https://facebook.com/a", None))
+		# A brand's dealer locator lists many dealers; it is no dealer's own website.
+		self.assertEqual(d.own_website("https://dealers.brandtiles.com/shop-in-city/dealer-1/home"), "")
+		self.assertEqual(d.own_website("https://storelocator.brandbath.com/x"), "")
+		self.assertEqual(
+			d.fingerprints("Dealer One", "X", "https://dealers.brandtiles.com/a", None),
+			d.fingerprints("Dealer One", "X", None, None),
+		)
+		# A business's own site with such a word elsewhere in the name is kept.
+		self.assertEqual(d.own_website("https://dealersden.in"), "dealersden.in")
+		self.assertEqual(d.own_website("https://stores.in"), "stores.in")
 
 	def test_known_index_matches_existing_records(self):
 		index = d.KnownIndex()
@@ -124,6 +134,18 @@ class TestDiscoveryEngine(unittest.TestCase):
 		self.assertEqual((b.real_business, b.category), ("no", ""))
 		self.assertEqual((c.real_business, c.fit_verdict), ("unsure", "Unknown"))
 		self.assertEqual([d.recommended(x) for x in checked.kept], [True, False, False])
+
+	def test_judge_category_ignores_case_and_spacing(self):
+		checked = d.check_businesses([row(category="cat  a"), row(name="Other", website=None, phone=None, email=None)], SEEN, 20)
+		judgement = {
+			"decisions": [
+				{"ref": 1, "real_business": "yes", "fit": "Strong", "category": None, "reason": "Seen."},
+				{"ref": 2, "real_business": "yes", "fit": "Possible", "category": "CAT A ", "reason": "Seen."},
+			]
+		}
+		d.apply_decisions(checked.kept, judgement, ["Cat A"])
+		# The search model's own suggestion counts when the judge gives none; both are stored as named.
+		self.assertEqual([b.category for b in checked.kept], ["Cat A", "Cat A"])
 
 	def test_prompts_and_estimate(self):
 		prompt = d.search_prompt({"industry": "X"}, {"country": "India", "state": None, "cities": "Puri"}, None, 20, ["A"])

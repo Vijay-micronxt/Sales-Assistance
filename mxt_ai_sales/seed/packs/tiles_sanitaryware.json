@@ -112,14 +112,110 @@
    }
   },
   {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Influencer commissions tracked by hand",
+    "statement": "Architects, interior designers, plumbers and contractors who bring buyers expect a commission, but who referred which sale, at what rate and when it was paid lives in a diary or a spreadsheet.",
+    "detection_signals": [
+     {
+      "signal": "Mentions architect or interior designer partners, or a referral programme",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Invites architects, designers or plumbers to visit, register or attend meets",
+      "source_hint": "Social Profile"
+     },
+     {
+      "signal": "Commission disputes or late payouts to influencers",
+      "source_hint": "Conversation"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Projects lost between stages",
+    "statement": "A home or project buys plumbing, tiles, sanitaryware and fittings weeks apart, and without a reminder at each stage the next order goes to a competitor.",
+    "detection_signals": [
+     {
+      "signal": "Sells plumbing, tiles, sanitaryware and fittings under one roof",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Offers complete bathroom or home solutions, or design consultation",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "No follow-up with a customer after the first purchase",
+      "source_hint": "Conversation"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Advances not matched to orders",
+    "statement": "Customers pay advances and part-payments against orders, some brands ship only on full payment, and nobody can quickly say what is paid, pending or over the credit limit before a delivery goes out.",
+    "detection_signals": [
+     {
+      "signal": "Asks for an advance or booking amount on orders",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Reviews mention billing, refund or payment confusion",
+      "source_hint": "Social Profile"
+     },
+     {
+      "signal": "Deliveries held while payments are checked by hand",
+      "source_hint": "Conversation"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Pain Point",
+   "match": [
+    "title"
+   ],
+   "data": {
+    "title": "Sub-dealer orders taken on calls",
+    "statement": "Sub-dealers order by phone or WhatsApp through salesmen, orders and brand scheme claims are typed in later, and the owner cannot see salesman visits or what each sub-dealer owes until month-end.",
+    "detection_signals": [
+     {
+      "signal": "Invites dealer or retailer enquiries, or appoints dealers",
+      "source_hint": "Website"
+     },
+     {
+      "signal": "Job posts for field sales or sales executives",
+      "source_hint": "Public Directory"
+     },
+     {
+      "signal": "Brand schemes and targets reconciled in spreadsheets",
+      "source_hint": "Conversation"
+     }
+    ]
+   }
+  },
+  {
    "doctype": "AIS Industry Profile",
    "match": [
     "industry_name"
    ],
    "data": {
     "industry_name": "Tiles and Sanitaryware",
-    "description": "Dealers, distributors and project suppliers of ceramic and vitrified tiles, sanitaryware and bath fittings.",
-    "agent_guidance": "Talk to owners about stock across godowns, shade and batch control, project quotations and dealer credit. Most businesses are family-run; the owner decides. Busy season follows construction activity; avoid festival weeks.",
+    "description": "Sell ceramic and vitrified tiles, sanitaryware, bath fittings and faucets. Look for multi-brand tile and sanitaryware showrooms and bath studios with display galleries, authorised dealers of tile and bath brands, distributors and stockists supplying sub-dealers from large godowns, and project suppliers to builders, architects and contractors. Mostly family-run, with one or more showrooms and separate godowns. Listed as tiles showroom, sanitaryware dealer, bath fittings store or tiles distributor. Skip manufacturers' head offices, marble or granite-only traders and general hardware stores.",
+    "agent_guidance": "Who decides. Most tiles and sanitaryware businesses are family-run. The owner or a family partner signs off on software, often with the next generation pushing the change. The accounts head influences anything touching GST, Tally, credit or collections. Larger showrooms have a showroom or sales manager who runs the floor and the quotation desk; distributors have a dispatch or godown in-charge who knows where the stock problems are.\n\nHow each type sells.\n- Retail showroom dealer: walk-in homeowners, plus influencers (architects, interior designers, plumbers, civil contractors) who bring clients and expect a commission. Quotations are built room by room (bathroom, kitchen, living, exterior), and one home buys in stages weeks apart: concealed plumbing first, then tiles and flooring, then sanitaryware, fittings and wellness products.\n- Distributor and stockist: supplies sub-dealers and retailers in a region on credit, buys from brands against monthly targets and schemes, and dispatches by the truckload from large godowns. Sub-dealers order by phone or WhatsApp; the salesman's diary is the order book.\n- Project supplier: quotes builders, hotels and institutions, waits weeks for approval, then delivers in lots against a site schedule while chasing running payments.\n\nUse cases to probe, one at a time.\n1. Stock you cannot trust: display versus godown versus stock already promised to a customer; clearance and damaged boxes mixed with good stock; transfers between showroom and godown not recorded.\n2. Wrong shade or batch delivered: one order must ship from one shade and batch; a short top-up from another batch means a complaint at site.\n3. Boxes versus square feet: quoted in sq ft or sq m, billed and stocked in boxes; errors in conversion and breakage allowance.\n4. Slow room-wise quotations: rebuilt by hand for each revision; discounts differ by brand and customer and above a limit need the owner's approval.\n5. Influencer commissions: who referred which sale, at what rate, paid when; disputes and missed payouts cost relationships.\n6. Projects lost between stages: no reminder when the site moves from plumbing to tiling to fittings, so the next order goes to a competitor.\n7. Advances and credit: advances not matched to orders; some brands ship only against full payment; deliveries released to builders or sub-dealers over their limit.\n8. Distributor-specific: sub-dealer orders taken on calls, no visibility of salesman visits, scheme and target claims from brands reconciled in Excel, outstanding by sub-dealer and by age unknown until month-end.\n\nHow to talk. Open with the one pain the research found signs of, not a software tour. Use their words: box, sq ft, shade, batch, godown, display, site, advance, scheme, sub-dealer. Offer a short showroom visit or a 20-minute call, and a demo on their own items, such as a sample room-wise quote or a sub-dealer outstanding view. You may say MicroNXT has run ERPNext for multi-brand tiles and sanitaryware showrooms; never name another client or quote their figures.\n\nTiming. Weekday mornings before footfall builds and mid-afternoon suit owners; Sundays, festival weeks and the peak building season are busiest. The financial year-end is collections and target pressure: good for a credit or outstanding conversation, poor for a long demo.\n\nDo not. Promise a stock-accuracy, breakage or sales-growth figure; claim integration with a specific brand's system; contact the dealer's architects, plumbers, contractors or sub-dealers, who are the dealer's relationships; ask for or keep anyone's Aadhaar or PAN.",
     "attributes": [
      {
       "attribute_key": "showroom_count",
@@ -195,15 +291,31 @@
       "relevance": "High"
      },
      {
-      "pain_point": "Breakage and damage tracking",
-      "relevance": "Medium"
-     },
-     {
       "pain_point": "Slow project quotations",
       "relevance": "High"
      },
      {
       "pain_point": "Outstanding dealer credit",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Influencer commissions tracked by hand",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Projects lost between stages",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Advances not matched to orders",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Sub-dealer orders taken on calls",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Breakage and damage tracking",
       "relevance": "Medium"
      }
     ],
@@ -298,7 +410,7 @@
    "data": {
     "category_name": "Retail Showroom Dealer",
     "industry": "Tiles and Sanitaryware",
-    "guidance": "Walk-in and contractor sales from one or more showrooms; owner on the floor.",
+    "guidance": "Tile and sanitaryware showroom or bath studio selling to homeowners, architects, interior designers and plumbers. Signs: display gallery photos, several brands on show, a Maps listing with reviews, bathroom or room design help, one or more showrooms in the city.",
     "size_bands": [
      {
       "band_label": "Small",
@@ -323,12 +435,29 @@
      {
       "pain_point": "Shade and batch mismatch",
       "relevance": "High"
+     },
+     {
+      "pain_point": "Influencer commissions tracked by hand",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Projects lost between stages",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Slow project quotations",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Advances not matched to orders",
+      "relevance": "Medium"
      }
     ],
     "attributes": [
      {
       "attribute_key": "showroom_count",
-      "expected_value": "1"
+      "expected_value": "2",
+      "notes": "Typically 1 to 3 showrooms; 2 or more scores higher in Tiles and Sanitaryware Fit."
      }
     ]
    }
@@ -342,7 +471,7 @@
    "data": {
     "category_name": "Distributor and Stockist",
     "industry": "Tiles and Sanitaryware",
-    "guidance": "Supplies sub-dealers in a region; large godowns, credit-heavy.",
+    "guidance": "Regional distributor or authorised stockist of tile or bath brands, supplying sub-dealers and retailers on credit. Signs: distributor or stockist in the name or listing, a large godown address, dealer enquiries invited, delivery across districts, bulk B2B listings.",
     "pain_points": [
      {
       "pain_point": "Stock visibility across godowns",
@@ -355,6 +484,10 @@
      {
       "pain_point": "Breakage and damage tracking",
       "relevance": "Medium"
+     },
+     {
+      "pain_point": "Sub-dealer orders taken on calls",
+      "relevance": "High"
      }
     ],
     "attributes": [
@@ -374,7 +507,7 @@
    "data": {
     "category_name": "Project Supplier",
     "industry": "Tiles and Sanitaryware",
-    "guidance": "Supplies builders, hotels and institutions; long quotations and staggered deliveries.",
+    "guidance": "Supplies tiles, sanitaryware and fittings in bulk to builders, hotels, hospitals and institutions. Signs: a projects or bulk-supply page, builder or architect clients or completed projects named, tender or bulk-order enquiries; often also runs a showroom.",
     "pain_points": [
      {
       "pain_point": "Slow project quotations",
@@ -382,6 +515,14 @@
      },
      {
       "pain_point": "Shade and batch mismatch",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Advances not matched to orders",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Outstanding dealer credit",
       "relevance": "Medium"
      }
     ],
@@ -562,6 +703,135 @@
      },
      {
       "product": "StoreNXT Mobile Sales and Partner App",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Tiles and Sanitaryware",
+    "business_category": "Retail Showroom Dealer (Tiles and Sanitaryware)",
+    "pain_point": "Influencer commissions tracked by hand",
+    "priority": 80,
+    "pitch_angle": "Know which architect, designer or plumber brought each sale, and what you owe them.",
+    "products": [
+     {
+      "product": "MicroNXT ERPNext Implementation",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Owner Dashboards and Reports",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Tiles and Sanitaryware",
+    "business_category": "Retail Showroom Dealer (Tiles and Sanitaryware)",
+    "pain_point": "Projects lost between stages",
+    "priority": 75,
+    "pitch_angle": "Get a reminder for every site when it moves from plumbing to tiling to fittings, before a competitor calls.",
+    "products": [
+     {
+      "product": "MicroNXT ERPNext Implementation",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Customer Loyalty and WhatsApp",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Tiles and Sanitaryware",
+    "business_category": null,
+    "pain_point": "Advances not matched to orders",
+    "priority": 70,
+    "pitch_angle": "See paid, pending and over-limit on every order before it leaves the godown.",
+    "products": [
+     {
+      "product": "MicroNXT ERPNext Implementation",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Owner Dashboards and Reports",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Tiles and Sanitaryware",
+    "business_category": "Distributor and Stockist (Tiles and Sanitaryware)",
+    "pain_point": "Sub-dealer orders taken on calls",
+    "priority": 80,
+    "pitch_angle": "Salesmen and sub-dealers place orders from the phone; you see visits, orders and dues the same day.",
+    "products": [
+     {
+      "product": "StoreNXT Mobile Sales and Partner App",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT ERPNext Implementation",
+      "role": "Supporting"
+     },
+     {
+      "product": "MicroNXT Owner Dashboards and Reports",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Tiles and Sanitaryware",
+    "business_category": "Distributor and Stockist (Tiles and Sanitaryware)",
+    "pain_point": "Breakage and damage tracking",
+    "priority": 60,
+    "pitch_angle": "Record every broken box at receipt, transfer and delivery, and see where and with whom it happened.",
+    "products": [
+     {
+      "product": "MicroNXT ERPNext Implementation",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Owner Dashboards and Reports",
       "role": "Supporting"
      }
     ]

@@ -291,15 +291,31 @@
       "relevance": "High"
      },
      {
-      "pain_point": "Breakage and damage tracking",
-      "relevance": "Medium"
-     },
-     {
       "pain_point": "Slow project quotations",
       "relevance": "High"
      },
      {
       "pain_point": "Outstanding dealer credit",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Influencer commissions tracked by hand",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Projects lost between stages",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Advances not matched to orders",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Sub-dealer orders taken on calls",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Breakage and damage tracking",
       "relevance": "Medium"
      }
     ],
@@ -419,6 +435,22 @@
      {
       "pain_point": "Shade and batch mismatch",
       "relevance": "High"
+     },
+     {
+      "pain_point": "Influencer commissions tracked by hand",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Projects lost between stages",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Slow project quotations",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Advances not matched to orders",
+      "relevance": "Medium"
      }
     ],
     "attributes": [
@@ -452,6 +484,10 @@
      {
       "pain_point": "Breakage and damage tracking",
       "relevance": "Medium"
+     },
+     {
+      "pain_point": "Sub-dealer orders taken on calls",
+      "relevance": "High"
      }
     ],
     "attributes": [
@@ -479,6 +515,14 @@
      },
      {
       "pain_point": "Shade and batch mismatch",
+      "relevance": "Medium"
+     },
+     {
+      "pain_point": "Advances not matched to orders",
+      "relevance": "High"
+     },
+     {
+      "pain_point": "Outstanding dealer credit",
       "relevance": "Medium"
      }
     ],
@@ -659,6 +703,135 @@
      },
      {
       "product": "StoreNXT Mobile Sales and Partner App",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Tiles and Sanitaryware",
+    "business_category": "Retail Showroom Dealer (Tiles and Sanitaryware)",
+    "pain_point": "Influencer commissions tracked by hand",
+    "priority": 80,
+    "pitch_angle": "Know which architect, designer or plumber brought each sale, and what you owe them.",
+    "products": [
+     {
+      "product": "MicroNXT ERPNext Implementation",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Owner Dashboards and Reports",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Tiles and Sanitaryware",
+    "business_category": "Retail Showroom Dealer (Tiles and Sanitaryware)",
+    "pain_point": "Projects lost between stages",
+    "priority": 75,
+    "pitch_angle": "Get a reminder for every site when it moves from plumbing to tiling to fittings, before a competitor calls.",
+    "products": [
+     {
+      "product": "MicroNXT ERPNext Implementation",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Customer Loyalty and WhatsApp",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Tiles and Sanitaryware",
+    "business_category": null,
+    "pain_point": "Advances not matched to orders",
+    "priority": 70,
+    "pitch_angle": "See paid, pending and over-limit on every order before it leaves the godown.",
+    "products": [
+     {
+      "product": "MicroNXT ERPNext Implementation",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Owner Dashboards and Reports",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Tiles and Sanitaryware",
+    "business_category": "Distributor and Stockist (Tiles and Sanitaryware)",
+    "pain_point": "Sub-dealer orders taken on calls",
+    "priority": 80,
+    "pitch_angle": "Salesmen and sub-dealers place orders from the phone; you see visits, orders and dues the same day.",
+    "products": [
+     {
+      "product": "StoreNXT Mobile Sales and Partner App",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT ERPNext Implementation",
+      "role": "Supporting"
+     },
+     {
+      "product": "MicroNXT Owner Dashboards and Reports",
+      "role": "Supporting"
+     }
+    ]
+   }
+  },
+  {
+   "doctype": "AIS Solution Mapping",
+   "match": [
+    "industry",
+    "business_category",
+    "pain_point"
+   ],
+   "data": {
+    "industry": "Tiles and Sanitaryware",
+    "business_category": "Distributor and Stockist (Tiles and Sanitaryware)",
+    "pain_point": "Breakage and damage tracking",
+    "priority": 60,
+    "pitch_angle": "Record every broken box at receipt, transfer and delivery, and see where and with whom it happened.",
+    "products": [
+     {
+      "product": "MicroNXT ERPNext Implementation",
+      "role": "Primary"
+     },
+     {
+      "product": "MicroNXT Owner Dashboards and Reports",
       "role": "Supporting"
      }
     ]

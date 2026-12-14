@@ -42,6 +42,15 @@ SHARED_HOSTS = frozenset(
 	}
 )
 
+# First labels of brand dealer-locator and store-finder sites (dealers.brand.com).
+# Such a site lists many dealers of one brand; it is never one dealer's own website.
+LOCATOR_LABELS = frozenset(
+	{
+		"dealers", "dealer", "dealerlocator", "dealer-locator", "storelocator", "store-locator",
+		"locator", "stores", "outlets", "branches", "find", "where-to-buy", "wheretobuy",
+	}
+)
+
 # Rough cost of one run before tokens are known, in US$. The search model reads
 # search results (mostly input tokens); the judge reads the whole batch once.
 RUN_ESTIMATE = {"claude-haiku-5-5": 0.02, "claude-sonnet-5-5": 0.35, "claude-opus-5-5": 0.70}
@@ -240,6 +249,8 @@ def own_website(url: str | None) -> str:
 		return ""
 	if host in SHARED_HOSTS or any(host.endswith("." + h) for h in SHARED_HOSTS):
 		return ""
+	if host.count(".") >= 2 and host.split(".", 1)[0] in LOCATOR_LABELS:
+		return ""
 	return host
 
 
@@ -354,7 +365,12 @@ class KnownIndex:
 # --------------------------------------------------------------- judge
 def apply_decisions(businesses: list[Business], judgement: dict, categories: Iterable[str] = ()) -> None:
 	"""Copy the judge's decisions onto the businesses. A business without one stays unsure."""
-	allowed = set(categories)
+	# The judge may change the case or spacing of a category name; match on a folded form.
+	allowed = {" ".join(c.split()).casefold(): c for c in categories}
+
+	def canonical(value) -> str:
+		return allowed.get(" ".join(str(value or "").split()).casefold(), "")
+
 	by_ref = {d.get("ref"): d for d in (judgement or {}).get("decisions") or []}
 	for i, b in enumerate(businesses, 1):
 		d = by_ref.get(i)
@@ -365,11 +381,7 @@ def apply_decisions(businesses: list[Business], judgement: dict, categories: Ite
 		b.real_business = d.get("real_business") if d.get("real_business") in REAL_BUSINESS else "unsure"
 		b.fit_verdict = d.get("fit") if d.get("fit") in VERDICTS else "Unknown"
 		b.judge_reason = _text(d.get("reason"), 500)
-		category = d.get("category")
-		if category and category in allowed:
-			b.category = category
-		elif b.category and b.category not in allowed:
-			b.category = ""
+		b.category = canonical(d.get("category")) or canonical(b.category)
 
 
 def recommended(b: Business) -> bool:
